@@ -7,13 +7,13 @@
 <style>
 :root{color-scheme:dark;--bg:#080d18;--line:#26344c;--cyan:#5de4f2;--muted:#91a1b9;--white:#edf5ff;--pink:#ff5ca8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#12334a 0,transparent 45%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-main{width:min(760px,100%);margin:auto;padding:18px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 18px}.brand{font-weight:800;letter-spacing:.13em;font-size:20px}.brand b{color:var(--cyan)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 9px}
+main{width:min(760px,100%);margin:auto;padding:0 0 40px}.top{display:flex;align-items:center;justify-content:space-between;margin:0;padding:12px 14px 8px}.brand{font-weight:800;letter-spacing:.13em;font-size:20px}.brand b{color:var(--cyan)}.top-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.tag{font-size:11px;color:var(--muted);border:0;border-radius:0;padding:0}
 h1{font-size:clamp(25px,7vw,36px);line-height:1.08;margin:8px 2px}.sub{color:var(--muted);margin:8px 2px 18px;font-size:13px}
-.card{background:linear-gradient(145deg,#141f33,#0d1524);border:1px solid var(--line);border-radius:16px;margin:10px 0;box-shadow:0 12px 40px #0003;overflow:hidden}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;min-height:56px}.card-head::-webkit-details-marker{display:none}.head-left{display:flex;align-items:center;gap:10px;font-weight:750}.chev{color:var(--cyan);font-size:18px;transition:transform .2s}details[open] .chev{transform:rotate(180deg)}.card-body{padding:0 16px 16px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:#69788e;flex:none}.dot.on{background:#54e0a2;box-shadow:0 0 12px #54e0a2}
+.card{background:transparent;border:0;border-radius:0;margin:0;box-shadow:none;overflow:hidden}.connection-status{align-self:flex-end;width:auto;margin:0;border:0;background:transparent}.connection-status>.card-head{min-height:30px;padding:2px 0;gap:8px;font-size:12px}.connection-status .head-left{display:none}.connection-status .card-body{width:min(92vw,360px);padding:10px 12px;background:#0d1727;border:1px solid var(--line);border-radius:12px}.connection-status .chev{font-size:13px}.connection-status[open] .card-body{position:absolute;right:10px;z-index:20;box-shadow:0 12px 36px #0009}.connection-status .status{font-size:12px;color:var(--white)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;cursor:pointer;list-style:none;min-height:48px}.card-head::-webkit-details-marker{display:none}.head-left{display:flex;align-items:center;gap:10px;font-weight:750}.chev{color:var(--cyan);font-size:18px;transition:transform .2s}details[open] .chev{transform:rotate(180deg)}.card-body{padding:0 16px 16px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:#69788e;flex:none}.dot.on{background:#54e0a2;box-shadow:0 0 12px #54e0a2}
 button{border:0;border-radius:11px;padding:12px 14px;font-weight:700;font-size:13px;background:var(--cyan);color:#07121c;cursor:pointer}button.secondary{background:#1b2b42;color:var(--white);border:1px solid #33445f}button:disabled{opacity:.42;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
 .small{font-size:12px;color:var(--muted)}.feedback{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#080f1c;color:#b9d4e5;font-size:13px}
-.screen{background:#02060b;border:0;border-radius:0;padding:0;overflow:hidden}.matrix{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:4/1;background:#000}.card-body:has(>#previewCanvas){padding:0}.card-body:has(>#previewCanvas)>.small{padding:0 12px}.preview-empty{padding:12px}.preview-empty{display:grid;place-items:center;min-height:90px;color:#71849e;font-size:12px;text-align:center}
+.screen{background:#000;border:0;border-radius:0;padding:0;overflow:hidden}.matrix{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:4/1;background:#000}.card-body:has(>#previewCanvas){padding:0}.card-body:has(>#previewCanvas)>.small{padding:0 12px}.preview-card{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.preview-card>.card-head{padding:7px 12px;min-height:34px}.preview-card .card-body{padding:0!important}.preview-card #previewNote{display:none}.preview-info{position:absolute;left:8px;right:8px;bottom:8px;padding:7px 10px;background:#06101ddd;color:#d9f7ff;font-size:11px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}.preview-info.show{opacity:1}.preview-empty{padding:12px}.preview-empty{display:grid;place-items:center;min-height:90px;color:#71849e;font-size:12px;text-align:center}
 label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input[type=file]{width:100%;color:var(--muted);font-size:12px}
 .log{background:#03070c;border:0;border-radius:0;padding:7px 9px;height:100%;min-height:0;overflow:auto;font:11px/1.6 ui-monospace,monospace;color:#a8c4d9;white-space:pre-wrap;overflow-wrap:anywhere}
 .pin{font-size:11px;padding:7px 9px}.hint{padding:10px 12px;background:#102338;border-radius:10px;color:#b8d2e5;font-size:12px;margin:10px 0}.hint strong{color:var(--cyan)}
@@ -30,26 +30,20 @@ main{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 @media(min-width:650px){main{padding-top:26px}.card-head{padding:16px 18px}.card-body{padding:0 18px 18px}}
 </style></head>
 <body><main>
-<header class="top"><div class="brand">c<b>SIGNAL</b></div><div class="tag">ACT1033 · 64 × 16</div></header>
-<h1>Your panel. <span style="color:var(--cyan)">Your signal.</span></h1>
-<p class="sub">A mobile control surface for your Funscreen LED panel.</p>
-
-<details class="card" id="previewPanel" open>
-<summary class="card-head"><span class="head-left"><span>▦</span> Preview <span class="small" id="previewBadge">64 × 16</span></span></summary>
-<div class="card-body">
-<canvas id="previewCanvas" class="matrix" width="64" height="16" aria-label="64 by 16 LED preview"></canvas><div id="previewEmpty" class="preview-empty">Choose an image or type a message below.</div>
-<p class="small" id="previewNote">64 × 16 live frame preview.</p>
-</div></details>
-
-<details class="card" id="connectionPanel" open>
-<summary class="card-head"><span class="head-left"><span>⌁</span> Connection</span><span class="row"><span class="status"><span id="dot" class="dot"></span><span id="state">Not connected</span></span><span class="chev">⌄</span></span></summary>
-<div class="card-body">
+<header class="top"><div class="brand">c<b>SIGNAL</b></div><div class="top-right"><div class="tag">ACT1033 · 64 × 16</div><details class="connection-status" id="connectionPanel"><summary class="card-head"><span class="status"><span id="dot" class="dot"></span><span id="state">Not connected</span></span><span class="chev">⌄</span></summary><div class="card-body">
 <p class="small" id="device">Checking browser and Bluetooth readiness…</p>
 <div id="feedback" class="feedback" role="status" aria-live="polite">Checking browser support…</div>
-<div id="browserHelp" class="hint">cSignal checks browser support automatically. For a first-time connection, the browser requires you to tap the button below before it can show nearby compatible panels.</div>
+<div id="browserHelp" class="hint">cSignal checks browser support automatically.</div>
 <div id="knownDevices" class="small" aria-live="polite"></div>
 <div class="actions"><button id="connect">Find compatible panels</button><button class="secondary" id="disconnect" disabled>Disconnect</button><button class="secondary" id="readInfo" disabled>Read panel information</button></div>
 <p id="panelInfo" class="small" aria-live="polite">Panel information will appear here after a read request.</p>
+</div></details></div></header>
+
+<details class="card preview-card" id="previewPanel" open>
+<summary class="card-head"><span class="head-left"><span>▦</span> Preview <span class="small" id="previewBadge">64 × 16</span></span></summary>
+<div class="card-body">
+<div style="position:relative"><canvas id="previewCanvas" class="matrix" width="64" height="16" aria-label="64 by 16 LED preview"></canvas><div id="previewEmpty" class="preview-empty">Choose an image or type a message below.</div><div id="previewInfo" class="preview-info"></div></div>
+<p class="small" id="previewNote">64 × 16 live frame preview.</p>
 </div></details>
 
 <details class="card" id="imagePanel">
@@ -131,6 +125,7 @@ $('readInfo').addEventListener('click',async()=>{
  finally{infoBusy=false;state(!!device?.gatt?.connected,device?.name||'')}
 });
 $('disconnect').addEventListener('click',()=>{if(device?.gatt?.connected)device.gatt.disconnect();writeChar=null;notifyChar=null;state(false);feedback('Disconnected.','info');$('connectionPanel').open=true});
+$('previewCanvas').addEventListener('click',()=>{const info=$('previewInfo');info.textContent=$('previewBadge').textContent+' · '+$('previewNote').textContent;info.classList.add('show');clearTimeout(window.previewInfoTimer);window.previewInfoTimer=setTimeout(()=>info.classList.remove('show'),3500)});
 
 function crc32(bytes){let crc=0xffffffff;for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}return (crc^0xffffffff)>>>0}
 function le32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
