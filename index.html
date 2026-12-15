@@ -36,7 +36,7 @@ footer{color:#62748e;font-size:12px;text-align:center;padding:22px}
 <footer>cSignal · Cosmodrom · Experimental hardware interface</footer>
 </main>
 <script>
-const SERVICE='0000fa00-0000-1000-8000-00805f9b34fb';
+const SERVICE='000000fa-0000-1000-8000-00805f9b34fb';
 const WRITE='0000fa02-0000-1000-8000-00805f9b34fb';
 const NOTIFY='0000fa03-0000-1000-8000-00805f9b34fb';
 let device=null,server=null,writeChar=null,notifyChar=null,busy=false;
@@ -63,7 +63,10 @@ $('connect').addEventListener('click',async()=>{
   device.addEventListener('gattserverdisconnected',()=>{log('Panel disconnected.');state(false,device?.name||'');feedback('Panel disconnected. Tap Connect panel to reconnect.')});
   log('Selected '+(device.name||'LED panel'));feedback('Found '+(device.name||'LED panel')+'. Connecting…');
   server=await device.gatt.connect();log('GATT connected.');
-  const service=await server.getPrimaryService(SERVICE);
+  const services=await server.getPrimaryServices();
+  log('Discovered GATT services: '+services.map(s=>s.uuid).join(', '));
+  const service=services.find(s=>s.uuid.toLowerCase()===SERVICE);
+  if(!service)throw new Error('Expected panel service '+SERVICE+' not found. Services discovered: '+services.map(s=>s.uuid).join(', '));
   writeChar=await service.getCharacteristic(WRITE);log('FA02 write characteristic ready.');
   try{notifyChar=await service.getCharacteristic(NOTIFY);await notifyChar.startNotifications();notifyChar.addEventListener('characteristicvaluechanged',e=>{const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);log('FA03 notification: '+Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' '))});log('FA03 notifications enabled.')}
   catch(e){log('FA03 notification setup: '+e.message)}
