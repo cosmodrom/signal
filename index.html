@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18"><meta name="description" content="cSignal — mobile control surface for the Funscreen ACT1033 LED panel.">
+<title>cSignal — LED Control</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--line:#26344c;--cyan:#5de4f2;--muted:#91a1b9;--white:#edf5ff;--pink:#ff5ca8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#12334a 0,transparent 45%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(760px,100%);margin:auto;padding:24px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font-weight:800;letter-spacing:.13em;font-size:20px}.brand b{color:var(--cyan)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 9px}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.08;margin:8px 0}.sub{color:var(--muted);max-width:560px;margin:10px 0 24px}.card{background:linear-gradient(145deg,#141f33,#0d1524);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 40px #0003}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:#69788e}.dot.on{background:#54e0a2;box-shadow:0 0 12px #54e0a2}
+button{border:0;border-radius:12px;padding:13px 16px;font-weight:700;font-size:14px;background:var(--cyan);color:#07121c;cursor:pointer}button.secondary{background:#1b2b42;color:var(--white);border:1px solid #33445f}button:disabled{opacity:.42;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.screen{background:#02060b;border:1px solid #263a4d;border-radius:12px;padding:14px;overflow:hidden}.matrix{display:grid;grid-template-columns:repeat(64,1fr);gap:2px;aspect-ratio:4/1}.px{background:#142333;border-radius:1px}.px.lit{background:#50dff0;box-shadow:0 0 5px #50dff077}
+.small{font-size:12px;color:var(--muted)}.log{background:#060b13;border:1px solid #1d2b3f;border-radius:10px;padding:10px;max-height:180px;overflow:auto;font:12px/1.6 ui-monospace,monospace;color:#a8c4d9;white-space:pre-wrap;overflow-wrap:anywhere}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input[type=file]{width:100%;color:var(--muted)}.warning{border-left:3px solid var(--pink);padding:10px 12px;background:#ff5ca80c;color:#c7d2e3;font-size:13px;border-radius:5px}
+footer{color:#62748e;font-size:12px;text-align:center;padding:22px}
+</style></head>
+<body><main>
+<header class="top"><div class="brand">c<b>SIGNAL</b></div><div class="tag">ACT1033 · 64 × 16</div></header>
+<h1>Your panel.<br><span style="color:var(--cyan)">Your signal.</span></h1>
+<p class="sub">A mobile control surface for your Funscreen LED panel. Connect directly from this browser using Bluetooth Low Energy.</p>
+<section class="card">
+<div class="row"><strong>Panel connection</strong><div class="status"><span id="dot" class="dot"></span><span id="state">Not connected</span></div></div>
+<p class="small" id="device">Disconnect iPixel Color before connecting here. Only one app can control the panel at a time.</p>
+<div class="actions"><button id="connect">Connect panel</button><button class="secondary" id="disconnect" disabled>Disconnect</button></div>
+</section>
+<section class="card"><div class="row"><strong>Panel preview</strong><span class="small">64 × 16 pixels</span></div>
+<div class="screen"><div id="matrix" class="matrix" aria-label="64 by 16 LED preview"></div></div>
+<p class="small">Preview only — this is not yet a live mirror of the physical panel.</p></section>
+<section class="card"><strong>Image transfer</strong>
+<label for="image">Choose an image to prepare for the panel</label><input id="image" type="file" accept="image/*">
+<p id="fileinfo" class="small">Image preparation is available locally. Physical transfer is not enabled in this first online build.</p>
+<div class="warning">The panel’s FA02/FA03 transfer protocol requires acknowledged 12 KB data windows. This build deliberately does not send unverified packets to your hardware.</div>
+</section>
+<section class="card"><strong>Bluetooth diagnostics</strong><p class="small">Connection and notification events from the panel appear here.</p><div id="log" class="log">cSignal ready. Waiting for connection.</div></section>
+<footer>cSignal · Cosmodrom · Experimental hardware interface</footer>
+</main>
+<script>
+const SERVICE='0000fa00-0000-1000-8000-00805f9b34fb';
+const WRITE='0000fa02-0000-1000-8000-00805f9b34fb';
+const NOTIFY='0000fa03-0000-1000-8000-00805f9b34fb';
+let device=null,server=null,writeChar=null,notifyChar=null;
+const $=id=>document.getElementById(id);
+function log(s){const t=new Date().toLocaleTimeString();$('log').textContent+='\n['+t+'] '+s;$('log').scrollTop=$('log').scrollHeight}
+function state(connected,name){$('dot').classList.toggle('on',connected);$('state').textContent=connected?'Connected':'Not connected';$('device').textContent=name||'Disconnect iPixel Color before connecting here. Only one app can control the panel at a time.';$('connect').disabled=connected;$('disconnect').disabled=!connected}
+function render(){const root=$('matrix');for(let i=0;i<1024;i++){const p=document.createElement('i');p.className='px'+((Math.floor(i/64)%5===0||i%17===0)?' lit':'');root.append(p)}}
+render();
+$('connect').addEventListener('click',async()=>{if(!navigator.bluetooth){log('Web Bluetooth is unavailable. Open this page in Chrome on Android over HTTPS.');return}
+try{log('Opening Bluetooth device picker…');device=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'LED_BLE'}],optionalServices:[SERVICE]});device.addEventListener('gattserverdisconnected',()=>{log('Panel disconnected.');state(false,device?.name||'')});log('Selected '+(device.name||'LED panel'));server=await device.gatt.connect();log('GATT connected.');const service=await server.getPrimaryService(SERVICE);writeChar=await service.getCharacteristic(WRITE);log('FA02 write characteristic ready.');try{notifyChar=await service.getCharacteristic(NOTIFY);await notifyChar.startNotifications();notifyChar.addEventListener('characteristicvaluechanged',e=>{const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);log('FA03 notification: '+Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' '))});log('FA03 notifications enabled.')}catch(e){log('FA03 notification setup: '+e.message)}state(true,device.name||'LED panel')}catch(e){log('Connection error: '+e.message);state(false)}});
+$('disconnect').addEventListener('click',()=>{if(device?.gatt?.connected)device.gatt.disconnect();state(false)});
+$('image').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f){$('fileinfo').textContent='Image preparation is available locally.';return}try{const bmp=await createImageBitmap(f);$('fileinfo').textContent=f.name+' · '+bmp.width+' × '+bmp.height+' · '+(f.size/1024).toFixed(1)+' KB. Selected; transfer remains disabled until ACK handling is validated.';bmp.close()}catch(err){$('fileinfo').textContent='Could not read image: '+err.message}});
+if(!window.isSecureContext)log('Warning: this page is not in a secure context. Bluetooth requires HTTPS.');
+if(!navigator.bluetooth)log('This browser does not expose Web Bluetooth. Try Chrome for Android.');
+</script></body></html>
