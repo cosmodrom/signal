@@ -1,54 +1,49 @@
-# cSignal
+# PRISM — formerly cSignal
 
-**cSignal** is a mobile-first browser control surface for the Funscreen / B.K.Light ACT1033 LED panel.
+**PRISM** is the proposed product identity for a multi-source, multi-display LED information system. The current repository and working browser controller remain named cSignal until the brand decision and migration are approved.
 
-> Hardware target: 64 × 16 pixels. Bluetooth LE service `FA00`, write characteristic `FA02`, notification characteristic `FA03`.
+The project starts with two user-owned Funscreen / B.K.Light ACT1033 LED panels (reported 64 × 16 each). The goal is to turn website events, Commander notifications, selected Android notifications, media and automation workflows into a clear physical visual layer.
 
-## Live deployment
+## Project brief
 
-GitHub Pages is configured through `.github/workflows/pages.yml`. In the repository settings, ensure **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow publishes the root `index.html`.
+**Presentation:** https://signal.csmdr.nl/brief  
+**GitHub Pages fallback:** https://cosmodrom.github.io/signal/brief/
 
-After the first successful workflow, the site is available at:
+The presentation includes the product vision, operating modes, architecture, two-panel strategy, integrations, settings model, delivery roadmap and implementation status.
 
-`https://cosmodrom.github.io/signal/`
+## Documentation
 
-A custom domain such as `signal.csmdr.nl` can be attached later by adding the DNS record and configuring it under Settings → Pages. Do not change existing Caddy or FounderOS configuration as part of this GitHub Pages deployment.
+- [Product brief & vision](docs/PRISM-product-brief.md)
+- [System architecture](docs/system-architecture.md)
+- [Website integrations & event API](docs/integrations-and-event-api.md)
+- [Technical roadmap](docs/technical-roadmap.md)
+- [ACT1033 hardware & protocol notes](docs/hardware-and-protocol-notes.md)
+- [Decisions & open questions](docs/decisions-and-open-questions.md)
 
-## Use on Android
+## Product direction
 
-1. Open the live HTTPS URL in **Chrome for Android**.
-2. Close/disconnect iPixel Color first; the panel generally accepts one BLE controller at a time.
-3. Tap **Connect panel** and select the device (usually named `LED_BLE.…`).
-4. Keep the page in the foreground while testing.
+1. **Text first:** native text commands are the primary target; raster text remains a fallback.
+2. **Hybrid:** combine image/animation regions with narration or status text.
+3. **Media:** render images, animations and selected video-derived frames at panel resolution.
+4. **Multi-source:** Commander and integrated websites, Android companion, and later n8n/webhooks.
+5. **Two panels:** single, mirrored, independent or extended layouts where actual hardware capability permits.
 
-## Current implementation status
+## Important status distinctions
 
-- [x] Mobile control UI and 64 × 16 preview.
-- [x] Web Bluetooth device picker filtered by `LED_BLE`.
-- [x] Connect/disconnect to GATT service `FA00`.
-- [x] Resolve write characteristic `FA02`.
-- [x] Subscribe to notifications on `FA03` and show raw notification bytes.
-- [x] Local image selection and metadata.
-- [ ] Image/text packet encoder and acknowledged 12 KiB transfer windows.
-- [ ] Verified physical write to ACT1033.
-- [ ] Notification gateway / Commander / FounderOS / n8n integrations.
+The browser app has physically connected to an ACT1033 and successfully transferred image frames with acknowledgements. Native text commands, memory persistence, dual-panel synchronisation, the notification engine, Android companion and public SDK are not yet verified/implemented. A 128 × 16 combined canvas is a target pending hardware validation.
 
-**Important:** this first build intentionally does not transmit image data. The protocol uses framed payloads, CRC32 and per-window acknowledgements. Sending incomplete or unverified frames could leave a transfer incomplete. Connection and notifications are real; the preview is illustrative, not a live screen mirror.
+## Existing controller
 
-## Known browser constraints
+- Live app: https://cosmodrom.github.io/signal/
+- Repository: https://github.com/cosmodrom/signal
+- GitHub Pages workflow: .github/workflows/pages.yml
 
-- Web Bluetooth requires HTTPS and a supported browser. Chrome for Android is the target for the first test.
-- Android may suspend Bluetooth when the browser is backgrounded or the phone is locked. A native companion service may be needed for reliable always-on notifications.
-- Disconnect iPixel Color before connecting cSignal.
+Use Chrome for Android over HTTPS for Web Bluetooth tests. Disconnect iPixel Color before connecting cSignal.
 
-## Protocol research / attribution
+## Domain
 
-Protocol research was informed by:
-- [akandr/ble-led-panel](https://github.com/akandr/ble-led-panel)
-- [lucagoc/pypixelcolor](https://github.com/lucagoc/pypixelcolor)
+The requested brief URL is https://signal.csmdr.nl/brief. GitHub Pages must be configured with the custom domain signal.csmdr.nl, and DNS must point that hostname to cosmodrom.github.io. The repository includes a CNAME file for GitHub Pages, but DNS and the Pages custom-domain setting must still be configured and verified separately.
 
-Review the upstream repositories' licences before copying or porting implementation code. This project currently implements its own minimal browser connection layer and does not bundle their code.
+## Naming
 
-## Development
-
-No build step or package manager is required. Serve the repository root over HTTPS (or use a local static server for UI-only development). Web Bluetooth will not work from an ordinary insecure remote HTTP origin.
+PRISM is a working proposal, not yet final legal or domain clearance. The repository name stays signal to avoid breaking the existing live controller while the product name is reviewed.
