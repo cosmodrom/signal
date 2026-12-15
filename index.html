@@ -5,107 +5,119 @@
 <meta name="theme-color" content="#080d18"><meta name="description" content="cSignal — mobile control surface for the Funscreen ACT1033 LED panel.">
 <title>cSignal — LED Control</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--line:#26344c;--cyan:#5de4f2;--muted:#91a1b9;--white:#edf5ff;--pink:#ff5ca8}
+:root{color-scheme:dark;--bg:#080d18;--line:#26344c;--cyan:#5de4f2;--muted:#91a1b9;--white:#edf5ff;--pink:#ff5ca8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#12334a 0,transparent 45%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-main{width:min(760px,100%);margin:auto;padding:24px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font-weight:800;letter-spacing:.13em;font-size:20px}.brand b{color:var(--cyan)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 9px}
-h1{font-size:clamp(28px,7vw,42px);line-height:1.08;margin:8px 0}.sub{color:var(--muted);max-width:560px;margin:10px 0 24px}.card{background:linear-gradient(145deg,#141f33,#0d1524);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 40px #0003}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:#69788e}.dot.on{background:#54e0a2;box-shadow:0 0 12px #54e0a2}
-button{border:0;border-radius:12px;padding:13px 16px;font-weight:700;font-size:14px;background:var(--cyan);color:#07121c;cursor:pointer}button.secondary{background:#1b2b42;color:var(--white);border:1px solid #33445f}button:disabled{opacity:.42;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.screen{background:#02060b;border:1px solid #263a4d;border-radius:12px;padding:14px;overflow:hidden}.matrix{display:grid;grid-template-columns:repeat(64,1fr);gap:2px;aspect-ratio:4/1}.px{background:#142333;border-radius:1px}.px.lit{background:#50dff0;box-shadow:0 0 5px #50dff077}
-.small{font-size:12px;color:var(--muted)}.log{background:#060b13;border:1px solid #1d2b3f;border-radius:10px;padding:10px;max-height:180px;overflow:auto;font:12px/1.6 ui-monospace,monospace;color:#a8c4d9;white-space:pre-wrap;overflow-wrap:anywhere}
-label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input[type=file]{width:100%;color:var(--muted)}.warning{border-left:3px solid var(--pink);padding:10px 12px;background:#ff5ca80c;color:#c7d2e3;font-size:13px;border-radius:5px}
-footer{color:#62748e;font-size:12px;text-align:center;padding:22px}
+main{width:min(760px,100%);margin:auto;padding:18px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 18px}.brand{font-weight:800;letter-spacing:.13em;font-size:20px}.brand b{color:var(--cyan)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 9px}
+h1{font-size:clamp(25px,7vw,36px);line-height:1.08;margin:8px 2px}.sub{color:var(--muted);margin:8px 2px 18px;font-size:13px}
+.card{background:linear-gradient(145deg,#141f33,#0d1524);border:1px solid var(--line);border-radius:16px;margin:10px 0;box-shadow:0 12px 40px #0003;overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;min-height:56px}.card-head::-webkit-details-marker{display:none}.head-left{display:flex;align-items:center;gap:10px;font-weight:750}.chev{color:var(--cyan);font-size:18px;transition:transform .2s}details[open] .chev{transform:rotate(180deg)}.card-body{padding:0 16px 16px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:#69788e;flex:none}.dot.on{background:#54e0a2;box-shadow:0 0 12px #54e0a2}
+button{border:0;border-radius:11px;padding:12px 14px;font-weight:700;font-size:13px;background:var(--cyan);color:#07121c;cursor:pointer}button.secondary{background:#1b2b42;color:var(--white);border:1px solid #33445f}button:disabled{opacity:.42;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.small{font-size:12px;color:var(--muted)}.feedback{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#080f1c;color:#b9d4e5;font-size:13px}
+.screen{background:#02060b;border:1px solid #263a4d;border-radius:12px;padding:10px;overflow:hidden}.matrix{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:4/1}.preview-empty{display:grid;place-items:center;min-height:90px;color:#71849e;font-size:12px;text-align:center}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input[type=file]{width:100%;color:var(--muted);font-size:12px}.warning{border-left:3px solid var(--pink);padding:10px 12px;background:#ff5ca80c;color:#c7d2e3;font-size:12px;border-radius:5px;margin-top:12px}
+.log{background:#060b13;border:1px solid #1d2b3f;border-radius:10px;padding:10px;height:190px;overflow:auto;font:11px/1.6 ui-monospace,monospace;color:#a8c4d9;white-space:pre-wrap;overflow-wrap:anywhere}
+.pin{font-size:11px;padding:7px 9px}.hint{padding:10px 12px;background:#102338;border-radius:10px;color:#b8d2e5;font-size:12px;margin:10px 0}.hint strong{color:var(--cyan)}
+details[open]>.card-body{animation:appear .18s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(-3px)}to{opacity:1;transform:none}}
+footer{color:#62748e;font-size:11px;text-align:center;padding:18px}
+body.pinned{overflow:hidden}body.pinned main{visibility:hidden}#pinnedView{display:none}body.pinned #pinnedView{display:flex;position:fixed;z-index:20;inset:0;background:#080d18;flex-direction:column;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);visibility:visible}
+.pinbar{display:flex;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-weight:750}.pincontent{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:10px}.pincontent .log{height:auto;flex:1}.pincontent .screen{flex:1;display:grid;place-items:center}.pincontent canvas{max-height:100%;width:100%;object-fit:contain}
+@media(min-width:650px){main{padding-top:26px}.card-head{padding:16px 18px}.card-body{padding:0 18px 18px}}
 </style></head>
 <body><main>
 <header class="top"><div class="brand">c<b>SIGNAL</b></div><div class="tag">ACT1033 · 64 × 16</div></header>
-<h1>Your panel.<br><span style="color:var(--cyan)">Your signal.</span></h1>
-<p class="sub">A mobile control surface for your Funscreen LED panel. Connect directly from this browser using Bluetooth Low Energy.</p>
-<section class="card">
-<div class="row"><strong>Panel connection</strong><div class="status"><span id="dot" class="dot"></span><span id="state">Not connected</span></div></div>
-<p class="small" id="device">Disconnect iPixel Color before connecting here. Only one app can control the panel at a time.</p><p id="feedback" role="status" aria-live="polite" style="margin:10px 0 0;padding:10px 12px;border:1px solid #26344c;border-radius:10px;background:#080f1c;color:#b9d4e5;font-size:13px">Checking browser Bluetooth support…</p>
-<div class="actions"><button id="connect">Connect panel</button><button class="secondary" id="disconnect" disabled>Disconnect</button></div>
-<div class="actions"><button class="secondary" id="readInfo" disabled>Read panel information</button></div>
-<p id="panelInfo" class="small" aria-live="polite">Device information has not been requested.</p>
-</section>
-<section class="card"><div class="row"><strong>Panel preview</strong><span class="small">64 × 16 pixels</span></div>
-<div class="screen"><div id="matrix" class="matrix" aria-label="64 by 16 LED preview"></div></div>
-<p class="small">Preview only — this is not yet a live mirror of the physical panel.</p></section>
-<section class="card"><strong>Image transfer</strong>
-<label for="image">Choose an image to prepare for the panel</label><input id="image" type="file" accept="image/*">
-<p id="fileinfo" class="small">Image preparation is available locally. Physical transfer is not enabled in this first online build.</p>
-<div class="warning">The panel’s FA02/FA03 transfer protocol requires acknowledged 12 KB data windows. This build deliberately does not send unverified packets to your hardware.</div>
-</section>
-<section class="card"><strong>Bluetooth diagnostics</strong><p class="small">Connection and notification events from the panel appear here.</p><div id="log" class="log">cSignal ready. Waiting for connection.</div></section>
+<h1>Your panel. <span style="color:var(--cyan)">Your signal.</span></h1>
+<p class="sub">A mobile control surface for your Funscreen LED panel.</p>
+
+<details class="card" id="previewPanel">
+<summary class="card-head"><span class="head-left"><span>▦</span> Preview <span class="small" id="previewBadge">64 × 16</span></span><span class="row"><button class="secondary pin" type="button" data-pin="preview">Expand</button><span class="chev">⌄</span></span></summary>
+<div class="card-body">
+<div class="screen"><canvas id="previewCanvas" class="matrix" width="64" height="16" aria-label="64 by 16 LED image preview"></canvas><div id="previewEmpty" class="preview-empty">Choose an image below to see how it fits the 64 × 16 panel.</div></div>
+<p class="small" id="previewNote">Preview is local only. It does not mirror the physical panel.</p>
+</div></details>
+
+<details class="card" id="connectionPanel" open>
+<summary class="card-head"><span class="head-left"><span>⌁</span> Connection</span><span class="row"><span class="status"><span id="dot" class="dot"></span><span id="state">Not connected</span></span><span class="chev">⌄</span></span></summary>
+<div class="card-body">
+<p class="small" id="device">Checking browser and Bluetooth readiness…</p>
+<div id="feedback" class="feedback" role="status" aria-live="polite">Checking browser support…</div>
+<div id="browserHelp" class="hint">cSignal checks browser support automatically. For a first-time connection, the browser requires you to tap the button below before it can show nearby compatible panels.</div>
+<div id="knownDevices" class="small" aria-live="polite"></div>
+<div class="actions"><button id="connect">Find compatible panels</button><button class="secondary" id="disconnect" disabled>Disconnect</button><button class="secondary" id="readInfo" disabled>Read panel information</button></div>
+<p id="panelInfo" class="small" aria-live="polite">Panel information will appear here after a read request.</p>
+</div></details>
+
+<details class="card" id="imagePanel">
+<summary class="card-head"><span class="head-left"><span>▧</span> Image</span><span class="chev">⌄</span></summary>
+<div class="card-body"><label for="image">Choose an image to prepare for the panel</label><input id="image" type="file" accept="image/*">
+<p id="fileinfo" class="small">No image selected. Supported by the browser: common image formats.</p>
+<div class="warning">Physical image transfer is not enabled yet. The transfer protocol needs acknowledged data windows; cSignal will not send unverified packets to your hardware.</div></div></details>
+
+<details class="card" id="diagnosticsPanel">
+<summary class="card-head"><span class="head-left"><span>⌘</span> Diagnostics</span><span class="row"><button class="secondary pin" type="button" data-pin="diagnostics">Pin to bottom</button><span class="chev">⌄</span></span></summary>
+<div class="card-body"><p class="small">Connection, permission and panel events.</p><div id="log" class="log">cSignal ready. Checking browser capability…</div></div></details>
 <footer>cSignal · Cosmodrom · Experimental hardware interface</footer>
 </main>
+
+<div id="pinnedView" aria-live="polite"><div class="pinbar"><span id="pinTitle">Diagnostics</span><button class="secondary" id="unpin" aria-label="Close expanded view">✕</button></div><div class="pincontent" id="pinContent"></div></div>
+
 <script>
-const SERVICE='000000fa-0000-1000-8000-00805f9b34fb';
-const WRITE='0000fa02-0000-1000-8000-00805f9b34fb';
-const NOTIFY='0000fa03-0000-1000-8000-00805f9b34fb';
-let device=null,server=null,writeChar=null,notifyChar=null,busy=false,infoPending=null,infoBusy=false;
+const SERVICE='000000fa-0000-1000-8000-00805f9b34fb',WRITE='0000fa02-0000-1000-8000-00805f9b34fb',NOTIFY='0000fa03-0000-1000-8000-00805f9b34fb';
+let device=null,server=null,writeChar=null,notifyChar=null,busy=false,infoPending=null,infoBusy=false,selectedImage=null,pinned=null;
 const $=id=>document.getElementById(id);
 function log(s){const t=new Date().toLocaleTimeString();$('log').textContent+='\n['+t+'] '+s;$('log').scrollTop=$('log').scrollHeight}
 function feedback(s,kind='info'){$('feedback').textContent=s;$('feedback').style.color=kind==='error'?'#ff9bbd':kind==='ok'?'#83efba':'#b9d4e5';$('feedback').style.borderColor=kind==='error'?'#8a3456':kind==='ok'?'#27664c':'#26344c'}
-function state(connected,name){$('dot').classList.toggle('on',connected);$('state').textContent=connected?'Connected':'Not connected';$('device').textContent=name||'Disconnect iPixel Color before connecting here. Only one app can control the panel at a time.';$('connect').disabled=connected||busy;$('disconnect').disabled=!connected;$('readInfo').disabled=!connected||infoBusy}
-function render(){const root=$('matrix');for(let i=0;i<1024;i++){const p=document.createElement('i');p.className='px'+((Math.floor(i/64)%5===0||i%17===0)?' lit':'');root.append(p)}}
+function state(connected,name){$('dot').classList.toggle('on',connected);$('state').textContent=connected?'Connected':'Not connected';$('device').textContent=name||'No panel connected. Power on the LED panel and keep iPixel Color disconnected.';$('connect').disabled=connected||busy;$('disconnect').disabled=!connected;$('readInfo').disabled=!connected||infoBusy}
+function renderPlaceholder(){const c=$('previewCanvas').getContext('2d');c.fillStyle='#07111d';c.fillRect(0,0,64,16);c.fillStyle='#1a5364';for(let x=0;x<64;x+=4)c.fillRect(x,0,2,16)}
 function browserCheck(){
- if(!window.isSecureContext){feedback('Bluetooth is blocked: this page is not HTTPS. Open the GitHub Pages HTTPS address.', 'error');log('Not a secure context; Web Bluetooth unavailable.');return false}
- if(!('bluetooth' in navigator)){feedback('This browser does not support Web Bluetooth. Open this page in Google Chrome on Android. Brave and many in-app browsers do not expose this API.', 'error');log('navigator.bluetooth is missing. Try Chrome for Android.');return false}
- feedback('Bluetooth is available in this browser. Tap Connect panel to open Android’s device picker.','ok');return true
+ if(!window.isSecureContext){feedback('Bluetooth needs a secure HTTPS page. Open the official GitHub Pages address.','error');$('browserHelp').textContent='Open https://cosmodrom.github.io/signal/ directly. Do not use an embedded browser preview.';log('Blocked: page is not a secure context.');return false}
+ if(!('bluetooth' in navigator)){feedback('This browser does not expose Web Bluetooth.','error');$('browserHelp').innerHTML='Open this page directly in <strong>Google Chrome on Android</strong>. If Chrome has Bluetooth disabled, enable the Web Bluetooth / nearby devices permission in browser settings, then reload.';log('navigator.bluetooth unavailable. Recommend Chrome for Android.');return false}
+ feedback('Browser supports Web Bluetooth. Checking Bluetooth availability and previously approved devices…','ok');return true
 }
-render();
-browserCheck();
-$('connect').addEventListener('click',async()=>{
- log('Connect button tapped.');
- if(busy)return;
+async function preflight(){
  if(!browserCheck())return;
- busy=true;$('connect').disabled=true;$('connect').textContent='Opening Bluetooth…';
- feedback('Opening Android Bluetooth device picker. Choose your LED_BLE panel when it appears…');
+ try{
+  if(navigator.bluetooth.getAvailability){const available=await navigator.bluetooth.getAvailability();if(!available){feedback('Bluetooth appears to be off or unavailable on this device. Turn on Android Bluetooth, then retry.','error');$('browserHelp').textContent='Enable Bluetooth in Android Quick Settings. Also allow Chrome to use Nearby devices / Bluetooth in Android app permissions, then reload this page.';return}}
+  let known=[];if(navigator.bluetooth.getDevices)known=await navigator.bluetooth.getDevices();
+  const compatible=known.filter(d=>d.name&&d.name.startsWith('LED_BLE'));
+  if(compatible.length){
+   $('knownDevices').textContent='Previously approved panel'+(compatible.length>1?'s':'')+': '+compatible.map(d=>d.name).join(', ')+'. Tap Find compatible panels to choose one.';
+   log('Found '+compatible.length+' previously authorised LED_BLE device(s).');
+  }else{$('knownDevices').textContent='No previously approved cSignal panel. Tap Find compatible panels to open the browser’s device picker.'}
+  $('browserHelp').innerHTML='Ready. <strong>First-time setup:</strong> turn on the panel, close iPixel Color, enable Android Bluetooth, then tap <strong>Find compatible panels</strong>. Allow the browser permission if asked and choose the device named LED_BLE…';
+ }catch(e){log('Bluetooth preflight: '+e.message);$('browserHelp').textContent='Allow Bluetooth / Nearby devices for your browser in Android settings, then reload and try again.'}
+}
+renderPlaceholder();preflight();
+$('connect').addEventListener('click',async()=>{
+ log('Device selection requested by user.');
+ if(busy||!browserCheck())return;
+ busy=true;$('connect').disabled=true;$('connect').textContent='Opening device picker…';feedback('Choose the LED_BLE panel in the Android device picker. Only compatible devices are shown.');
  try{
   device=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'LED_BLE'}],optionalServices:[SERVICE]});
-  device.addEventListener('gattserverdisconnected',()=>{log('Panel disconnected.');state(false,device?.name||'');feedback('Panel disconnected. Tap Connect panel to reconnect.')});
-  log('Selected '+(device.name||'LED panel'));feedback('Found '+(device.name||'LED panel')+'. Connecting…');
+  device.addEventListener('gattserverdisconnected',()=>{log('Panel disconnected.');writeChar=null;notifyChar=null;state(false);feedback('Panel disconnected. You can reconnect when ready.');$('connectionPanel').open=true});
+  log('Selected '+(device.name||'LED panel'));feedback('Selected '+(device.name||'LED panel')+'. Connecting…');
   server=await device.gatt.connect();log('GATT connected.');
-  const services=await server.getPrimaryServices();
-  log('Discovered GATT services: '+services.map(s=>s.uuid).join(', '));
-  const service=services.find(s=>s.uuid.toLowerCase()===SERVICE);
-  if(!service)throw new Error('Expected panel service '+SERVICE+' not found. Services discovered: '+services.map(s=>s.uuid).join(', '));
+  const services=await server.getPrimaryServices();log('Discovered GATT services: '+services.map(s=>s.uuid).join(', '));
+  const service=services.find(s=>s.uuid.toLowerCase()===SERVICE);if(!service)throw new Error('Expected service not found: '+services.map(s=>s.uuid).join(', '));
   writeChar=await service.getCharacteristic(WRITE);log('FA02 write characteristic ready.');
-  try{notifyChar=await service.getCharacteristic(NOTIFY);notifyChar.addEventListener('characteristicvaluechanged',e=>{const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);const hex=Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' ');log('FA03 notification: '+hex);if(infoPending){const pending=infoPending;infoPending=null;pending(a)}});await notifyChar.startNotifications();log('FA03 notifications enabled.')}
-  catch(e){log('FA03 notification setup: '+e.message)}
-  state(true,device.name||'LED panel');feedback('Connected to '+(device.name||'LED panel')+'. Bluetooth link is established.','ok');
- }catch(e){
-  const msg=e?.message||String(e);log('Connection error: '+msg);
-  feedback(e.name==='NotFoundError'?'No panel selected. Make sure the panel is powered on and try again.':e.name==='NotAllowedError'?'Bluetooth permission was denied or the picker was cancelled. Allow access and retry.':e.name==='SecurityError'?'Browser security blocked Bluetooth. Open the HTTPS page directly in Chrome.':'Could not connect: '+msg,'error');
-  state(false);
- }finally{busy=false;$('connect').textContent='Connect panel';$('connect').disabled=!!device?.gatt?.connected}
+  notifyChar=await service.getCharacteristic(NOTIFY);
+  notifyChar.addEventListener('characteristicvaluechanged',e=>{const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);log('FA03 notification: '+Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' '));if(infoPending){const p=infoPending;infoPending=null;p(a)}});
+  await notifyChar.startNotifications();log('FA03 notifications enabled.');
+  state(true,device.name||'LED panel');feedback('Connected. Two-way Bluetooth communication is ready.','ok');$('connectionPanel').open=false;
+ }catch(e){device=null;const m=e?.message||String(e);log('Connection error: '+m);feedback(e.name==='NotFoundError'?'No panel selected. Check that the panel is powered on.':e.name==='NotAllowedError'?'Permission denied or picker cancelled. Allow Bluetooth access and retry.':e.name==='SecurityError'?'Browser security blocked Bluetooth. Use the HTTPS page in Chrome.':'Could not connect: '+m,'error');$('connectionPanel').open=true}
+ finally{busy=false;$('connect').textContent='Find compatible panels';$('connect').disabled=!!device?.gatt?.connected}
 });
 $('readInfo').addEventListener('click',async()=>{
  if(!writeChar||!notifyChar||!device?.gatt?.connected||infoBusy)return;
  infoBusy=true;state(true,device.name||'LED panel');$('panelInfo').textContent='Requesting read-only device information…';
- const now=new Date();
- const payload=new Uint8Array([0x08,0x00,0x01,0x80,now.getHours(),now.getMinutes(),now.getSeconds(),0x00]);
- try{
-  const response=await new Promise(async(resolve,reject)=>{
-   const timer=setTimeout(()=>{if(infoPending){infoPending=null;reject(new Error('No response received within 5 seconds.'))}},5000);
-   infoPending=data=>{clearTimeout(timer);resolve(new Uint8Array(data))};
-   try{
-    if(writeChar.writeValueWithResponse)await writeChar.writeValueWithResponse(payload);
-    else await writeChar.writeValue(payload);
-    log('Sent read-only device-info request: '+Array.from(payload).map(x=>x.toString(16).padStart(2,'0')).join(' '));
-   }catch(err){clearTimeout(timer);infoPending=null;reject(err)}
-  });
-  const type=response.length>4?response[4]:null;
-  const known={131:'64 × 16 (LED Type 3)'};
-  const description=type===null?'Response too short to identify device type.':(known[type]||'Unmapped device type');
-  $('panelInfo').textContent='Response received · '+response.length+' bytes · Device type: '+(type===null?'unknown':type)+' · '+description;
-  log('Device info parsed: type '+(type===null?'unknown':type)+'; '+description);
-  feedback('Read-only device information received. No display content was changed.','ok');
- }catch(err){
-  $('panelInfo').textContent='Device information unavailable: '+err.message;
-  log('Device-info request failed: '+err.message);
-  feedback('Could not read device information. The connection remains available; check the diagnostics.','error');
- }finally{infoBusy=false;state(!!device?.gatt?.connected,device?.name||'')}
+ const n=new Date(),payload=new Uint8Array([8,0,1,128,n.getHours(),n.getMinutes(),n.getSeconds(),0]);
+ try{const response=await new Promise(async(resolve,reject)=>{const timer=setTimeout(()=>{if(infoPending){infoPending=null;reject(new Error('No response within 5 seconds.'))}},5000);infoPending=d=>{clearTimeout(timer);resolve(new Uint8Array(d))};try{if(writeChar.writeValueWithResponse)await writeChar.writeValueWithResponse(payload);else await writeChar.writeValue(payload);log('Sent read-only device-info request: '+Array.from(payload).map(x=>x.toString(16).padStart(2,'0')).join(' '))}catch(e){clearTimeout(timer);infoPending=null;reject(e)}});const type=response.length>4?response[4]:null;const desc=type===131?'64 × 16 (LED Type 3)':'Unmapped device type';$('panelInfo').textContent='Response · '+response.length+' bytes · Type '+type+' · '+desc;log('Device info parsed: type '+type+'; '+desc);feedback('Device information received. Display content was not changed.','ok')}
+ catch(e){$('panelInfo').textContent='Could not read device information: '+e.message;log('Device-info request failed: '+e.message);feedback('Read request failed. Check diagnostics.','error')}
+ finally{infoBusy=false;state(!!device?.gatt?.connected,device?.name||'')}
 });
-$('disconnect').addEventListener('click',()=>{if(device?.gatt?.connected)device.gatt.disconnect();state(false);feedback('Disconnected.','info')});
-$('image').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f){$('fileinfo').textContent='Image preparation is available locally.';return}try{const bmp=await createImageBitmap(f);$('fileinfo').textContent=f.name+' · '+bmp.width+' × '+bmp.height+' · '+(f.size/1024).toFixed(1)+' KB. Selected; transfer remains disabled until ACK handling is validated.';bmp.close()}catch(err){$('fileinfo').textContent='Could not read image: '+err.message}});
+$('disconnect').addEventListener('click',()=>{if(device?.gatt?.connected)device.gatt.disconnect();writeChar=null;notifyChar=null;state(false);feedback('Disconnected.','info');$('connectionPanel').open=true});
+$('image').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(selectedImage)URL.revokeObjectURL(selectedImage);selectedImage=URL.createObjectURL(f);const bmp=await createImageBitmap(f);const canvas=$('previewCanvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,64,16);const scale=Math.min(64/bmp.width,16/bmp.height),w=bmp.width*scale,h=bmp.height*scale,x=(64-w)/2,y=(16-h)/2;ctx.drawImage(bmp,x,y,w,h);bmp.close();$('previewEmpty').style.display='none';$('previewNote').textContent='Image fitted inside the 64 × 16 preview. Physical transfer is not enabled.';$('fileinfo').textContent=f.name+' · '+bmp.width+' × '+bmp.height+' · '+(f.size/1024).toFixed(1)+' KB · preview prepared.';$('previewBadge').textContent='Image ready';$('previewPanel').open=true;log('Prepared local preview for '+f.name)}catch(err){$('fileinfo').textContent='Could not prepare image: '+err.message}});
+document.querySelectorAll('[data-pin]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pin(b.dataset.pin)}));
+function pin(which){pinned=which;const target=which==='diagnostics'?'log':'previewCanvas';$('pinTitle').textContent=which==='diagnostics'?'Diagnostics terminal':'Panel preview';const host=$('pinContent');host.replaceChildren();if(which==='diagnostics'){const note=document.createElement('div');note.className='small';note.textContent='Live Bluetooth and panel events';host.append(note);host.append($('log'))}else{const screen=document.createElement('div');screen.className='screen';screen.style.flex='1';screen.style.display='grid';screen.style.placeItems='center';screen.append($('previewCanvas'));host.append(screen)}document.body.classList.add('pinned')}
+function unpin(){if(!pinned)return;if(pinned==='diagnostics')$('diagnosticsPanel').querySelector('.card-body').append($('log'));else $('previewPanel').querySelector('.screen').prepend($('previewCanvas'));document.body.classList.remove('pinned');pinned=null}
+$('unpin').addEventListener('click',unpin);
 </script></body></html>
