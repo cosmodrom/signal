@@ -23,6 +23,8 @@ footer{color:#62748e;font-size:12px;text-align:center;padding:22px}
 <div class="row"><strong>Panel connection</strong><div class="status"><span id="dot" class="dot"></span><span id="state">Not connected</span></div></div>
 <p class="small" id="device">Disconnect iPixel Color before connecting here. Only one app can control the panel at a time.</p><p id="feedback" role="status" aria-live="polite" style="margin:10px 0 0;padding:10px 12px;border:1px solid #26344c;border-radius:10px;background:#080f1c;color:#b9d4e5;font-size:13px">Checking browser Bluetooth support…</p>
 <div class="actions"><button id="connect">Connect panel</button><button class="secondary" id="disconnect" disabled>Disconnect</button></div>
+<div class="actions"><button class="secondary" id="readInfo" disabled>Read panel information</button></div>
+<p id="panelInfo" class="small" aria-live="polite">Device information has not been requested.</p>
 </section>
 <section class="card"><div class="row"><strong>Panel preview</strong><span class="small">64 × 16 pixels</span></div>
 <div class="screen"><div id="matrix" class="matrix" aria-label="64 by 16 LED preview"></div></div>
@@ -39,11 +41,11 @@ footer{color:#62748e;font-size:12px;text-align:center;padding:22px}
 const SERVICE='000000fa-0000-1000-8000-00805f9b34fb';
 const WRITE='0000fa02-0000-1000-8000-00805f9b34fb';
 const NOTIFY='0000fa03-0000-1000-8000-00805f9b34fb';
-let device=null,server=null,writeChar=null,notifyChar=null,busy=false;
+let device=null,server=null,writeChar=null,notifyChar=null,busy=false,infoPending=null,infoBusy=false;
 const $=id=>document.getElementById(id);
 function log(s){const t=new Date().toLocaleTimeString();$('log').textContent+='\n['+t+'] '+s;$('log').scrollTop=$('log').scrollHeight}
 function feedback(s,kind='info'){$('feedback').textContent=s;$('feedback').style.color=kind==='error'?'#ff9bbd':kind==='ok'?'#83efba':'#b9d4e5';$('feedback').style.borderColor=kind==='error'?'#8a3456':kind==='ok'?'#27664c':'#26344c'}
-function state(connected,name){$('dot').classList.toggle('on',connected);$('state').textContent=connected?'Connected':'Not connected';$('device').textContent=name||'Disconnect iPixel Color before connecting here. Only one app can control the panel at a time.';$('connect').disabled=connected||busy;$('disconnect').disabled=!connected}
+function state(connected,name){$('dot').classList.toggle('on',connected);$('state').textContent=connected?'Connected':'Not connected';$('device').textContent=name||'Disconnect iPixel Color before connecting here. Only one app can control the panel at a time.';$('connect').disabled=connected||busy;$('disconnect').disabled=!connected;$('readInfo').disabled=!connected||infoBusy}
 function render(){const root=$('matrix');for(let i=0;i<1024;i++){const p=document.createElement('i');p.className='px'+((Math.floor(i/64)%5===0||i%17===0)?' lit':'');root.append(p)}}
 function browserCheck(){
  if(!window.isSecureContext){feedback('Bluetooth is blocked: this page is not HTTPS. Open the GitHub Pages HTTPS address.', 'error');log('Not a secure context; Web Bluetooth unavailable.');return false}
@@ -68,7 +70,7 @@ $('connect').addEventListener('click',async()=>{
   const service=services.find(s=>s.uuid.toLowerCase()===SERVICE);
   if(!service)throw new Error('Expected panel service '+SERVICE+' not found. Services discovered: '+services.map(s=>s.uuid).join(', '));
   writeChar=await service.getCharacteristic(WRITE);log('FA02 write characteristic ready.');
-  try{notifyChar=await service.getCharacteristic(NOTIFY);await notifyChar.startNotifications();notifyChar.addEventListener('characteristicvaluechanged',e=>{const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);log('FA03 notification: '+Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' '))});log('FA03 notifications enabled.')}
+  try{notifyChar=await service.getCharacteristic(NOTIFY);notifyChar.addEventListener('characteristicvaluechanged',e=>{const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);const hex=Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' ');log('FA03 notification: '+hex);if(infoPending){const pending=infoPending;infoPending=null;pending(a)}});await notifyChar.startNotifications();log('FA03 notifications enabled.')}
   catch(e){log('FA03 notification setup: '+e.message)}
   state(true,device.name||'LED panel');feedback('Connected to '+(device.name||'LED panel')+'. Bluetooth link is established.','ok');
  }catch(e){
@@ -76,6 +78,33 @@ $('connect').addEventListener('click',async()=>{
   feedback(e.name==='NotFoundError'?'No panel selected. Make sure the panel is powered on and try again.':e.name==='NotAllowedError'?'Bluetooth permission was denied or the picker was cancelled. Allow access and retry.':e.name==='SecurityError'?'Browser security blocked Bluetooth. Open the HTTPS page directly in Chrome.':'Could not connect: '+msg,'error');
   state(false);
  }finally{busy=false;$('connect').textContent='Connect panel';$('connect').disabled=!!device?.gatt?.connected}
+});
+$('readInfo').addEventListener('click',async()=>{
+ if(!writeChar||!notifyChar||!device?.gatt?.connected||infoBusy)return;
+ infoBusy=true;state(true,device.name||'LED panel');$('panelInfo').textContent='Requesting read-only device information…';
+ const now=new Date();
+ const payload=new Uint8Array([0x08,0x00,0x01,0x80,now.getHours(),now.getMinutes(),now.getSeconds(),0x00]);
+ try{
+  const response=await new Promise(async(resolve,reject)=>{
+   const timer=setTimeout(()=>{if(infoPending){infoPending=null;reject(new Error('No response received within 5 seconds.'))}},5000);
+   infoPending=data=>{clearTimeout(timer);resolve(new Uint8Array(data))};
+   try{
+    if(writeChar.writeValueWithResponse)await writeChar.writeValueWithResponse(payload);
+    else await writeChar.writeValue(payload);
+    log('Sent read-only device-info request: '+Array.from(payload).map(x=>x.toString(16).padStart(2,'0')).join(' '));
+   }catch(err){clearTimeout(timer);infoPending=null;reject(err)}
+  });
+  const type=response.length>4?response[4]:null;
+  const known={131:'64 × 16 (LED Type 3)'};
+  const description=type===null?'Response too short to identify device type.':(known[type]||'Unmapped device type');
+  $('panelInfo').textContent='Response received · '+response.length+' bytes · Device type: '+(type===null?'unknown':type)+' · '+description;
+  log('Device info parsed: type '+(type===null?'unknown':type)+'; '+description);
+  feedback('Read-only device information received. No display content was changed.','ok');
+ }catch(err){
+  $('panelInfo').textContent='Device information unavailable: '+err.message;
+  log('Device-info request failed: '+err.message);
+  feedback('Could not read device information. The connection remains available; check the diagnostics.','error');
+ }finally{infoBusy=false;state(!!device?.gatt?.connected,device?.name||'')}
 });
 $('disconnect').addEventListener('click',()=>{if(device?.gatt?.connected)device.gatt.disconnect();state(false);feedback('Disconnected.','info')});
 $('image').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f){$('fileinfo').textContent='Image preparation is available locally.';return}try{const bmp=await createImageBitmap(f);$('fileinfo').textContent=f.name+' · '+bmp.width+' × '+bmp.height+' · '+(f.size/1024).toFixed(1)+' KB. Selected; transfer remains disabled until ACK handling is validated.';bmp.close()}catch(err){$('fileinfo').textContent='Could not read image: '+err.message}});
