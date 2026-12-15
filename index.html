@@ -14,22 +14,19 @@ h1{font-size:clamp(25px,7vw,36px);line-height:1.08;margin:8px 2px}.sub{color:var
 button{border:0;border-radius:11px;padding:12px 14px;font-weight:700;font-size:13px;background:var(--cyan);color:#07121c;cursor:pointer}button.secondary{background:#1b2b42;color:var(--white);border:1px solid #33445f}button:disabled{opacity:.42;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
 .small{font-size:12px;color:var(--muted)}.feedback{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#080f1c;color:#b9d4e5;font-size:13px}
 .screen{background:#02060b;border:1px solid #263a4d;border-radius:12px;padding:10px;overflow:hidden}.matrix{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:4/1}.preview-empty{display:grid;place-items:center;min-height:90px;color:#71849e;font-size:12px;text-align:center}
-label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input[type=file]{width:100%;color:var(--muted);font-size:12px}.warning{border-left:3px solid var(--pink);padding:10px 12px;background:#ff5ca80c;color:#c7d2e3;font-size:12px;border-radius:5px;margin-top:12px}
-.log{background:#060b13;border:1px solid #1d2b3f;border-radius:10px;padding:10px;height:190px;overflow:auto;font:11px/1.6 ui-monospace,monospace;color:#a8c4d9;white-space:pre-wrap;overflow-wrap:anywhere}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input[type=file]{width:100%;color:var(--muted);font-size:12px}
+.log{background:#03070c;border:0;border-radius:0;padding:7px 9px;height:100%;min-height:0;overflow:auto;font:11px/1.6 ui-monospace,monospace;color:#a8c4d9;white-space:pre-wrap;overflow-wrap:anywhere}
 .pin{font-size:11px;padding:7px 9px}.hint{padding:10px 12px;background:#102338;border-radius:10px;color:#b8d2e5;font-size:12px;margin:10px 0}.hint strong{color:var(--cyan)}
 details[open]>.card-body{animation:appear .18s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(-3px)}to{opacity:1;transform:none}}
 footer{color:#62748e;font-size:11px;text-align:center;padding:18px}
-#pinnedView{display:none}body.diagnostics-docked #pinnedView{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:0;background:#050a12;flex-direction:column;padding:0 0 env(safe-area-inset-bottom);border-top:1px solid #24445a;box-shadow:0 -8px 28px #0008}
-#pinnedView .pinbar{display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 10px;border:0;cursor:pointer;user-select:none}
+#pinnedView{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:0;background:#050a12;flex-direction:column;padding:0 0 env(safe-area-inset-bottom);border-top:1px solid #24445a;box-shadow:0 -8px 28px #0008}
+#pinnedView .pinbar{display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 10px;user-select:none;cursor:pointer}
 #pinnedView .pinbar .pin-spacer{flex:1}
 #pinnedView .pincontent{display:none;min-height:0;padding:0}
-body.diagnostics-docked #pinnedView.expanded .pincontent{display:flex;height:34vh;max-height:42vh}
+#pinnedView.expanded .pincontent{display:flex;height:34vh;max-height:42vh}
 #pinnedView .pincontent .log{height:100%;flex:1;min-height:0;width:100%;margin:0;padding:7px 9px;border:0;border-radius:0;background:#03070c;font-size:11px;overflow:auto}
 #pinnedView .dock-action{padding:7px 10px;border-radius:8px;font-size:11px}
-body.preview-pinned{overflow:hidden}body.preview-pinned main{visibility:hidden}body.preview-pinned #pinnedView{display:flex;position:fixed;z-index:30;inset:0;background:#080d18;flex-direction:column;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);visibility:visible}
-body.preview-pinned #pinnedView .pincontent{display:flex;flex:1}
-#pinnedView .pincontent .screen{flex:1;display:grid;place-items:center}
-#pinnedView .pincontent canvas{max-height:100%;width:100%;object-fit:contain}
+main{padding-bottom:calc(58px + env(safe-area-inset-bottom))}body.diagnostics-expanded main{padding-bottom:calc(36vh + 58px + env(safe-area-inset-bottom))}
 @media(min-width:650px){main{padding-top:26px}.card-head{padding:16px 18px}.card-body{padding:0 18px 18px}}
 </style></head>
 <body><main>
@@ -59,23 +56,20 @@ body.preview-pinned #pinnedView .pincontent{display:flex;flex:1}
 <summary class="card-head"><span class="head-left"><span>▧</span> Image</span><span class="chev">⌄</span></summary>
 <div class="card-body"><label for="image">Choose an image to prepare for the panel</label><input id="image" type="file" accept="image/*">
 <p id="fileinfo" class="small">No image selected. Supported by the browser: common image formats.</p>
-<div class="warning">Physical image transfer is not enabled yet. The transfer protocol needs acknowledged data windows; cSignal will not send unverified packets to your hardware.</div></div></details>
+<div class="actions"><button id="sendImage" disabled>Send image to panel</button></div><p id="transferStatus" class="small" role="status" aria-live="polite">Connect the panel and select an image to enable transfer.</p></div></details>
 
-<details class="card" id="diagnosticsPanel">
-<summary class="card-head"><span class="head-left"><span>⌘</span> Diagnostics</span><span class="row"><button class="secondary pin" type="button" data-pin="diagnostics">Dock at bottom</button><span class="chev">⌄</span></span></summary>
-<div class="card-body"><p class="small">Connection, permission and panel events.</p><div id="log" class="log">cSignal ready. Checking browser capability…</div></div></details>
 <footer>cSignal · Cosmodrom · Experimental hardware interface</footer>
 </main>
 
-<div id="pinnedView" aria-live="polite"><div class="pinbar" id="dockBar"><span id="pinTitle">Diagnostics</span><span class="pin-spacer"></span><button class="secondary dock-action" id="copyLog" type="button">Copy</button><button class="secondary dock-action" id="unpin" type="button" aria-label="Return diagnostics to panel">✕</button><span id="dockChevron" aria-hidden="true">⌃</span></div><div class="pincontent" id="pinContent"></div></div>
+<div id="pinnedView" aria-label="Live diagnostics monitor"><div class="pinbar" id="dockBar" role="button" tabindex="0" aria-expanded="false"><span>⌘ DIAGNOSTICS</span><span class="pin-spacer"></span><button class="secondary dock-action" id="copyLog" type="button">Copy</button><span id="dockChevron" aria-hidden="true">⌃</span></div><div class="pincontent" id="pinContent"><div id="log" class="log">cSignal ready. Checking browser capability…</div></div></div>
 
 <script>
 const SERVICE='000000fa-0000-1000-8000-00805f9b34fb',WRITE='0000fa02-0000-1000-8000-00805f9b34fb',NOTIFY='0000fa03-0000-1000-8000-00805f9b34fb';
-let device=null,server=null,writeChar=null,notifyChar=null,busy=false,infoPending=null,infoBusy=false,selectedImage=null,pinned=null;
+let device=null,server=null,writeChar=null,notifyChar=null,busy=false,infoPending=null,transferPending=null,infoBusy=false,transferBusy=false,selectedImage=null,pinned=null;
 const $=id=>document.getElementById(id);
 function log(s){const t=new Date().toLocaleTimeString();$('log').textContent+='\n['+t+'] '+s;$('log').scrollTop=$('log').scrollHeight}
 function feedback(s,kind='info'){$('feedback').textContent=s;$('feedback').style.color=kind==='error'?'#ff9bbd':kind==='ok'?'#83efba':'#b9d4e5';$('feedback').style.borderColor=kind==='error'?'#8a3456':kind==='ok'?'#27664c':'#26344c'}
-function state(connected,name){$('dot').classList.toggle('on',connected);$('state').textContent=connected?'Connected':'Not connected';$('device').textContent=name||'No panel connected. Power on the LED panel and keep iPixel Color disconnected.';$('connect').disabled=connected||busy;$('disconnect').disabled=!connected;$('readInfo').disabled=!connected||infoBusy}
+function state(connected,name){$('dot').classList.toggle('on',connected);$('state').textContent=connected?'Connected':'Not connected';$('device').textContent=name||'No panel connected. Power on the LED panel and keep iPixel Color disconnected.';$('connect').disabled=connected||busy;$('disconnect').disabled=!connected;$('readInfo').disabled=!connected||infoBusy;$('sendImage').disabled=!connected||!selectedImage||transferBusy}
 function renderPlaceholder(){const c=$('previewCanvas').getContext('2d');c.fillStyle='#07111d';c.fillRect(0,0,64,16);c.fillStyle='#1a5364';for(let x=0;x<64;x+=4)c.fillRect(x,0,2,16)}
 function browserCheck(){
  if(!window.isSecureContext){feedback('Bluetooth needs a secure HTTPS page. Open the official GitHub Pages address.','error');$('browserHelp').textContent='Open https://cosmodrom.github.io/signal/ directly. Do not use an embedded browser preview.';log('Blocked: page is not a secure context.');return false}
@@ -109,7 +103,7 @@ $('connect').addEventListener('click',async()=>{
   const service=services.find(s=>s.uuid.toLowerCase()===SERVICE);if(!service)throw new Error('Expected service not found: '+services.map(s=>s.uuid).join(', '));
   writeChar=await service.getCharacteristic(WRITE);log('FA02 write characteristic ready.');
   notifyChar=await service.getCharacteristic(NOTIFY);
-  notifyChar.addEventListener('characteristicvaluechanged',e=>{const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);log('FA03 notification: '+Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' '));if(infoPending){const p=infoPending;infoPending=null;p(a)}});
+  notifyChar.addEventListener('characteristicvaluechanged',e=>{const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);log('FA03 notification: '+Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' '));if(infoPending){const p=infoPending;infoPending=null;p(a)}else if(transferPending){const p=transferPending;transferPending=null;p(a)}});
   await notifyChar.startNotifications();log('FA03 notifications enabled.');
   state(true,device.name||'LED panel');feedback('Connected. Two-way Bluetooth communication is ready.','ok');$('connectionPanel').open=false;
  }catch(e){device=null;const m=e?.message||String(e);log('Connection error: '+m);feedback(e.name==='NotFoundError'?'No panel selected. Check that the panel is powered on.':e.name==='NotAllowedError'?'Permission denied or picker cancelled. Allow Bluetooth access and retry.':e.name==='SecurityError'?'Browser security blocked Bluetooth. Use the HTTPS page in Chrome.':'Could not connect: '+m,'error');$('connectionPanel').open=true}
@@ -124,32 +118,44 @@ $('readInfo').addEventListener('click',async()=>{
  finally{infoBusy=false;state(!!device?.gatt?.connected,device?.name||'')}
 });
 $('disconnect').addEventListener('click',()=>{if(device?.gatt?.connected)device.gatt.disconnect();writeChar=null;notifyChar=null;state(false);feedback('Disconnected.','info');$('connectionPanel').open=true});
-$('image').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(selectedImage)URL.revokeObjectURL(selectedImage);selectedImage=URL.createObjectURL(f);const bmp=await createImageBitmap(f);const canvas=$('previewCanvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,64,16);const scale=Math.min(64/bmp.width,16/bmp.height),w=bmp.width*scale,h=bmp.height*scale,x=(64-w)/2,y=(16-h)/2;ctx.drawImage(bmp,x,y,w,h);bmp.close();$('previewEmpty').style.display='none';$('previewNote').textContent='Image fitted inside the 64 × 16 preview. Physical transfer is not enabled.';$('fileinfo').textContent=f.name+' · '+bmp.width+' × '+bmp.height+' · '+(f.size/1024).toFixed(1)+' KB · preview prepared.';$('previewBadge').textContent='Image ready';$('previewPanel').open=true;log('Prepared local preview for '+f.name)}catch(err){$('fileinfo').textContent='Could not prepare image: '+err.message}});
+
+function crc32(bytes){let crc=0xffffffff;for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}return (crc^0xffffffff)>>>0}
+function le32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
+function waitForWindowAck(){return new Promise((resolve,reject)=>{const done=data=>{clearTimeout(timer);resolve(data)};const timer=setTimeout(()=>{if(transferPending===done)transferPending=null;reject(new Error('No panel acknowledgement received within 8 seconds.'))},8000);transferPending=done})}
+$('sendImage').addEventListener('click',async()=>{
+ if(!writeChar||!notifyChar||!device?.gatt?.connected||!selectedImage||transferBusy)return;
+ transferBusy=true;state(true,device.name||'');$('sendImage').textContent='Sending…';$('transferStatus').textContent='Preparing PNG frame…';
+ try{
+  const blob=await new Promise((resolve,reject)=>$('previewCanvas').toBlob(b=>b?resolve(b):reject(new Error('Could not encode preview as PNG.')),'image/png'));
+  const bytes=new Uint8Array(await blob.arrayBuffer());if(!bytes.length)throw new Error('The prepared image is empty.');
+  const crc=crc32(bytes),windowSize=12*1024,chunkSize=244,totalWindows=Math.ceil(bytes.length/windowSize);
+  log('Image transfer started: '+bytes.length+' PNG bytes; CRC32 '+crc.toString(16).padStart(8,'0')+'; '+totalWindows+' acknowledged window(s).');
+  for(let wi=0;wi<totalWindows;wi++){
+   const part=bytes.slice(wi*windowSize,Math.min((wi+1)*windowSize,bytes.length)),option=wi===0?0:2;
+   const header=new Uint8Array([2,0,option,...le32(bytes.length),...le32(crc),0,0]),frame=new Uint8Array(header.length+part.length);frame.set(header);frame.set(part,header.length);
+   const packet=new Uint8Array(frame.length+2),plen=frame.length+2;packet[0]=plen&255;packet[1]=(plen>>>8)&255;packet.set(frame,2);
+   const ack=waitForWindowAck();
+   for(let off=0;off<packet.length;off+=chunkSize){const chunk=packet.slice(off,Math.min(off+chunkSize,packet.length));if(writeChar.writeValueWithoutResponse)await writeChar.writeValueWithoutResponse(chunk);else if(writeChar.writeValueWithResponse)await writeChar.writeValueWithResponse(chunk);else await writeChar.writeValue(chunk);$('transferStatus').textContent='Sending window '+(wi+1)+'/'+totalWindows+' · '+Math.min(off+chunk.length,packet.length)+'/'+packet.length+' bytes'}
+   const reply=await ack;log('Window '+(wi+1)+'/'+totalWindows+' acknowledged ('+reply.length+' notification bytes).');
+  }
+  $('transferStatus').textContent='Panel acknowledged all data windows. Check the physical display.';feedback('Image data acknowledged by the panel. Check the physical display.','ok');log('Image transfer completed successfully.');
+ }catch(e){if(transferPending)transferPending=null;$('transferStatus').textContent='Transfer stopped: '+e.message;feedback('Image transfer did not complete: '+e.message,'error');log('Image transfer error: '+e.message)}
+ finally{transferBusy=false;$('sendImage').textContent='Send image to panel';state(!!device?.gatt?.connected,device?.name||'')}
+});
+
+$('image').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{selectedImage=f;const bmp=await createImageBitmap(f),iw=bmp.width,ih=bmp.height,canvas=$('previewCanvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,64,16);const scale=Math.min(64/iw,16/ih),w=iw*scale,h=ih*scale,x=(64-w)/2,y=(16-h)/2;ctx.drawImage(bmp,x,y,w,h);bmp.close();$('previewEmpty').style.display='none';$('previewNote').textContent='Prepared 64 × 16 frame. Ready to send when connected.';$('fileinfo').textContent=f.name+' · '+iw+' × '+ih+' · '+(f.size/1024).toFixed(1)+' KB · preview prepared.';$('previewBadge').textContent='Image ready';$('previewPanel').open=true;$('transferStatus').textContent='Ready to send to the connected panel.';state(!!device?.gatt?.connected,device?.name||'');log('Prepared local preview for '+f.name)}catch(err){$('fileinfo').textContent='Could not prepare image: '+err.message}});
 document.querySelectorAll('[data-pin]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pin(b.dataset.pin)}));
 function pin(which){
- pinned=which;const host=$('pinContent');host.replaceChildren();
- $('pinTitle').textContent=which==='diagnostics'?'Diagnostics':'Panel preview';
- if(which==='diagnostics'){
-  host.append($('log'));$('pinnedView').classList.remove('expanded');document.body.classList.add('diagnostics-docked');
-  $('dockChevron').textContent='⌃';log('Diagnostics docked to bottom edge.');
- }else{
-  const screen=document.createElement('div');screen.className='screen';screen.style.flex='1';screen.style.display='grid';screen.style.placeItems='center';screen.append($('previewCanvas'));host.append(screen);
-  document.body.classList.add('preview-pinned');
- }
+ if(which!=='preview')return;
+ const overlay=document.createElement('div');overlay.style.cssText='position:fixed;inset:0;z-index:40;background:#080d18;padding:env(safe-area-inset-top) 12px calc(58px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px';
+ const bar=document.createElement('div');bar.style.cssText='display:flex;justify-content:space-between;align-items:center;min-height:42px';bar.innerHTML='<strong>PREVIEW · 64 × 16</strong><button class="secondary" type="button">Close</button>';bar.querySelector('button').onclick=()=>{overlay.remove();$('previewPanel').querySelector('.screen').prepend($('previewCanvas'))};
+ const screen=document.createElement('div');screen.className='screen';screen.style.cssText='flex:1;display:grid;place-items:center';screen.append($('previewCanvas'));overlay.append(bar,screen);document.body.append(overlay);
 }
-function unpin(){
- if(!pinned)return;
- if(pinned==='diagnostics'){$('diagnosticsPanel').querySelector('.card-body').append($('log'));document.body.classList.remove('diagnostics-docked');$('pinnedView').classList.remove('expanded')}
- else{ $('previewPanel').querySelector('.screen').prepend($('previewCanvas'));document.body.classList.remove('preview-pinned')}
- pinned=null;
-}
-$('dockBar').addEventListener('click',e=>{
- if(pinned!=='diagnostics'||e.target.closest('button'))return;
- const expanded=$('pinnedView').classList.toggle('expanded');$('dockChevron').textContent=expanded?'⌄':'⌃';
-});
+$('dockBar').addEventListener('click',e=>{if(e.target.closest('button'))return;const expanded=$('pinnedView').classList.toggle('expanded');document.body.classList.toggle('diagnostics-expanded',expanded);$('dockBar').setAttribute('aria-expanded',String(expanded));$('dockChevron').textContent=expanded?'⌄':'⌃'});
+$('dockBar').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('dockBar').click()}});
 $('copyLog').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText($('log').textContent);$('copyLog').textContent='Copied';setTimeout(()=>{$('copyLog').textContent='Copy'},1400)}
  catch(e){log('Clipboard copy unavailable: '+e.message);$('copyLog').textContent='Copy failed';setTimeout(()=>{$('copyLog').textContent='Copy'},1600)}
 });
-$('unpin').addEventListener('click',unpin);
+
 </script></body></html>
