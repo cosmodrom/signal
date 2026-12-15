@@ -19,8 +19,17 @@ label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input[ty
 .pin{font-size:11px;padding:7px 9px}.hint{padding:10px 12px;background:#102338;border-radius:10px;color:#b8d2e5;font-size:12px;margin:10px 0}.hint strong{color:var(--cyan)}
 details[open]>.card-body{animation:appear .18s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(-3px)}to{opacity:1;transform:none}}
 footer{color:#62748e;font-size:11px;text-align:center;padding:18px}
-body.pinned{overflow:hidden}body.pinned main{visibility:hidden}#pinnedView{display:none}body.pinned #pinnedView{display:flex;position:fixed;z-index:20;inset:0;background:#080d18;flex-direction:column;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);visibility:visible}
-.pinbar{display:flex;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-weight:750}.pincontent{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:10px}.pincontent .log{height:auto;flex:1}.pincontent .screen{flex:1;display:grid;place-items:center}.pincontent canvas{max-height:100%;width:100%;object-fit:contain}
+#pinnedView{display:none}body.diagnostics-docked #pinnedView{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:0;background:#050a12;flex-direction:column;padding:0 0 env(safe-area-inset-bottom);border-top:1px solid #24445a;box-shadow:0 -8px 28px #0008}
+#pinnedView .pinbar{display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 10px;border:0;cursor:pointer;user-select:none}
+#pinnedView .pinbar .pin-spacer{flex:1}
+#pinnedView .pincontent{display:none;min-height:0;padding:0}
+body.diagnostics-docked #pinnedView.expanded .pincontent{display:flex;height:34vh;max-height:42vh}
+#pinnedView .pincontent .log{height:100%;flex:1;min-height:0;width:100%;margin:0;padding:7px 9px;border:0;border-radius:0;background:#03070c;font-size:11px;overflow:auto}
+#pinnedView .dock-action{padding:7px 10px;border-radius:8px;font-size:11px}
+body.preview-pinned{overflow:hidden}body.preview-pinned main{visibility:hidden}body.preview-pinned #pinnedView{display:flex;position:fixed;z-index:30;inset:0;background:#080d18;flex-direction:column;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);visibility:visible}
+body.preview-pinned #pinnedView .pincontent{display:flex;flex:1}
+#pinnedView .pincontent .screen{flex:1;display:grid;place-items:center}
+#pinnedView .pincontent canvas{max-height:100%;width:100%;object-fit:contain}
 @media(min-width:650px){main{padding-top:26px}.card-head{padding:16px 18px}.card-body{padding:0 18px 18px}}
 </style></head>
 <body><main>
@@ -53,12 +62,12 @@ body.pinned{overflow:hidden}body.pinned main{visibility:hidden}#pinnedView{displ
 <div class="warning">Physical image transfer is not enabled yet. The transfer protocol needs acknowledged data windows; cSignal will not send unverified packets to your hardware.</div></div></details>
 
 <details class="card" id="diagnosticsPanel">
-<summary class="card-head"><span class="head-left"><span>⌘</span> Diagnostics</span><span class="row"><button class="secondary pin" type="button" data-pin="diagnostics">Pin to bottom</button><span class="chev">⌄</span></span></summary>
+<summary class="card-head"><span class="head-left"><span>⌘</span> Diagnostics</span><span class="row"><button class="secondary pin" type="button" data-pin="diagnostics">Dock at bottom</button><span class="chev">⌄</span></span></summary>
 <div class="card-body"><p class="small">Connection, permission and panel events.</p><div id="log" class="log">cSignal ready. Checking browser capability…</div></div></details>
 <footer>cSignal · Cosmodrom · Experimental hardware interface</footer>
 </main>
 
-<div id="pinnedView" aria-live="polite"><div class="pinbar"><span id="pinTitle">Diagnostics</span><button class="secondary" id="unpin" aria-label="Close expanded view">✕</button></div><div class="pincontent" id="pinContent"></div></div>
+<div id="pinnedView" aria-live="polite"><div class="pinbar" id="dockBar"><span id="pinTitle">Diagnostics</span><span class="pin-spacer"></span><button class="secondary dock-action" id="copyLog" type="button">Copy</button><button class="secondary dock-action" id="unpin" type="button" aria-label="Return diagnostics to panel">✕</button><span id="dockChevron" aria-hidden="true">⌃</span></div><div class="pincontent" id="pinContent"></div></div>
 
 <script>
 const SERVICE='000000fa-0000-1000-8000-00805f9b34fb',WRITE='0000fa02-0000-1000-8000-00805f9b34fb',NOTIFY='0000fa03-0000-1000-8000-00805f9b34fb';
@@ -117,7 +126,30 @@ $('readInfo').addEventListener('click',async()=>{
 $('disconnect').addEventListener('click',()=>{if(device?.gatt?.connected)device.gatt.disconnect();writeChar=null;notifyChar=null;state(false);feedback('Disconnected.','info');$('connectionPanel').open=true});
 $('image').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(selectedImage)URL.revokeObjectURL(selectedImage);selectedImage=URL.createObjectURL(f);const bmp=await createImageBitmap(f);const canvas=$('previewCanvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,64,16);const scale=Math.min(64/bmp.width,16/bmp.height),w=bmp.width*scale,h=bmp.height*scale,x=(64-w)/2,y=(16-h)/2;ctx.drawImage(bmp,x,y,w,h);bmp.close();$('previewEmpty').style.display='none';$('previewNote').textContent='Image fitted inside the 64 × 16 preview. Physical transfer is not enabled.';$('fileinfo').textContent=f.name+' · '+bmp.width+' × '+bmp.height+' · '+(f.size/1024).toFixed(1)+' KB · preview prepared.';$('previewBadge').textContent='Image ready';$('previewPanel').open=true;log('Prepared local preview for '+f.name)}catch(err){$('fileinfo').textContent='Could not prepare image: '+err.message}});
 document.querySelectorAll('[data-pin]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pin(b.dataset.pin)}));
-function pin(which){pinned=which;const target=which==='diagnostics'?'log':'previewCanvas';$('pinTitle').textContent=which==='diagnostics'?'Diagnostics terminal':'Panel preview';const host=$('pinContent');host.replaceChildren();if(which==='diagnostics'){const note=document.createElement('div');note.className='small';note.textContent='Live Bluetooth and panel events';host.append(note);host.append($('log'))}else{const screen=document.createElement('div');screen.className='screen';screen.style.flex='1';screen.style.display='grid';screen.style.placeItems='center';screen.append($('previewCanvas'));host.append(screen)}document.body.classList.add('pinned')}
-function unpin(){if(!pinned)return;if(pinned==='diagnostics')$('diagnosticsPanel').querySelector('.card-body').append($('log'));else $('previewPanel').querySelector('.screen').prepend($('previewCanvas'));document.body.classList.remove('pinned');pinned=null}
+function pin(which){
+ pinned=which;const host=$('pinContent');host.replaceChildren();
+ $('pinTitle').textContent=which==='diagnostics'?'Diagnostics':'Panel preview';
+ if(which==='diagnostics'){
+  host.append($('log'));$('pinnedView').classList.remove('expanded');document.body.classList.add('diagnostics-docked');
+  $('dockChevron').textContent='⌃';log('Diagnostics docked to bottom edge.');
+ }else{
+  const screen=document.createElement('div');screen.className='screen';screen.style.flex='1';screen.style.display='grid';screen.style.placeItems='center';screen.append($('previewCanvas'));host.append(screen);
+  document.body.classList.add('preview-pinned');
+ }
+}
+function unpin(){
+ if(!pinned)return;
+ if(pinned==='diagnostics'){$('diagnosticsPanel').querySelector('.card-body').append($('log'));document.body.classList.remove('diagnostics-docked');$('pinnedView').classList.remove('expanded')}
+ else{ $('previewPanel').querySelector('.screen').prepend($('previewCanvas'));document.body.classList.remove('preview-pinned')}
+ pinned=null;
+}
+$('dockBar').addEventListener('click',e=>{
+ if(pinned!=='diagnostics'||e.target.closest('button'))return;
+ const expanded=$('pinnedView').classList.toggle('expanded');$('dockChevron').textContent=expanded?'⌄':'⌃';
+});
+$('copyLog').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('log').textContent);$('copyLog').textContent='Copied';setTimeout(()=>{$('copyLog').textContent='Copy'},1400)}
+ catch(e){log('Clipboard copy unavailable: '+e.message);$('copyLog').textContent='Copy failed';setTimeout(()=>{$('copyLog').textContent='Copy'},1600)}
+});
 $('unpin').addEventListener('click',unpin);
 </script></body></html>
