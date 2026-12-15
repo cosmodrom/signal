@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111d">
+<meta name="description" content="PRISM — a multi-source display engine for connected LED panels. Product vision, architecture and roadmap.">
+<title>PRISM — Product Vision & Project Brief</title>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--panel:#0d1b2b;--panel2:#10243a;--line:#203b54;--text:#eef7ff;--muted:#a3b8ca;--cyan:#5ce1e8;--blue:#5c9cff;--pink:#ff75b5;--green:#73e0b0;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#12334a 0,transparent 42%),radial-gradient(ellipse at 0% 70%,#10233a 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.topbar{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:13px max(20px,calc((100vw - var(--max))/2));background:#07111de8;border-bottom:1px solid #203b5480;backdrop-filter:blur(16px)}.logo{font-weight:850;letter-spacing:.18em}.logo b{color:var(--cyan)}.topmeta{font-size:12px;color:var(--muted)}nav{display:flex;gap:8px;align-items:center}nav a{font-size:12px;color:var(--muted);padding:6px 9px;border:1px solid transparent;border-radius:20px}nav a:hover{border-color:var(--line);text-decoration:none;color:var(--text)}
+main{max-width:var(--max);margin:auto;padding:75px 24px 70px}.slide{min-height:84vh;padding:70px 0 58px;border-bottom:1px solid #29435b;scroll-margin-top:55px;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:750}.hero h1{font-size:clamp(54px,11vw,112px);line-height:.95;letter-spacing:-.07em;margin:20px 0}.hero h1 span{color:var(--cyan)}.lead{font-size:clamp(20px,3vw,29px);line-height:1.35;max-width:850px;color:#d4e5f4}.sub{color:var(--muted);max-width:800px}.hero-mark{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;max-width:420px;margin:34px 0}.hero-mark i{height:13px;border-radius:3px;background:#1a3b52}.hero-mark i:nth-child(3n){background:var(--cyan);box-shadow:0 0 15px #5ce1e866}.hero-mark i:nth-child(5n){background:var(--pink)}h2{font-size:clamp(34px,6vw,58px);letter-spacing:-.045em;line-height:1.05;margin:14px 0 20px}h3{font-size:19px;margin:0 0 8px}p{margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(145deg,#10243aee,#0a1725ee);border:1px solid var(--line);border-radius:16px;padding:20px}.card p,.muted{color:var(--muted)}.num{font-size:12px;letter-spacing:.16em;color:var(--cyan);font-weight:800}.tag{display:inline-flex;padding:4px 9px;border:1px solid #31546c;border-radius:99px;color:var(--cyan);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:4px 5px 4px 0}.tag.plan{color:#ffd18b;border-color:#745a32}.tag.verified{color:var(--green);border-color:#326b59}.diagram{background:#091725;border:1px solid var(--line);border-radius:18px;padding:20px;margin:24px 0}.nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.node{background:#10263b;border:1px solid #31506a;border-radius:10px;padding:12px;text-align:center;font-size:13px}.engine{max-width:760px;margin:14px auto;background:#0d3442;border:1px solid #317c88;border-radius:14px;padding:22px;text-align:center}.arrow{text-align:center;color:var(--cyan);font-size:24px;line-height:1.6}.outputs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:760px;margin:0 auto}.outputs .node{padding:18px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin:20px 0}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:.1em;background:#102338}td{color:#d5e4f0}tr:last-child td{border-bottom:0}.steps{counter-reset:step;display:grid;gap:12px;margin:24px 0}.step{counter-increment:step;display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.step:before{content:counter(step,decimal-leading-zero);color:var(--cyan);font-weight:800;font-size:18px;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.step p{color:var(--muted);margin:3px 0}.callout{border-left:3px solid var(--cyan);padding:12px 18px;background:#0c2433;border-radius:0 12px 12px 0;margin:20px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:12px;padding:25px 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;background:var(--cyan);color:#06121b;font-weight:800;border-radius:99px;padding:11px 17px}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.progress{position:fixed;z-index:6;left:0;top:0;height:2px;background:var(--cyan);width:0}
+@media(max-width:720px){.topbar{padding:10px 14px}.topmeta{display:none}nav a{font-size:10px;padding:5px}.nav-extra{display:none}main{padding:58px 18px 40px}.slide{min-height:auto;padding:82px 0 52px}.grid,.grid.three{grid-template-columns:1fr}.nodes{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:64px}.foot{align-items:flex-start;flex-direction:column}}
+@media print{.topbar,.progress,.actions{display:none}body{background:#fff;color:#111}.slide{min-height:0;page-break-after:always;border-color:#ccc;padding:30px 0}.card,.diagram{background:#f5f8fa;border-color:#ccd5dd;color:#111}p,.sub,.muted,td{color:#333}h1 span{color:#087d89}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar"><div><div class="logo">P<span style="color:var(--cyan)">R</span>ISM</div><div class="topmeta">COSMODROM · DISPLAY SYSTEMS</div></div><nav><a href="#vision">Vision</a><a href="#architecture">Architecture</a><a href="#dual">Two panels</a><a href="#roadmap">Roadmap</a><a href="#docs" class="nav-extra">Docs</a></nav></header>
+<main>
+<section class="slide hero" id="cover">
+<div class="eyebrow">Product vision · Architecture · Roadmap</div>
+<h1>Many sources.<br><span>One display.</span></h1>
+<p class="lead">PRISM turns digital events, messages and live creative content into a clear, prioritised visual experience across one or more connected LED panels.</p>
+<div class="hero-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="sub">A Cosmodrom project · Working product name: PRISM · Existing repository: cosmodrom/signal</p>
+<div class="actions"><a class="btn" href="#vision">Explore the vision ↓</a><a class="btn secondary" href="https://github.com/cosmodrom/signal">GitHub repository ↗</a></div>
+</section>
+<section class="slide" id="vision">
+<div class="eyebrow">01 / The proposition</div><h2>Make information tangible.</h2>
+<p class="lead">Important digital events should be visible at a glance—without keeping a browser tab or phone screen open.</p>
+<p class="sub">PRISM is not just a Bluetooth remote. It is a display runtime: it receives content from independent sources, applies user rules, composes a visual scene and delivers it to the connected panel group.</p>
+<div class="grid three">
+<div class="card"><div class="num">01 · TEXT</div><h3>Readable first</h3><p>Native text as the primary mode: status, messages, alerts, scrolling narration and clear typography.</p></div>
+<div class="card"><div class="num">02 · HYBRID</div><h3>Text + image</h3><p>Combine a live avatar or icon with narration, status or other text in separate display regions.</p></div>
+<div class="card"><div class="num">03 · MEDIA</div><h3>Motion, simplified</h3><p>Render images, animations and selected video frames as low-resolution panel content.</p></div>
+</div>
+<div class="callout"><strong>Product principle:</strong> Commander is the first client of PRISM, not the owner of the display engine.</div>
+</section>
+<section class="slide" id="experience">
+<div class="eyebrow">02 / Experience model</div><h2>Three modes. One coherent system.</h2>
+<div class="grid">
+<div class="card"><span class="tag verified">Primary mode</span><h3>Text</h3><p>Static and scrolling text, alignment, speed, colour, duration and supported effects. Native text commands are the target; pixel-rendered text remains a fallback until native behaviour is verified.</p></div>
+<div class="card"><span class="tag plan">Planned</span><h3>Text + image</h3><p>Example: an animated avatar on the left, its narration scrolling on the right. Each region can update independently. Hybrid output may be composed into frames.</p></div>
+<div class="card"><span class="tag plan">Planned</span><h3>Media</h3><p>Radio-page animation, image sequences and supported video sources converted to panel resolution and a measured safe frame rate.</p></div>
+<div class="card"><span class="tag plan">Source-dependent</span><h3>YouTube and web video</h3><p>Possible only through an authorised and technically accessible source. Protected players and cross-origin restrictions prevent a blanket promise of direct capture.</p></div>
+</div>
+<p class="sub">A 64 × 16 LED panel is not a miniature monitor. PRISM translates content into a small visual language; readability, colour limits, BLE bandwidth and refresh stability set the design boundaries.</p>
+</section>
+<section class="slide" id="architecture">
+<div class="eyebrow">03 / System architecture</div><h2>Sources in. Decisions in the middle. Pixels out.</h2>
+<div class="diagram">
+<div class="nodes"><div class="node">Commander</div><div class="node">Integrated websites</div><div class="node">Android companion</div><div class="node">n8n / media</div></div>
+<div class="arrow">↓</div><div class="engine"><strong>PRISM DISPLAY ENGINE</strong><br><span class="muted">Source registry · permissions · event normalisation · priority · queue · privacy</span></div>
+<div class="arrow">↓</div><div class="outputs"><div class="node">Text renderer<br><small>Native / raster fallback</small></div><div class="node">Composition renderer<br><small>Image / hybrid / animation</small></div></div>
+<div class="arrow">↓</div><div class="engine"><strong>Panel group manager + BLE transport</strong><br><span class="muted">Packet framing · ACKs · retries · layout mapping</span></div>
+<div class="arrow">↓</div><div class="outputs"><div class="node">ACT1033 · Panel A</div><div class="node">ACT1033 · Panel B</div></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Source adapters</h3><p>Websites, Commander, Android and n8n submit events. They do not write directly to BLE.</p></div>
+<div class="card"><h3>Policy engine</h3><p>Controls priority, queue, expiry, interruption, privacy and return to background content.</p></div>
+<div class="card"><h3>Renderers</h3><p>Translate semantic content into native text, raster text, image, hybrid layouts or sampled frames.</p></div>
+<div class="card"><h3>Transport</h3><p>Owns Bluetooth, packet windows, acknowledgements, retry behaviour and panel connectivity.</p></div>
+</div>
+</section>
+<section class="slide" id="sources">
+<div class="eyebrow">04 / The ecosystem</div><h2>Two notification channels. More sources later.</h2>
+<div class="grid">
+<div class="card"><span class="tag">First integration</span><h3>Websites and Commander</h3><p>Websites explicitly register and send events. Each source controls its own content and preferences within user-defined permission limits. Commander is the first implementation target.</p></div>
+<div class="card"><span class="tag plan">Companion app</span><h3>Phone notifications</h3><p>An Android companion uses Notification Listener access to forward selected app notifications. SMS can be shown when exposed by the messaging app and enabled by the user. App filters and private-content suppression are essential.</p></div>
+<div class="card"><span class="tag plan">Automation</span><h3>n8n and webhooks</h3><p>Route project events, form confirmations, deployment results, radio status and selected phone events. n8n is optional orchestration, not a requirement for local display.</p></div>
+<div class="card"><span class="tag plan">Creative input</span><h3>Live media</h3><p>Avatar frames, radio visuals, approved animations and video-derived frames can become background scenes or hybrid content.</p></div>
+</div>
+<div class="callout"><strong>Platform boundary:</strong> a webpage cannot read arbitrary Android notifications or unrelated website activity. Websites must integrate explicitly; phone-wide forwarding requires a separately installed Android companion and explicit OS permission.</div>
+</section>
+<section class="slide" id="dual">
+<div class="eyebrow">05 / Hardware expansion</div><h2>Two panels change the canvas.</h2>
+<p class="lead">The project now targets a pair of ACT1033 panels, not just one.</p>
+<div class="grid">
+<div class="card"><span class="tag verified">Known per panel</span><h3>64 × 16 pixels</h3><p>Each panel is reported as a 64 × 16 display. The existing browser connection and image transfer path has been physically tested on one panel.</p></div>
+<div class="card"><span class="tag plan">To verify</span><h3>128 × 16 logical surface</h3><p>A side-by-side pair could create a 128 × 16 canvas, but only if the hardware interconnect or software transport supports addressing and synchronising both panels.</p></div>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Candidate profile</th><th>Intended behaviour</th><th>Status</th></tr></thead><tbody>
+<tr><td>Single</td><td>One panel, 64 × 16</td><td>Known baseline</td></tr>
+<tr><td>Linked pair</td><td>Hardware interconnect manages both</td><td>Needs validation</td></tr>
+<tr><td>Extended pair</td><td>Side-by-side 128 × 16 canvas</td><td>Needs validation</td></tr>
+<tr><td>Mirrored pair</td><td>Same content on both panels</td><td>Needs validation</td></tr>
+<tr><td>Independent pair</td><td>Different content on each panel</td><td>Needs validation</td></tr>
+</tbody></table></div>
+<p class="sub">The first hardware investigation must establish whether the second panel appears as a separate BLE device, whether one panel acts as master, how pairing is configured, and whether animations can remain synchronised.</p>
+</section>
+<section class="slide" id="policy">
+<div class="eyebrow">06 / Content arbitration</div><h2>Notifications should never fight for the display.</h2>
+<div class="tablewrap"><table><thead><tr><th>Priority</th><th>Example</th><th>Default policy</th></tr></thead><tbody>
+<tr><td>Critical</td><td>Emergency / system alert</td><td>Interrupt immediately</td></tr>
+<tr><td>High</td><td>Commander approval / selected SMS</td><td>Interrupt or display next</td></tr>
+<tr><td>Normal</td><td>Website update / general notification</td><td>Queue</td></tr>
+<tr><td>Background</td><td>Avatar idle loop / radio animation</td><td>Continue when free; resume after alerts</td></tr>
+</tbody></table></div>
+<div class="grid">
+<div class="card"><h3>Every event carries</h3><p>Source, type, priority, expiry, mode, payload, privacy classification and optional target panel group.</p></div>
+<div class="card"><h3>The engine decides</h3><p>Allow, reject, queue, interrupt, replace, expire, redact or resume. A source cannot override global privacy or priority limits.</p></div>
+</div>
+</section>
+<section class="slide" id="settings">
+<div class="eyebrow">07 / Product interface</div><h2>Keep the controller calm. Put complexity behind “…”</h2>
+<div class="grid">
+<div class="card"><h3>Sources</h3><p>Commander, registered websites, phone notifications, media providers and automation endpoints. Enable, disable and configure each source independently.</p></div>
+<div class="card"><h3>Display</h3><p>Default mode, text size, scroll direction and speed, split-screen layout, avatar position, animation frame rate and quality.</p></div>
+<div class="card"><h3>Behaviour</h3><p>Priority, duration, queue, interruption, dismissal, quiet hours, do-not-disturb and resume previous scene.</p></div>
+<div class="card"><h3>Privacy & panels</h3><p>App allowlists, SMS visibility, content redaction, panel grouping, pairing status, orientation and diagnostics.</p></div>
+</div>
+<p class="sub">Main screen: connection state, current preview, content input and essential controls. Advanced settings live in one overflow menu.</p>
+</section>
+<section class="slide" id="api">
+<div class="eyebrow">08 / Integration contract</div><h2>One event model for every source.</h2>
+<p class="sub">Illustrative API only — not yet a released SDK.</p>
+<div class="diagram"><pre style="white-space:pre-wrap;color:#c8f4f3;font:13px/1.65 ui-monospace,monospace">prism.send({
+  source: "commander",
+  type: "notification",
+  priority: "high",
+  mode: "text",
+  title: "Approval required",
+  message: "Project Alpha needs your approval",
+  duration: 8000
+});</pre></div>
+<div class="diagram"><pre style="white-space:pre-wrap;color:#c8f4f3;font:13px/1.65 ui-monospace,monospace">prism.send({
+  source: "commander",
+  type: "avatar-narration",
+  mode: "hybrid",
+  layout: "avatar-left-text-right",
+  image: { kind: "frame", id: "avatar-frame" },
+  message: "Your deployment is complete."
+});</pre></div>
+<p class="sub">The production contract must add source authentication, capabilities, payload limits, expiry, idempotency, rate limits and revocation. Never expose a private server webhook secret in public JavaScript.</p>
+</section>
+<section class="slide" id="roadmap">
+<div class="eyebrow">09 / Delivery roadmap</div><h2>Build the foundation. Then expand.</h2>
+<div class="steps">
+<div class="step"><div><h3>Native text engine</h3><p>Confirm command framing and real display behaviour; preserve raster fallback.</p></div></div>
+<div class="step"><div><h3>Panel memory</h3><p>Prove save, recall and persistence across power cycle before exposing memory management.</p></div></div>
+<div class="step"><div><h3>Two-panel group manager</h3><p>Validate pairing, addressing, layouts, sync, reconnect and fallback.</p></div></div>
+<div class="step"><div><h3>Event and notification engine</h3><p>Source registry, permissions, queue, priority, expiry and Commander integration.</p></div></div>
+<div class="step"><div><h3>Hybrid compositor</h3><p>Avatar + narration, region layouts and independent update timing.</p></div></div>
+<div class="step"><div><h3>Media and animation</h3><p>Radio animation first; then measured video-frame sampling and performance limits.</p></div></div>
+<div class="step"><div><h3>Android companion</h3><p>Notification access, SMS notification toggle, app filters, privacy and quiet hours.</p></div></div>
+<div class="step"><div><h3>Webhook gateway and n8n</h3><p>Remote delivery, website SDK, workflow templates and optional persistent queue.</p></div></div>
+</div>
+</section>
+<section class="slide" id="status">
+<div class="eyebrow">10 / What is real today</div><h2>Separate evidence from ambition.</h2>
+<div class="grid">
+<div class="card"><span class="tag verified">Physically verified</span><h3>Bluetooth + image transfer</h3><p>ACT1033 GATT connection, FA02 write, FA03 notifications and acknowledged frame transfers have succeeded in user tests.</p></div>
+<div class="card"><span class="tag">Implemented / tested path</span><h3>Text as pixels</h3><p>The current text UI renders text to pixels and sends it through the image path. This is not native text protocol.</p></div>
+<div class="card"><span class="tag plan">Planned</span><h3>Native text, memory, notifications</h3><p>These require protocol verification, implementation and physical acceptance tests.</p></div>
+<div class="card"><span class="tag plan">Unverified hardware</span><h3>Two-panel sync</h3><p>The user reports the panels interconnect. Pair topology, 128 × 16 canvas and independent addressing remain to be tested.</p></div>
+</div>
+<div class="callout"><strong>Release discipline:</strong> Verified = physically tested. Implemented = present in source. Experimental = partial or hardware-unverified. Planned = not yet built.</div>
+</section>
+<section class="slide" id="docs">
+<div class="eyebrow">11 / Project documentation</div><h2>The full working brief.</h2>
+<p class="lead">The presentation is the overview. The documents below hold the implementation detail and decisions.</p>
+<div class="grid">
+<a class="card" href="../docs/PRISM-product-brief.md"><h3>Product brief & vision ↗</h3><p>Purpose, principles, modes, sources and success criteria.</p></a>
+<a class="card" href="../docs/system-architecture.md"><h3>System architecture ↗</h3><p>Layers, event flow, transport and two-panel topology.</p></a>
+<a class="card" href="../docs/integrations-and-event-api.md"><h3>Integrations & event API ↗</h3><p>Website contract, event schema, Android and n8n.</p></a>
+<a class="card" href="../docs/technical-roadmap.md"><h3>Technical roadmap ↗</h3><p>Phases, acceptance gates and delivery sequence.</p></a>
+<a class="card" href="../docs/hardware-and-protocol-notes.md"><h3>Hardware & protocol ↗</h3><p>ACT1033 GATT facts, transfer evidence and test plan.</p></a>
+<a class="card" href="../docs/decisions-and-open-questions.md"><h3>Decisions & open questions ↗</h3><p>Captured decisions, unknowns and naming direction.</p></a>
+</div>
+<div class="actions"><a class="btn" href="https://github.com/cosmodrom/signal/tree/main/docs">Open project docs ↗</a><a class="btn secondary" href="https://github.com/cosmodrom/signal">View repository ↗</a></div>
+</section>
+<footer class="foot"><div><strong>PRISM</strong> · A Cosmodrom project<br>Working product identity · Repository remains cSignal / signal pending approval</div><div>Project brief · 16 December 2026<br><a href="#cover">Back to top ↑</a></div></footer>
+</main>
+<script>
+const progress=document.getElementById('progress');
+function update(){const d=document.documentElement;const max=d.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'}
+addEventListener('scroll',update,{passive:true});update();
+</script>
+</body></html>
