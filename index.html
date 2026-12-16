@@ -19,20 +19,13 @@ label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input[ty
 .pin{font-size:11px;padding:7px 9px}.hint{padding:10px 12px;background:#102338;border-radius:10px;color:#b8d2e5;font-size:12px;margin:10px 0}.hint strong{color:var(--cyan)}
 details[open]>.card-body{animation:appear .18s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(-3px)}to{opacity:1;transform:none}}
 footer{color:#62748e;font-size:11px;text-align:center;padding:18px}
-#pinnedView{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:0;background:#050a12;flex-direction:column;padding:0 0 env(safe-area-inset-bottom);border-top:1px solid #24445a;box-shadow:0 -8px 28px #0008}
-#pinnedView .pinbar{display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 10px;user-select:none;cursor:pointer}
-#pinnedView .pinbar .pin-spacer{flex:1}
-#pinnedView .pincontent{display:none;min-height:0;padding:0}
-#pinnedView.expanded .pincontent{display:flex;height:34vh;max-height:42vh}
-#pinnedView .pincontent .log{height:100%;flex:1;min-height:0;width:100%;margin:0;padding:7px 9px;border:0;border-radius:0;background:#03070c;font-size:11px;overflow:auto}
-#pinnedView .dock-action{padding:7px 10px;border-radius:8px;font-size:11px}
-main{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+csmdr-terminal{position:fixed;z-index:60;left:0;right:0;bottom:0;display:block;touch-action:pan-y}main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.card-head{min-height:40px;padding:8px 12px}
 @media(min-width:650px){main{padding-top:26px}.card-head{padding:16px 18px}.card-body{padding:0 18px 18px}}
 
 .brief-link,.brief-footer a{display:inline-block;color:inherit;text-decoration:none;opacity:.72;font-size:13px;margin:6px 0 0;transition:opacity .2s,color .2s}
 .brief-link:hover,.brief-footer a:hover{opacity:1;color:var(--cyan)}
 .brief-footer{text-align:center;padding:8px 12px 14px;font-size:11px;color:#91a2b5}
-</style></head>
+</style><script src="/components/csmdr-terminal/csmdr-terminal.js" defer></script></head>
 <body><main>
 <header class="top"><div class="brand">c<b>SIGNAL</b></div><div class="top-right"><div class="tag">ACT1033 · 64 × 16 · DUAL PANEL</div><details class="connection-status" id="connectionPanel"><summary class="card-head"><span class="status"><span id="dot" class="dot"></span><span id="state">Not connected</span></span><span class="chev">⌄</span></summary><div class="card-body">
 <p class="small" id="device">Checking browser and Bluetooth readiness…</p>
@@ -72,28 +65,33 @@ main{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 <div class="card-body">
 <label for="textInput">Type a message or edit document text</label>
 <textarea id="textInput" rows="3" maxlength="4000" placeholder="Type here… the panel can update as you type." style="width:100%;resize:vertical;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 system-ui"></textarea>
-<label for="textFile">Or open a text document (.txt)</label><input id="textFile" type="file" accept=".txt,text/plain">
-<div class="row" style="margin-top:12px;flex-wrap:wrap"><label style="margin:0;display:flex;align-items:center;gap:8px"><input id="liveText" type="checkbox" checked> Update panel while typing</label><span class="small" id="textPageInfo">Page 1</span></div>
+<div class="row" style="gap:8px;flex-wrap:wrap"><label style="flex:1">Motion<select id="textMotion" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="static">Static / pages</option><option value="scroll">Scrolling preview</option></select></label><label style="flex:1">Speed<select id="textSpeed" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="1">Slow</option><option value="2" selected>Normal</option><option value="3">Fast</option></select></label></div><div class="row" style="gap:8px;flex-wrap:wrap"><label style="flex:1">Size<select id="textSize" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="6">Small</option><option value="8" selected>Medium</option><option value="10">Large</option></select></label><label style="flex:1">Align<select id="textAlign" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></label><label style="flex:1">Color<select id="textColor" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="#ffffff">White</option><option value="#5de4f2">Turquoise</option><option value="#ff5ca8">Pink</option></select></label></div><label for="textFile">Or open a text document (.txt)</label><input id="textFile" type="file" accept=".txt,text/plain">
+<div id="screenOptions" style="margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:10px"><label for="screenMode">Two-panel output</label><select id="screenMode" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:9px"><option value="unified">One continuous screen</option><option value="separate">Separate screens</option></select><p class="small" id="separateHint">One continuous canvas split across both panels.</p><div id="separateFields" hidden><label for="textInput2">Panel 02 text (optional)</label><textarea id="textInput2" rows="2" placeholder="Independent message for Panel 02" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px"></textarea></div></div><div class="row" style="margin-top:12px;flex-wrap:wrap"><label style="margin:0;display:flex;align-items:center;gap:8px"><input id="liveText" type="checkbox" checked> Update panel while typing</label><span class="small" id="textPageInfo">Page 1</span></div>
 <div class="actions"><button class="secondary" id="prevTextPage" disabled>Previous page</button><button class="secondary" id="nextTextPage" disabled>Next page</button><button id="sendText" disabled>Send text to panel</button></div>
 <p id="textStatus" class="small" role="status" aria-live="polite">Connect the panel to send text.</p>
 </div></details>
 <footer>cSignal · Cosmodrom · Experimental hardware interface<br><a class="brief-link" href="/brief/">Project Brief</a><span style="color:var(--line);padding:0 6px">·</span><a class="brief-link" href="/notes/" aria-label="Read AI’s Notes">AI’s Notes</a></footer>
 </main>
 
-<div id="pinnedView" aria-label="Live diagnostics monitor"><div class="pinbar" id="dockBar" role="button" tabindex="0" aria-expanded="false"><span>⌘ DIAGNOSTICS</span><span class="pin-spacer"></span><button class="secondary dock-action" id="copyLog" type="button">Copy</button><span id="dockChevron" aria-hidden="true">⌃</span></div><div class="pincontent" id="pinContent"><div id="log" class="log">cSignal ready. Checking browser capability…</div></div></div>
+<csmdr-terminal id="terminal" storage-key="csignal-terminal"><div id="log" class="log">cSignal ready. Checking browser capability…</div></csmdr-terminal>
 
 <script>
 const SERVICE='000000fa-0000-1000-8000-00805f9b34fb',WRITE='0000fa02-0000-1000-8000-00805f9b34fb',NOTIFY='0000fa03-0000-1000-8000-00805f9b34fb';
 let device=null,server=null,writeChar=null,notifyChar=null,busy=false,infoPending=null,transferPending=null,infoBusy=false,transferBusy=false,selectedImage=null,pinned=null,textPages=[],textPage=0,textTimer=null,lastFrameKind='placeholder';
-let device2=null,server2=null,writeChar2=null,notifyChar2=null,busy2=false;
+let device2=null,server2=null,writeChar2=null,notifyChar2=null,busy2=false,transferPending2=null;
+let screenMode='unified',scrollOffset=0,scrollTimer=null;
+const frameCanvas2=document.createElement('canvas');frameCanvas2.width=64;frameCanvas2.height=16;
+const frameCtx2=frameCanvas2.getContext('2d',{willReadFrequently:true});
 const frameCanvas=document.createElement('canvas');frameCanvas.width=64;frameCanvas.height=16;
 const frameCtx=frameCanvas.getContext('2d',{willReadFrequently:true});
 const $=id=>document.getElementById(id);
 function log(s){const t=new Date().toLocaleTimeString();$('log').textContent+='\n['+t+'] '+s;$('log').scrollTop=$('log').scrollHeight}
 function feedback(s,kind='info'){$('feedback').textContent=s;$('feedback').style.color=kind==='error'?'#ff9bbd':kind==='ok'?'#83efba':'#b9d4e5';$('feedback').style.borderColor=kind==='error'?'#8a3456':kind==='ok'?'#27664c':'#26344c'}
 function state(connected,name){$('dot').classList.toggle('on',connected);$('state').textContent=connected?'Connected':'Not connected';$('device').textContent=name||'No panel connected. Power on the LED panel and keep iPixel Color disconnected.';$('connect').disabled=connected||busy;$('disconnect').disabled=!connected;$('readInfo').disabled=!connected||infoBusy;$('sendImage').disabled=(!connected&&!device2?.gatt?.connected)||!selectedImage||transferBusy;$('sendText').disabled=(!connected&&!device2?.gatt?.connected)||!textPages.length||transferBusy;$('dot2').classList.toggle('on',!!device2?.gatt?.connected);$('state2').textContent=device2?.gatt?.connected?'Connected':'Not connected';$('device2').textContent=device2?.name||'Optional second ACT1033 panel. Connect it separately.';$('connect2').disabled=!!device2?.gatt?.connected||busy2;$('disconnect2').disabled=!device2?.gatt?.connected}
-function paintPreview(){const c=$('previewCanvas').getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,64,16);c.drawImage(frameCanvas,0,0);$('previewEmpty').style.display='none'}
-function renderPlaceholder(){frameCtx.fillStyle='#07111d';frameCtx.fillRect(0,0,64,16);frameCtx.fillStyle='#1a5364';for(let x=0;x<64;x+=4)frameCtx.fillRect(x,0,2,16);paintPreview()}
+function canvasSize(){if(device2?.gatt?.connected&&screenMode==='unified')return $('panelLayout').value==='vertical'?[64,32]:[128,16];return [64,16]}
+function resizeFrames(){const [w,h]=canvasSize();frameCanvas.width=w;frameCanvas.height=h;$('previewCanvas').width=w;$('previewCanvas').height=h;$('previewCanvas').style.aspectRatio=w+'/'+h;$('previewBadge').textContent=w+' × '+h;paintPreview()}
+function paintPreview(){const c=$('previewCanvas').getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,frameCanvas.width,frameCanvas.height);c.drawImage(frameCanvas,0,0);$('previewEmpty').style.display='none'}
+function renderPlaceholder(){frameCtx.fillStyle='#07111d';frameCtx.fillRect(0,0,frameCanvas.width,frameCanvas.height);frameCtx.fillStyle='#1a5364';for(let x=0;x<frameCanvas.width;x+=4)frameCtx.fillRect(x,0,2,frameCanvas.height);paintPreview()}
 function browserCheck(){
  if(!window.isSecureContext){feedback('Bluetooth needs a secure HTTPS page. Open the official GitHub Pages address.','error');$('browserHelp').textContent='Open https://cosmodrom.github.io/signal/ directly. Do not use an embedded browser preview.';log('Blocked: page is not a secure context.');return false}
  if(!('bluetooth' in navigator)){feedback('This browser does not expose Web Bluetooth.','error');$('browserHelp').innerHTML='Open this page directly in <strong>Google Chrome on Android</strong>. If Chrome has Bluetooth disabled, enable the Web Bluetooth / nearby devices permission in browser settings, then reload.';log('navigator.bluetooth unavailable. Recommend Chrome for Android.');return false}
@@ -112,7 +110,7 @@ async function preflight(){
   $('browserHelp').innerHTML='Ready. <strong>First-time setup:</strong> turn on the panel, close iPixel Color, enable Android Bluetooth, then tap <strong>Find compatible panels</strong>. Allow the browser permission if asked and choose the device named LED_BLE…';
  }catch(e){log('Bluetooth preflight: '+e.message);$('browserHelp').textContent='Allow Bluetooth / Nearby devices for your browser in Android settings, then reload and try again.'}
 }
-renderPlaceholder();preflight();
+renderPlaceholder();preflight();resizeFrames();
 $('connect').addEventListener('click',async()=>{
  log('Device selection requested by user.');
  if(busy||!browserCheck())return;
@@ -137,21 +135,25 @@ $('connect2').addEventListener('click',async()=>{
  busy2=true;$('connect2').disabled=true;$('connect2').textContent='Opening picker…';
  log('Second-panel device selection requested.');feedback('Choose the second LED_BLE panel in the browser picker.');
  try{
-  device2=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'LED_BLE'}],optionalServices:[SERVICE]});
-  if(device&&device2.id===device.id)throw new Error('That is already Panel 01. Choose the other panel.');
-  log('Panel 02 selected: '+(device2.name||'LED panel'));server2=await device2.gatt.connect();log('Panel 02 GATT connected.');
-  const services=await server2.getPrimaryServices(),service=services.find(x=>x.uuid.toLowerCase()===SERVICE);
+  const selectedDevice=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'LED_BLE'}],optionalServices:[SERVICE]});
+  if(device&&selectedDevice.id===device.id)throw new Error('That is already Panel 01. Choose the other panel.');
+  if(device2?.gatt?.connected)throw new Error('Panel 02 is already connected. Disconnect it first.');
+  log('Panel 02 selected: '+(selectedDevice.name||'LED panel'));const selectedServer=await selectedDevice.gatt.connect();log('Panel 02 GATT connected.');
+  const services=await selectedServer.getPrimaryServices(),service=services.find(x=>x.uuid.toLowerCase()===SERVICE);
   if(!service)throw new Error('Panel 02 does not expose the expected FA00 service.');
-  writeChar2=await service.getCharacteristic(WRITE);notifyChar2=await service.getCharacteristic(NOTIFY);
-  notifyChar2.addEventListener('characteristicvaluechanged',e=>{const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);log('Panel 02 FA03 notification: '+Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' '));if(infoPending){const p=infoPending;infoPending=null;p(a)}else if(transferPending&&a[0]===5&&a.length>=5&&[0,1,3].includes(a[4])){const p=transferPending;transferPending=null;p(a)}});
-  await notifyChar2.startNotifications();
-  device2.addEventListener('gattserverdisconnected',()=>{log('Panel 02 disconnected.');writeChar2=null;notifyChar2=null;state(!!device?.gatt?.connected,device?.name||'');feedback('Panel 02 disconnected. Panel 01 remains available if connected.');});
+  const selectedWrite=await service.getCharacteristic(WRITE),selectedNotify=await service.getCharacteristic(NOTIFY);
+  selectedNotify.addEventListener('characteristicvaluechanged',e=>{if(device2!==selectedDevice)return;const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);log('Panel 02 FA03 notification: '+Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' '));if(transferPending2&&a[0]===5&&a.length>=5&&[0,1,3].includes(a[4])){const p=transferPending2;transferPending2=null;p(a)}});
+  await selectedNotify.startNotifications();
+  device2=selectedDevice;server2=selectedServer;writeChar2=selectedWrite;notifyChar2=selectedNotify;
+  selectedDevice.addEventListener('gattserverdisconnected',()=>{if(device2!==selectedDevice)return;log('Panel 02 disconnected.');device2=null;server2=null;writeChar2=null;notifyChar2=null;resizeFrames();state(!!device?.gatt?.connected,device?.name||'');feedback('Panel 02 disconnected. You can reconnect it.','info')});
+  resizeFrames();
   log('Panel 02 FA02 write and FA03 notifications ready.');feedback('Second panel connected. Both panels can receive the same frame.','ok');$('connectionPanel').open=false;
- }catch(e){const m=e?.message||String(e);log('Panel 02 connection error: '+m);feedback('Second panel not connected: '+m,'error');if(device2&&!device2.gatt?.connected)device2=null}
+ }catch(e){const m=e?.message||String(e);log('Panel 02 connection error: '+m);const failed=device2;device2=null;server2=null;writeChar2=null;notifyChar2=null;if(failed?.gatt?.connected)try{failed.gatt.disconnect()}catch(_){}feedback('Second panel not connected: '+m,'error')}
  finally{busy2=false;$('connect2').textContent='Add second panel';state(!!device?.gatt?.connected,device?.name||'')}
 });
-$('disconnect2').addEventListener('click',()=>{if(device2?.gatt?.connected)device2.gatt.disconnect();device2=null;writeChar2=null;notifyChar2=null;state(!!device?.gatt?.connected,device?.name||'');feedback('Panel 02 disconnected.','info')});
-$('panelLayout').addEventListener('change',e=>{const vertical=e.target.value==='vertical';$('panelLayoutNote').textContent=vertical?'Place Panel 02 below Panel 01. Both currently mirror the same frame.':'Place Panel 02 beside Panel 01. Both currently mirror the same frame.';log('Two-panel physical arrangement set to '+e.target.value+'.')});
+$('disconnect2').addEventListener('click',()=>{const old=device2;device2=null;server2=null;writeChar2=null;notifyChar2=null;if(old?.gatt?.connected)old.gatt.disconnect();resizeFrames();state(!!device?.gatt?.connected,device?.name||'');feedback('Panel 02 disconnected. You can reconnect it.','info')});
+$('panelLayout').addEventListener('change',()=>{resizeFrames();if($('textInput').value)loadText($('textInput').value);log('Two-panel arrangement: '+$('panelLayout').value+'.')});
+$('screenMode').addEventListener('change',e=>{screenMode=e.target.value;resizeFrames();$('separateFields').hidden=screenMode!=='separate';if($('textInput').value)loadText($('textInput').value);$('separateHint').textContent=screenMode==='unified'?'One continuous canvas split across both panels.':'Each panel is an independent 64 × 16 surface. Add Panel 02 text below.'});
 $('readInfo').addEventListener('click',async()=>{
  if(!writeChar||!notifyChar||!device?.gatt?.connected||infoBusy)return;
  infoBusy=true;state(true,device.name||'LED panel');$('panelInfo').textContent='Requesting read-only device information…';
@@ -165,53 +167,53 @@ $('previewCanvas').addEventListener('click',()=>{const info=$('previewInfo');inf
 
 function crc32(bytes){let crc=0xffffffff;for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}return (crc^0xffffffff)>>>0}
 function le32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
-function waitForWindowAck(){return new Promise((resolve,reject)=>{const done=data=>{clearTimeout(timer);resolve(data)};const timer=setTimeout(()=>{if(transferPending===done)transferPending=null;reject(new Error('No panel acknowledgement received within 8 seconds.'))},8000);transferPending=done})}
+function waitForWindowAck(slot=1){return new Promise((resolve,reject)=>{const done=data=>{clearTimeout(timer);if(slot===1&&transferPending===done)transferPending=null;if(slot===2&&transferPending2===done)transferPending2=null;resolve(data)};const timer=setTimeout(()=>{if(slot===1&&transferPending===done)transferPending=null;if(slot===2&&transferPending2===done)transferPending2=null;reject(new Error('No panel acknowledgement received within 8 seconds.'))},8000);if(slot===1)transferPending=done;else transferPending2=done})}
 async function sendCurrentText(){if(!device?.gatt?.connected||!writeChar||!textPages.length||transferBusy)return;clearTimeout(textTimer);drawTextPage();$('textStatus').textContent='Sending page '+(textPage+1)+'/'+textPages.length+'…';await sendFrame();if(!transferBusy)$('textStatus').textContent='Page '+(textPage+1)+' sent to the panel.'}
-async function sendFrameSingle(){
- if(!writeChar||!notifyChar||!device?.gatt?.connected||transferBusy)return;
- transferBusy=true;state(true,device.name||'');$('sendImage').textContent='Sending…';
+async function sendFrameSingle(targetWrite=writeChar,targetNotify=notifyChar,canvas=frameCanvas,label='Panel 01',slot=1){
+ if(!targetWrite||!targetNotify||transferBusy)return false;
+ transferBusy=true;$('sendImage').textContent='Sending…';
  try{
-  const blob=await new Promise((resolve,reject)=>frameCanvas.toBlob(b=>b?resolve(b):reject(new Error('Could not encode prepared frame as PNG.')),'image/png'));
-  const bytes=new Uint8Array(await blob.arrayBuffer());if(!bytes.length)throw new Error('The prepared frame is empty.');
-  const crc=crc32(bytes),windowSize=12*1024,chunkSize=244,totalWindows=Math.ceil(bytes.length/windowSize);
-  log('Frame transfer started: '+bytes.length+' PNG bytes; CRC32 '+crc.toString(16).padStart(8,'0')+'; '+totalWindows+' acknowledged window(s).');
-  for(let wi=0;wi<totalWindows;wi++){
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not encode frame as PNG.')),'image/png'));
+  const bytes=new Uint8Array(await blob.arrayBuffer());if(!bytes.length)throw new Error('Prepared frame is empty.');
+  const crc=crc32(bytes),windowSize=12*1024,total=Math.ceil(bytes.length/windowSize);log(label+' transfer started: '+bytes.length+' bytes; '+total+' window(s).');
+  for(let wi=0;wi<total;wi++){
    const part=bytes.slice(wi*windowSize,Math.min((wi+1)*windowSize,bytes.length)),option=wi===0?0:2;
    const header=new Uint8Array([2,0,option,...le32(bytes.length),...le32(crc),0,0]),frame=new Uint8Array(header.length+part.length);frame.set(header);frame.set(part,header.length);
    const packet=new Uint8Array(frame.length+2),plen=frame.length+2;packet[0]=plen&255;packet[1]=(plen>>>8)&255;packet.set(frame,2);
-   const ack=waitForWindowAck();
-   for(let off=0;off<packet.length;off+=244){const chunk=packet.slice(off,Math.min(off+244,packet.length));if(writeChar.writeValueWithoutResponse)await writeChar.writeValueWithoutResponse(chunk);else if(writeChar.writeValueWithResponse)await writeChar.writeValueWithResponse(chunk)}
-   const reply=await ack;log('Window '+(wi+1)+'/'+totalWindows+' acknowledged ('+reply.length+' notification bytes).');
+   const ack=waitForWindowAck(slot);
+   for(let off=0;off<packet.length;off+=244){const chunk=packet.slice(off,Math.min(off+244,packet.length));if(targetWrite.writeValueWithoutResponse)await targetWrite.writeValueWithoutResponse(chunk);else await targetWrite.writeValueWithResponse(chunk)}
+   await ack;log(label+' window '+(wi+1)+'/'+total+' acknowledged.');
   }
-  $('transferStatus').textContent='Panel acknowledged all data windows.';log('Frame transfer completed successfully.');
- }catch(e){if(transferPending)transferPending=null;$('transferStatus').textContent='Transfer stopped: '+e.message;feedback('Transfer did not complete: '+e.message,'error');log('Image transfer error: '+e.message)}
+  return true;
+ }catch(e){if(slot===1)transferPending=null;else transferPending2=null;$('transferStatus').textContent=label+' failed: '+e.message;feedback(label+' transfer failed: '+e.message,'error');log(label+' transfer error: '+e.message);return false}
  finally{transferBusy=false;$('sendImage').textContent='Send image to panel';state(!!device?.gatt?.connected,device?.name||'')}
 }
+function cropCanvas(source,sx,sy){const c=document.createElement('canvas');c.width=64;c.height=16;c.getContext('2d').drawImage(source,sx,sy,64,16,0,0,64,16);return c}
 async function sendFrame(){
- if(!device?.gatt?.connected){feedback('Connect Panel 01 before sending content.','error');return}
- await sendFrameSingle();
- if(!device2?.gatt?.connected||!writeChar2||!notifyChar2)return;
- const firstStatus=$('transferStatus').textContent;
- if(!firstStatus.startsWith('Panel acknowledged'))return;
- const saved={device,server,writeChar,notifyChar};
- device=device2;server=server2;writeChar=writeChar2;notifyChar=notifyChar2;transferBusy=false;
- log('Mirroring the prepared frame to Panel 02…');
- await sendFrameSingle();
- device=saved.device;server=saved.server;writeChar=saved.writeChar;notifyChar=saved.notifyChar;
- state(!!device?.gatt?.connected,device?.name||'');
+ if(!device?.gatt?.connected){feedback('Connect Panel 01 before sending content.','error');return false}
+ if(!device2?.gatt?.connected)return sendFrameSingle(writeChar,notifyChar,frameCanvas,'Panel 01',1);
+ if(screenMode==='separate'){
+  const ok1=await sendFrameSingle(writeChar,notifyChar,frameCanvas,'Panel 01',1);if(!ok1)return false;
+  return sendFrameSingle(writeChar2,notifyChar2,frameCanvas2,'Panel 02',2);
+ }
+ const vertical=$('panelLayout').value==='vertical',first=cropCanvas(frameCanvas,0,0),second=vertical?cropCanvas(frameCanvas,0,16):cropCanvas(frameCanvas,64,0);
+ const ok1=await sendFrameSingle(writeChar,notifyChar,first,'Panel 01',1);if(!ok1)return false;
+ return sendFrameSingle(writeChar2,notifyChar2,second,'Panel 02',2);
 }
 $('sendImage').addEventListener('click',async()=>{if(!selectedImage)return;await sendFrame()});
 $('image').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{selectedImage=f;const bmp=await createImageBitmap(f),iw=bmp.width,ih=bmp.height;frameCtx.fillStyle='#000';frameCtx.fillRect(0,0,64,16);const scale=Math.min(64/iw,16/ih),w=iw*scale,h=ih*scale,x=(64-w)/2,y=(16-h)/2;frameCtx.imageSmoothingEnabled=true;frameCtx.drawImage(bmp,x,y,w,h);bmp.close();lastFrameKind='image';paintPreview();$('previewNote').textContent='Prepared image frame · 64 × 16.';$('fileinfo').textContent=f.name+' · '+iw+' × '+ih+' · '+(f.size/1024).toFixed(1)+' KB · preview prepared.';$('previewBadge').textContent='Image ready';$('previewPanel').open=true;$('imagePanel').open=true;$('transferStatus').textContent='Ready to send to the connected panel.';state(!!device?.gatt?.connected,device?.name||'');log('Prepared local preview for '+f.name)}catch(err){$('fileinfo').textContent='Could not prepare image: '+err.message}});
 function wrapText(text,maxChars=8){const words=text.replace(/\r/g,'').split(/\s+/);const lines=[];let line='';for(const word of words){if(!word)continue;if(word.length>maxChars){if(line){lines.push(line);line=''}for(let i=0;i<word.length;i+=maxChars)lines.push(word.slice(i,i+maxChars));continue}const candidate=line?line+' '+word:word;if(candidate.length>maxChars){lines.push(line);line=word}else line=candidate}if(line)lines.push(line);return lines.length?lines:['']}
-function makeTextPages(text){const lines=wrapText(text,8),pages=[];for(let i=0;i<lines.length;i+=2)pages.push(lines.slice(i,i+2));return pages.length?pages:[['']]}
-function drawTextPage(){const lines=textPages[textPage]||[''];frameCtx.fillStyle='#000';frameCtx.fillRect(0,0,64,16);frameCtx.fillStyle='#fff';frameCtx.font='8px monospace';frameCtx.textBaseline='top';frameCtx.fillText(lines[0]||'',0,0,64);frameCtx.fillText(lines[1]||'',0,8,64);lastFrameKind='text';paintPreview();$('previewBadge').textContent='Text · '+(textPage+1)+'/'+textPages.length;$('textPageInfo').textContent='Page '+(textPage+1)+' of '+textPages.length;$('prevTextPage').disabled=textPage===0;$('nextTextPage').disabled=textPage>=textPages.length-1;$('sendText').disabled=!device?.gatt?.connected||transferBusy||!textPages.length;$('previewPanel').open=true}
-function loadText(text){textPages=makeTextPages(text);textPage=0;drawTextPage();$('textStatus').textContent='Text prepared as '+textPages.length+' page(s).';if($('liveText').checked)scheduleLiveText()}
+function makeTextPages(text){const size=Number($('textSize').value),chars=Math.max(1,Math.floor(frameCanvas.width/(size*.62))),rows=Math.max(1,Math.floor(frameCanvas.height/size)),lines=wrapText(text,chars),pages=[];for(let i=0;i<lines.length;i+=rows)pages.push(lines.slice(i,i+rows));return pages.length?pages:[['']]}
+function drawInto(canvas,ctx,text,offset=0){const size=Number($('textSize').value),mode=$('textMotion').value,align=$('textAlign').value;ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle=$('textColor').value;ctx.font=size+'px monospace';ctx.textBaseline='top';if(mode==='scroll'){const width=ctx.measureText(text).width+canvas.width;ctx.fillText(text,canvas.width-(offset%(width||1)),Math.max(0,(canvas.height-size)/2))}else{(textPages[textPage]||['']).forEach((line,i)=>{const w=ctx.measureText(line).width,x=align==='center'?(canvas.width-w)/2:align==='right'?canvas.width-w:0;ctx.fillText(line,x,i*size)})}}
+function drawTextPage(){if(device2?.gatt?.connected&&screenMode==='unified'){const v=$('panelLayout').value==='vertical';frameCanvas.width=v?64:128;frameCanvas.height=v?32:16}else{frameCanvas.width=64;frameCanvas.height=16}drawInto(frameCanvas,frameCtx,$('textInput').value||'',scrollOffset);drawInto(frameCanvas2,frameCtx2,$('textInput2').value||$('textInput').value||'',scrollOffset);lastFrameKind='text';paintPreview();$('previewBadge').textContent=frameCanvas.width+' × '+frameCanvas.height+' · Text';$('textPageInfo').textContent='Page '+(textPage+1)+' of '+textPages.length;$('prevTextPage').disabled=textPage===0;$('nextTextPage').disabled=textPage>=textPages.length-1;$('sendText').disabled=!device?.gatt?.connected||transferBusy||!textPages.length;$('previewPanel').open=true}
+function loadText(text){textPages=makeTextPages(text);textPage=0;scrollOffset=0;drawTextPage();$('textStatus').textContent='Text prepared as '+textPages.length+' page(s).';if($('liveText').checked)scheduleLiveText();startTextMotion()}
+function startTextMotion(){clearInterval(scrollTimer);if($('textMotion').value!=='scroll')return;scrollTimer=setInterval(()=>{scrollOffset+=Number($('textSpeed').value);drawTextPage()},300)}
 function scheduleLiveText(){clearTimeout(textTimer);textTimer=setTimeout(()=>{if($('liveText').checked&&device?.gatt?.connected&&textPages.length)sendCurrentText()},900)}
-$('textInput').addEventListener('input',e=>loadText(e.target.value));
+$('textInput').addEventListener('input',e=>loadText(e.target.value));$('textInput2').addEventListener('input',()=>drawInto(frameCanvas2,frameCtx2,$('textInput2').value||$('textInput').value||'',scrollOffset));['textMotion','textSpeed','textSize','textAlign','textColor'].forEach(id=>$(id).addEventListener('change',()=>{if($('textInput').value)loadText($('textInput').value)}));
 $('textFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const txt=await f.text();$('textInput').value=txt;loadText(txt);$('textPanel').open=true;$('textStatus').textContent=f.name+' loaded · '+textPages.length+' pages.';log('Loaded text document '+f.name+' ('+txt.length+' characters)')}catch(err){$('textStatus').textContent='Could not read document: '+err.message}});
 $('prevTextPage').addEventListener('click',()=>{if(textPage>0){textPage--;drawTextPage()}});
 $('nextTextPage').addEventListener('click',()=>{if(textPage<textPages.length-1){textPage++;drawTextPage()}});
-$('sendText').addEventListener('click',sendCurrentText);
+$('sendText').addEventListener('click',sendCurrentText);$('textMotion').addEventListener('change',startTextMotion);
 document.querySelectorAll('[data-pin]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pin(b.dataset.pin)}));
 function pin(which){
  if(which!=='preview')return;
