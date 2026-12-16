@@ -93,14 +93,14 @@ nav a{font-size:14px;padding:8px 11px}
 .project-credit{display:flex;flex-direction:column;align-items:flex-start;gap:5px;white-space:normal;margin-top:12px}
 .project-credit a{white-space:nowrap}
 .project-credit span{display:block;font-size:12px;color:var(--muted)}
-.about-panel strong{font-size:clamp(16px,1.7vw,20px);letter-spacing:0;font-weight:650}
+.about-panel strong{display:block;font-size:clamp(16px,1.7vw,20px);letter-spacing:0;font-weight:800}
 .about-panel p{font-size:clamp(15px,1.5vw,18px);line-height:1.45}
 @media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 18px}.hero-panel-image{aspect-ratio:4/1}.project-credit span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.hero-panel-image ellipse{animation:none}}
 
 /* Original minimal LED visual, expanded as one full-width display */
 .hero-mark-link{display:block;width:100vw;max-width:none;margin:34px calc(50% - 50vw) 26px;cursor:pointer;text-decoration:none;position:relative;line-height:0;overflow:hidden}
-.hero-mark{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(7px,1.15vw,16px);width:100%;max-width:none;margin:0;padding:clamp(16px,2.4vw,32px) clamp(18px,3vw,42px);aspect-ratio:6.5/1;background:linear-gradient(180deg,#07121b,#091a25);overflow:hidden}
+.hero-mark{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:clamp(5px,.85vw,12px);width:100%;max-width:none;margin:0;padding:clamp(18px,2.8vw,38px) clamp(18px,3vw,42px);aspect-ratio:6.5/3.2;background:linear-gradient(180deg,#07121b,#091a25);overflow:hidden}
 .hero-mark i{display:block;height:auto;min-height:10px;border-radius:4px;background:#1a3b52;box-shadow:none;opacity:.95;transition:filter .25s,background .25s}
 .hero-mark i:nth-child(3n){background:var(--cyan);box-shadow:0 0 12px #5ce1e866}
 .hero-mark i:nth-child(5n){background:var(--pink);box-shadow:0 0 9px #ed719f55}
@@ -109,7 +109,7 @@ nav a{font-size:14px;padding:8px 11px}
 .hero-mark-link:active{transform:scale(.99)}
 .hero-mark-link:active .hero-mark i{filter:brightness(1.45)}
 @keyframes softLightSweep{0%{transform:translateX(-120%);opacity:0}15%{opacity:.55}52%{opacity:.8}85%,100%{transform:translateX(120%);opacity:0}}
-@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{gap:5px;padding:13px 12px;aspect-ratio:4.7/1}.hero-mark i{min-height:8px}}
+@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{gap:4px;padding:13px 12px;aspect-ratio:6.5/3.8}.hero-mark i{min-height:8px}}
 @media(prefers-reduced-motion:reduce){.light-sweep{animation:none}}
 </style>
 </head>
@@ -121,7 +121,7 @@ nav a{font-size:14px;padding:8px 11px}
 <div class="eyebrow">Product vision · Architecture · Roadmap</div>
 <h1>Many sources.<br><span>One display.</span></h1>
 <p class="lead">PRISM turns digital events, messages and live creative content into a clear, prioritised visual experience across one or more connected LED panels.</p>
-<a class="hero-mark-link" href="/go/" aria-label="Open the PRISM controller"><div class="hero-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="light-sweep"></span></div></a>
+<a class="hero-mark-link" href="/go/" aria-label="Open the PRISM controller"><div class="hero-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="light-sweep"></span></div></a>
 <p class="sub project-credit"><a href="https://csmdr.nl" target="_blank" rel="noopener">A Cosmodrom Project</a><span>Working product name: PRISM · Existing repository: cosmodrom/signal</span></p>
 <div class="actions"><a class="btn" href="#vision">Explore the vision ↓</a><a class="btn secondary" href="https://github.com/cosmodrom/signal">GitHub repository ↗</a></div>
 </section>
@@ -272,7 +272,7 @@ nav a{font-size:14px;padding:8px 11px}
 <footer class="foot"><div><strong>PRISM</strong> · A Cosmodrom project<br>Working product identity · Repository remains cSignal / signal pending approval</div><div>Project brief · 16 December 2026<br><a href="#cover">Back to top ↑</a></div></footer>
 </main>
 <aside class="about-panel" id="aboutPanel" role="status" aria-live="polite">
-<strong>See important messages without checking your phone</strong>
+<strong>SEE WHAT’S IMPORTANT, PHONE-FREE</strong>
 <p>Messages and alerts from your websites, apps and phone appear on a simple LED display, right where you can see them.</p>
 <button class="about-close" id="closeAbout" type="button" aria-label="Close description">×</button>
 </aside>
