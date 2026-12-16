@@ -15,20 +15,26 @@ main{max-width:var(--max);margin:auto;padding:75px 24px 70px}.slide{min-height:8
 @media print{.topbar,.progress,.actions{display:none}body{background:#fff;color:#111}.slide{min-height:0;page-break-after:always;border-color:#ccc;padding:30px 0}.card,.diagram{background:#f5f8fa;border-color:#ccd5dd;color:#111}p,.sub,.muted,td{color:#333}h1 span{color:#087d89}}
 
 .logo{appearance:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;letter-spacing:inherit}.logo:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:4px}
-.about-panel{position:fixed;z-index:8;left:50%;bottom:18px;transform:translate(-50%,0);width:min(720px,calc(100% - 28px));padding:17px 48px 17px 19px;background:linear-gradient(135deg,#102b3eF5,#091724F7);border:1px solid #3b697b;border-radius:15px;box-shadow:0 12px 50px #0009;backdrop-filter:blur(16px);color:var(--text);opacity:1;visibility:visible;transition:opacity .35s ease,transform .35s ease,visibility .35s}.about-panel.is-hidden{opacity:0;visibility:hidden;transform:translate(-50%,18px);pointer-events:none}.about-panel strong{display:block;color:var(--cyan);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}.about-panel p{font-size:13px;line-height:1.55;color:#d0e0eb;margin:0}.about-close{position:absolute;right:11px;top:10px;border:1px solid var(--line);background:#102338;color:var(--muted);border-radius:50%;width:28px;height:28px;font-size:17px;cursor:pointer}.about-close:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-@media(max-width:720px){.about-panel{bottom:12px;padding:14px 43px 14px 15px}.about-panel p{font-size:12px}}
+.about-panel{position:fixed;z-index:8;left:50%;bottom:18px;transform:translate(-50%,0);width:min(660px,calc(100% - 28px));padding:14px 46px 14px 17px;background:linear-gradient(135deg,#102b3eF5,#091724F7);border:1px solid #3b697b;border-radius:15px;box-shadow:0 12px 50px #0009;backdrop-filter:blur(16px);color:var(--text);opacity:1;visibility:visible;transition:opacity .35s ease,transform .35s ease,visibility .35s}.about-panel.is-hidden{opacity:0;visibility:hidden;transform:translate(-50%,18px);pointer-events:none}.about-panel strong{display:block;color:var(--cyan);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}.about-panel p{font-size:12px;line-height:1.48;color:#d0e0eb;margin:0}.about-close{position:absolute;right:11px;top:10px;border:1px solid var(--line);background:#102338;color:var(--muted);border-radius:50%;width:28px;height:28px;font-size:17px;cursor:pointer}.about-close:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:720px){.about-panel{bottom:12px;padding:12px 43px 12px 14px}.about-panel p{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.about-panel{transition:none}}
+
+.controller-cta{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:linear-gradient(110deg,#5ce1e8,#78b8ff);color:#061521!important;border:1px solid #8cebf0;border-radius:999px;padding:10px 16px;font-weight:850;font-size:12px;letter-spacing:.02em;box-shadow:0 5px 22px #5ce1e833}
+.controller-cta:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.hero-mark-link{display:block;width:max-content;max-width:100%;border-radius:8px;cursor:pointer}
+.hero-mark-link:focus-visible{outline:2px solid var(--cyan);outline-offset:7px}
+@media(max-width:720px){.topbar{align-items:flex-start}.topbar nav{gap:9px;align-items:center}.controller-cta{padding:9px 13px;font-size:11px}}
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<header class="topbar"><div><button class="logo" id="brandInfo" type="button" aria-label="About PRISM" aria-controls="aboutPanel" aria-expanded="false">P<span style="color:var(--cyan)">R</span>ISM</button><div class="topmeta">COSMODROM · DISPLAY SYSTEMS</div></div><nav><a href="#vision">Vision</a><a href="#architecture">Architecture</a><a href="#dual">Two panels</a><a href="#roadmap">Roadmap</a><a href="#docs" class="nav-extra">Docs</a></nav></header>
+<header class="topbar"><div><button class="logo" id="brandInfo" type="button" aria-label="About PRISM" aria-controls="aboutPanel" aria-expanded="false">P<span style="color:var(--cyan)">R</span>ISM</button><div class="topmeta">COSMODROM · DISPLAY SYSTEMS</div></div><nav><a href="#vision">Vision</a><a href="#architecture">Architecture</a><a href="#dual">Two panels</a><a href="#roadmap">Roadmap</a><a href="#docs" class="nav-extra">Docs</a><a class="btn controller-cta" href="/go/" aria-label="Open PRISM controller">Open controller <span aria-hidden="true">↗</span></a></nav></header>
 <main>
 <section class="slide hero" id="cover">
 <div class="eyebrow">Product vision · Architecture · Roadmap</div>
 <h1>Many sources.<br><span>One display.</span></h1>
 <p class="lead">PRISM turns digital events, messages and live creative content into a clear, prioritised visual experience across one or more connected LED panels.</p>
-<div class="hero-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<a class="hero-mark-link" href="/go/" aria-label="Open the PRISM controller"><div class="hero-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></a>
 <p class="sub">A Cosmodrom project · Working product name: PRISM · Existing repository: cosmodrom/signal</p>
 <div class="actions"><a class="btn" href="#vision">Explore the vision ↓</a><a class="btn secondary" href="https://github.com/cosmodrom/signal">GitHub repository ↗</a></div>
 </section>
@@ -194,7 +200,7 @@ const close=document.getElementById('closeAbout');
 let aboutTimer;
 function hideAbout(){about.classList.add('is-hidden');brand.setAttribute('aria-expanded','false')}
 function showAbout(){clearTimeout(aboutTimer);about.classList.remove('is-hidden');brand.setAttribute('aria-expanded','true')}
-function scheduleHide(){clearTimeout(aboutTimer);aboutTimer=setTimeout(hideAbout,15000)}
+function scheduleHide(){clearTimeout(aboutTimer);aboutTimer=setTimeout(hideAbout,9000)}
 brand.addEventListener('click',()=>{if(about.classList.contains('is-hidden'))showAbout();else hideAbout()});
 close.addEventListener('click',hideAbout);
 scheduleHide();
