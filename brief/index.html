@@ -98,19 +98,16 @@ nav a{font-size:14px;padding:8px 11px}
 @media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 18px}.hero-panel-image{aspect-ratio:4/1}.project-credit span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.hero-panel-image ellipse{animation:none}}
 
-/* Original minimal LED visual, expanded as one full-width display */
-.hero-mark-link{display:block;width:100vw;max-width:none;margin:34px calc(50% - 50vw) 26px;cursor:pointer;text-decoration:none;position:relative;line-height:0;overflow:hidden}
-.hero-mark{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(9px,1.35vw,18px);width:100%;max-width:none;margin:0;padding:clamp(22px,3vw,42px) clamp(18px,3vw,42px);aspect-ratio:9/4;background:linear-gradient(180deg,#07121b,#091a25);overflow:hidden}
-.hero-mark i{display:block;height:auto;min-height:10px;border-radius:4px;background:#1a3b52;box-shadow:none;opacity:.95;transition:filter .25s,background .25s}
-.hero-mark i:nth-child(2),.hero-mark i:nth-child(7),.hero-mark i:nth-child(12),.hero-mark i:nth-child(16),.hero-mark i:nth-child(22),.hero-mark i:nth-child(28),.hero-mark i:nth-child(32){background:var(--cyan);box-shadow:0 0 9px #5ce1e855}
-.hero-mark i:nth-child(5),.hero-mark i:nth-child(25){background:var(--pink);box-shadow:0 0 7px #ed719f44}
-.light-sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 0%,#5ce1e800 32%,#5ce1e86b 48%,#ed719f55 52%,#5ce1e800 68%,transparent 100%);filter:blur(13px);transform:translateX(-120%);animation:softLightSweep 3.2s cubic-bezier(.45,0,.35,1) infinite;mix-blend-mode:screen}
-.hero-mark-link:hover .hero-mark i{filter:brightness(1.16)}
-.hero-mark-link:active{transform:scale(.99)}
-.hero-mark-link:active .hero-mark i{filter:brightness(1.45)}
-@keyframes softLightSweep{0%{transform:translateX(-120%);opacity:0}15%{opacity:.55}52%{opacity:.8}85%,100%{transform:translateX(120%);opacity:0}}
-@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{gap:7px;padding:18px 12px;aspect-ratio:9/4}.hero-mark i{min-height:8px}}
-@media(prefers-reduced-motion:reduce){.light-sweep{animation:none}}
+/* Minimal message display: black, borderless, same wide proportions */
+.hero-mark-link{display:block;width:100vw;max-width:none;margin:34px calc(50% - 50vw) 26px;cursor:pointer;text-decoration:none;position:relative;line-height:normal;overflow:hidden}
+.hero-mark{position:relative;display:flex;align-items:center;width:100%;aspect-ratio:9/4;max-width:none;margin:0;padding:0;background:#000;border:0;border-radius:0;overflow:hidden}
+.message-track{display:flex;align-items:center;gap:8vw;width:max-content;white-space:nowrap;will-change:transform;animation:messageScroll 18s linear infinite}
+.message-track span{display:block;flex:none;color:#d9e8e8;font-size:clamp(23px,5.2vw,68px);font-weight:400;letter-spacing:.035em;padding-left:8vw}
+@keyframes messageScroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+.hero-mark-link:hover .message-track{animation-play-state:paused}
+.hero-mark-link:active{opacity:.82}
+@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{aspect-ratio:9/4}.message-track{animation-duration:16s}.message-track span{font-size:clamp(22px,6vw,36px);padding-left:12vw}}
+@media(prefers-reduced-motion:reduce){.message-track{animation:none;transform:none}.message-track span:not(:first-child){display:none}}
 </style>
 </head>
 <body>
@@ -121,7 +118,11 @@ nav a{font-size:14px;padding:8px 11px}
 <div class="eyebrow">Product vision · Architecture · Roadmap</div>
 <h1>Many sources.<br><span>One display.</span></h1>
 <p class="lead">PRISM turns digital events, messages and live creative content into a clear, prioritised visual experience across one or more connected LED panels.</p>
-<a class="hero-mark-link" href="/" aria-label="Open the controller"><div class="hero-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="light-sweep"></span></div></a>
+<a class="hero-mark-link" href="/" aria-label="Open the controller">
+  <div class="hero-mark" aria-hidden="true">
+    <div class="message-track"><span>hey, are you there?</span><span>hey, are you there?</span><span>hey, are you there?</span></div>
+  </div>
+</a>
 <p class="sub project-credit"><a href="https://csmdr.nl" target="_blank" rel="noopener">A Cosmodrom Project</a><span>Working product name: PRISM · Existing repository: cosmodrom/signal</span></p>
 <div class="actions"><a class="btn" href="#vision">Explore the vision ↓</a><a class="btn secondary" href="https://github.com/cosmodrom/signal">GitHub repository ↗</a></div>
 </section>
