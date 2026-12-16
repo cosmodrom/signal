@@ -108,22 +108,24 @@ nav a{font-size:14px;padding:8px 11px}
 @media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{aspect-ratio:9/4}}
 @media(prefers-reduced-motion:reduce){.dot-message-track animateTransform{display:none}}
 
-/* Minimal LED-dot lettering on a transparent, full-bleed strip. */
-.hero-mark-link{width:100vw;max-width:none;margin:34px calc(50% - 50vw) 26px;overflow:hidden}
-.hero-mark{display:block;width:100%;aspect-ratio:9/4;padding:0;background:transparent;overflow:hidden;position:relative}
-.hero-mark:before,.hero-mark:after{content:'';position:absolute;left:0;right:0;height:1px;background:#36d6ce;box-shadow:0 0 7px #36d6ce66;z-index:3;pointer-events:none;animation:none!important;transition:none!important}
-.hero-mark:before{top:7px}.hero-mark:after{bottom:7px}
+/* Minimal LED strip, framed only by two fixed turquoise rules. */
+.hero-mark-link{display:block;position:relative;width:100vw;max-width:none;margin:34px calc(50% - 50vw) 26px;overflow:visible}
+.hero-mark-link:before,.hero-mark-link:after{content:'';position:absolute;left:0;right:0;height:1px;background:#36d6ce;box-shadow:0 0 7px #36d6ce66;z-index:5;pointer-events:none;animation:none!important;transition:none!important}
+.hero-mark-link:before{top:0}
+.hero-mark-link:after{bottom:0}
+.hero-mark{display:block;position:relative;width:100%;aspect-ratio:9/4.25;padding:0;margin:8px 0;background:transparent;overflow:hidden}
+.hero-mark:before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(54,214,206,0) 38%,rgba(54,214,206,.13) 49%,rgba(54,214,206,.24) 50%,rgba(54,214,206,.08) 52%,transparent 64%);transform:translateX(-110%);animation:softHorizontalSweep 5.5s ease-in-out infinite}
+@keyframes softHorizontalSweep{0%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
 .dot-message{display:block;position:absolute;left:0;right:0;top:25px;width:100%;height:calc(100% - 50px);overflow:hidden}
 #led-dot-track{animation:ledMessageScrollLeft 16s linear infinite}
 #led-dot-track circle{filter:drop-shadow(0 0 9px currentColor);opacity:.95}
 #led-dot-track circle:nth-child(5n){opacity:.82}
 #led-dot-track circle:nth-child(3n){fill:#e43d55;filter:drop-shadow(0 0 8px #e43d5577)}
 @keyframes ledMessageScrollLeft{from{transform:translateX(0)}to{transform:translateX(var(--led-travel,-1800px))}}
-@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{aspect-ratio:9/4}#led-dot-track{animation-duration:15s}}
-@media(prefers-reduced-motion:reduce){#led-dot-track{animation:none;transform:translateX(0)}}
-
-/* A soft vertical light falloff blends the moving LEDs into the page. */
-.dot-message{ -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 87%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 87%,transparent 100%)}
+@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{aspect-ratio:9/4.25}#led-dot-track{animation-duration:15s}}
+@media(prefers-reduced-motion:reduce){#led-dot-track,.hero-mark:before{animation:none;transform:none}}
+/* Soft vertical fade keeps the LED field integrated with the page. */
+.dot-message{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 87%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 87%,transparent 100%)}
 #led-dot-track{filter:blur(.25px)}
 </style>
 </head>
