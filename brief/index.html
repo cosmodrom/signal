@@ -116,7 +116,7 @@ nav a{font-size:14px;padding:8px 11px}
 .hero-mark{display:block;position:relative;width:100%;aspect-ratio:9/4.25;padding:0;margin:6.4px 0;background:transparent;overflow:hidden}
 .hero-mark:before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(54,214,206,0) 38%,rgba(54,214,206,.13) 49%,rgba(54,214,206,.24) 50%,rgba(54,214,206,.08) 52%,transparent 64%);transform:translateX(-110%);animation:softHorizontalSweep 5.5s ease-in-out infinite}
 @keyframes softHorizontalSweep{0%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
-.dot-message{display:block;position:absolute;left:0;right:0;top:12px;width:100%;height:calc(100% - 24px);overflow:hidden}
+.dot-message{display:block;position:absolute;left:0;right:0;top:4px;width:100%;height:calc(100% - 8px);overflow:hidden}
 #led-dot-track{animation:ledMessageScrollLeft 16s linear infinite;filter:none}
 #led-dot-track circle{filter:drop-shadow(0 0 9px currentColor)}
 @keyframes ledMessageScrollLeft{from{transform:translateX(0)}to{transform:translateX(var(--led-travel,-1800px))}}
@@ -326,7 +326,7 @@ scheduleHide();
  };
  const ns='http://www.w3.org/2000/svg',pitchX=78,pitchY=76,r=38;
  const phrase='hey, are you there?   ';
- const palette=['#36d6ce'];
+ const palette=['#36d6ce','#45c8c8','#279eaa','#203b54','#10243a'];
  const makeCopy=(offset)=>{
    const group=document.createElementNS(ns,'g');
    let x=offset,index=0;
@@ -337,9 +337,9 @@ scheduleHide();
          const dot=document.createElementNS(ns,'circle');
          const wobble=((index*7+ri*3+ci*5)%9)-4;
          dot.setAttribute('cx',x+ci*pitchX+r+wobble*.7);
-         dot.setAttribute('cy',42+ri*pitchY+(((index*3+ci)%5)-2)*1.5);
+         dot.setAttribute('cy',52+ri*76+(((index*3+ci)%5)-2)*1.5);
          dot.setAttribute('r',r+((index*11)%7)-3);
-         const color=palette[(index*7+ri+ci*2)%palette.length];
+         const pick=(index*7+ri+ci*2)%11;\n         const color=pick<3?palette[pick]:palette[3+(pick%2)];
          dot.setAttribute('fill',color);
          dot.style.color=color;
          group.appendChild(dot);
@@ -349,9 +349,9 @@ scheduleHide();
      x+=pitchX*4;
    }
    const reflection=group.cloneNode(true);
-   reflection.setAttribute('transform','translate(0 420) scale(1 -0.5)');
-   reflection.setAttribute('opacity','0.62');
-   reflection.style.filter='blur(2.2px)';
+   reflection.setAttribute('transform','translate(0 744) scale(1 -1)');
+   reflection.setAttribute('opacity','0.72');
+   reflection.style.filter='blur(3px)';
    reflection.setAttribute('mask','url(#ledReflectionFade)');
    return {group,reflection,width:x-offset};
  };
