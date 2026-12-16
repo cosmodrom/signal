@@ -44,12 +44,16 @@ The roadmap protects the working cSignal connection and image-transfer path. Bui
 ## Phase 3 — Two-panel group manager
 **Goal:** support both panels as a coherent system.
 
-- Determine hardware-linked versus separately addressable topology.
-- Pair and reconnect both panels.
-- Measure frame and animation synchronisation.
-- Implement single, mirrored, independent and extended modes as hardware permits.
-- Define panel order, orientation and failure fallback.
-- Implement logical canvas mapping for any confirmed extended mode.
+- [x] Add an experimental second independent Web Bluetooth connection in the browser controller.
+- [x] Add Panel 02 connect/disconnect controls and horizontal / vertical physical arrangement setting.
+- [x] Add sequential mirrored-frame delivery using the existing acknowledged transfer routine.
+- [ ] Physically verify both panels can remain connected simultaneously on Android Chrome.
+- [ ] Verify Panel 02 receives image and text frames; test disconnect and recovery.
+- [ ] Determine hardware-linked versus separately addressable topology.
+- [ ] Measure frame and animation synchronisation.
+- [ ] Implement independent and extended-canvas modes as hardware permits.
+- [ ] Define panel order, orientation and one-panel failure fallback.
+- [ ] Implement logical canvas mapping only for confirmed extended modes.
 
 **Acceptance:** a repeatable test demonstrates the selected two-panel mode, including reconnect and one-panel failure. Only advertise 128 × 16 after proving side-by-side mapping.
 
