@@ -32,7 +32,7 @@ The presentation includes the product vision, operating modes, architecture, two
 
 The browser app has physically connected to an ACT1033 and successfully transferred image frames with acknowledgements. Native text commands, memory persistence, dual-panel synchronisation, the notification engine, Android companion and public SDK are not yet verified/implemented. A 128 × 16 combined canvas is a target pending hardware validation.
 
-## Existing controller
+## Controller shortcut\n\n- Controller: https://p.csmdr.nl/go/\n- The presentation header button and opening LED visual both link to the controller.\n\n## Existing controller
 
 - Live app: https://cosmodrom.github.io/signal/
 - Repository: https://github.com/cosmodrom/signal
