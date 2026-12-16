@@ -6,7 +6,7 @@ The project starts with two user-owned Funscreen / B.K.Light ACT1033 LED panels 
 
 ## Project brief
 
-**Presentation:** https://signal.csmdr.nl/brief  
+**Presentation:** https://p.csmdr.nl/brief  
 **GitHub Pages fallback:** https://cosmodrom.github.io/signal/brief/
 
 The presentation includes the product vision, operating modes, architecture, two-panel strategy, integrations, settings model, delivery roadmap and implementation status.
@@ -42,7 +42,7 @@ Use Chrome for Android over HTTPS for Web Bluetooth tests. Disconnect iPixel Col
 
 ## Domain
 
-The requested brief URL is https://signal.csmdr.nl/brief. GitHub Pages must be configured with the custom domain signal.csmdr.nl, and DNS must point that hostname to cosmodrom.github.io. The repository includes a CNAME file for GitHub Pages, but DNS and the Pages custom-domain setting must still be configured and verified separately.
+The requested brief URL is https://p.csmdr.nl/brief. GitHub Pages must be configured with the custom domain p.csmdr.nl, and DNS must point that hostname to cosmodrom.github.io. The repository includes a CNAME file for GitHub Pages, but DNS and the Pages custom-domain setting must still be configured and verified separately.
 
 ## Naming
 
