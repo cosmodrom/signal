@@ -327,7 +327,7 @@ scheduleHide();
  '?':['110','001','010','000','010'],',':['000','000','000','010','100'],
  ' ':['000','000','000','000','000']
  };
- const ns='http://www.w3.org/2000/svg',pitchX=74,pitchY=88,r=34;
+ const ns='http://www.w3.org/2000/svg',pitchX=78,pitchY=76,r=38;
  const phrase='hey, are you there?   ';
  const palette=['#a8e7e8','#91c9ef','#e6a9c5'];
  const makeCopy=(offset)=>{
@@ -340,7 +340,7 @@ scheduleHide();
          const dot=document.createElementNS(ns,'circle');
          const wobble=((index*7+ri*3+ci*5)%9)-4;
          dot.setAttribute('cx',x+ci*pitchX+r+wobble*.7);
-         dot.setAttribute('cy',48+ri*pitchY+(((index*3+ci)%5)-2)*1.5);
+         dot.setAttribute('cy',42+ri*pitchY+(((index*3+ci)%5)-2)*1.5);
          dot.setAttribute('r',r+((index*11)%7)-3);
          const color=palette[(index*7+ri+ci*2)%palette.length];
          dot.setAttribute('fill',color);
