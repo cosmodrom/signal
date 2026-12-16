@@ -320,6 +320,7 @@ scheduleHide();
  const track=document.getElementById('led-dot-track');
  if(!svg||!track)return;
  const glyphs={
+ 'o':['111','101','101','101','111'],'u':['101','101','101','101','111'],
  'h':['101','101','111','101','101'],'e':['111','100','110','100','111'],
  'y':['101','101','010','010','010'],'a':['010','101','111','101','101'],
  'r':['110','101','110','101','101'],'t':['111','010','010','010','010'],
@@ -327,7 +328,7 @@ scheduleHide();
  ' ':['000','000','000','000','000']
  };
  const ns='http://www.w3.org/2000/svg',pitchX=78,pitchY=76,r=38;
- const phrase='hey, are you there?   ';
+ const phrase='Hey, are you there?   '.toLowerCase();
  const palette=['#36d6ce','#45c8c8','#279eaa','#203b54','#10243a'];
  const makeCopy=(offset)=>{
    const group=document.createElementNS(ns,'g');
@@ -335,19 +336,21 @@ scheduleHide();
    for(const ch of phrase){
      const rows=glyphs[ch]||glyphs[' '];
      rows.forEach((row,ri)=>[...row].forEach((bit,ci)=>{
+       const wobble=((index*7+ri*3+ci*5)%9)-4;
+       const cx=x+ci*pitchX+r+wobble*.7;
+       const cy=52+ri*76+(((index*3+ci)%5)-2)*1.5;
+       const dot=document.createElementNS(ns,'circle');
+       dot.setAttribute('cx',cx);dot.setAttribute('cy',cy);
+       dot.setAttribute('r',r+((index*11)%7)-3);
        if(bit==='1'){
-         const dot=document.createElementNS(ns,'circle');
-         const wobble=((index*7+ri*3+ci*5)%9)-4;
-         dot.setAttribute('cx',x+ci*pitchX+r+wobble*.7);
-         dot.setAttribute('cy',52+ri*76+(((index*3+ci)%5)-2)*1.5);
-         dot.setAttribute('r',r+((index*11)%7)-3);
          const pick=(index*7+ri*3+ci*2)%12;
-         const color=pick<5?palette[pick%3]:palette[3+(pick%2)];
-         dot.setAttribute('fill',color);
-         dot.style.color=color;
-         group.appendChild(dot);
-         index++;
+         const colors=['#36d6ce','#45c8c8','#279eaa'];
+         const color=pick<5?colors[pick%colors.length]:'#279eaa';
+         dot.setAttribute('fill',color);dot.style.color=color;
+       }else{
+         dot.setAttribute('fill',(index+ri+ci)%3===0?'#203b54':'#10243a');
        }
+       group.appendChild(dot);index++;
      }));
      x+=pitchX*4;
    }
