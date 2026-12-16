@@ -152,4 +152,4 @@ Initial: static GitHub Pages web app, browser-side BLE transport, direct integra
 
 Later: optional webhook gateway on Cosmodrom infrastructure or n8n, Android companion, persistent event queue for browser-offline delivery, source registry and user settings.
 
-The requested project brief URL is signal.csmdr.nl/brief. GitHub Pages needs a DNS CNAME for signal.csmdr.nl pointing to cosmodrom.github.io, plus the repository Pages custom-domain setting. A repository CNAME file alone does not create the DNS record.
+The requested project brief URL is p.csmdr.nl/brief. GitHub Pages needs a DNS CNAME for p.csmdr.nl pointing to cosmodrom.github.io, plus the repository Pages custom-domain setting. A repository CNAME file alone does not create the DNS record.
