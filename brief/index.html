@@ -111,9 +111,9 @@ nav a{font-size:14px;padding:8px 11px}
 /* Minimal LED-dot lettering on a transparent, full-bleed strip. */
 .hero-mark-link{width:100vw;max-width:none;margin:34px calc(50% - 50vw) 26px;overflow:hidden}
 .hero-mark{display:block;width:100%;aspect-ratio:9/4;padding:0;background:transparent;overflow:hidden;position:relative}
-.hero-mark:before,.hero-mark:after{content:'';position:absolute;left:0;right:0;height:1px;background:#36d6ce;box-shadow:0 0 7px #36d6ce66;z-index:2;pointer-events:none}
+.hero-mark:before,.hero-mark:after{content:'';position:absolute;left:0;right:0;height:1px;background:#36d6ce;box-shadow:0 0 7px #36d6ce66;z-index:3;pointer-events:none;animation:none!important;transition:none!important}
 .hero-mark:before{top:7px}.hero-mark:after{bottom:7px}
-.dot-message{display:block;width:100%;height:100%;overflow:hidden}
+.dot-message{display:block;position:absolute;left:0;right:0;top:25px;width:100%;height:calc(100% - 50px);overflow:hidden}
 #led-dot-track{animation:ledMessageScrollLeft 16s linear infinite}
 #led-dot-track circle{filter:drop-shadow(0 0 9px currentColor);opacity:.95}
 #led-dot-track circle:nth-child(5n){opacity:.82}
