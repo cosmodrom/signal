@@ -78,7 +78,7 @@ nav a{font-size:14px;padding:8px 11px}
 .about-panel.is-hidden{transform:translateY(22px)}
 .about-panel strong{font-size:12px;letter-spacing:.17em;margin-bottom:8px}
 .about-panel p{font-size:clamp(14px,1.35vw,16px);line-height:1.55;max-width:1280px;color:#e0edf5}
-.about-close{right:22px;top:15px;border:0;background:transparent;border-radius:0;width:32px;height:32px;color:#c4d6e2;font-size:27px;font-weight:300;line-height:1}
+.about-close{position:absolute;z-index:10;right:22px;top:15px;border:0;background:transparent;border-radius:0;width:36px;height:36px;color:#ffffff;font-size:30px;font-weight:300;line-height:1;cursor:pointer;display:grid;place-items:center;opacity:.9}
 .about-close:hover{color:#fff;background:transparent}
 @media(max-width:720px){.hero-mark-link{margin:28px auto 22px}.hero-mark{padding:10px 4px;gap:4px}.about-panel{bottom:0;padding:17px 48px 19px 18px}.about-panel p{font-size:14px;line-height:1.48}.about-close{right:12px;top:9px}}
 @media(prefers-reduced-motion:reduce){.hero-mark-link,.hero-mark:before{animation:none;transition:none}}
@@ -339,7 +339,8 @@ scheduleHide();
          dot.setAttribute('cx',x+ci*pitchX+r+wobble*.7);
          dot.setAttribute('cy',52+ri*76+(((index*3+ci)%5)-2)*1.5);
          dot.setAttribute('r',r+((index*11)%7)-3);
-         const pick=(index*7+ri+ci*2)%11;\n         const color=pick<3?palette[pick]:palette[3+(pick%2)];
+         const pick=(index*7+ri+ci*2)%11;
+         const color=pick<3?palette[pick]:palette[3+(pick%2)];
          dot.setAttribute('fill',color);
          dot.style.color=color;
          group.appendChild(dot);
