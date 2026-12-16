@@ -107,6 +107,16 @@ nav a{font-size:14px;padding:8px 11px}
 .hero-mark-link:active{opacity:.82}
 @media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{aspect-ratio:9/4}}
 @media(prefers-reduced-motion:reduce){.dot-message-track animateTransform{display:none}}
+
+/* Minimal 3x5 LED lettering: only the dots that form each character illuminate. */
+.hero-mark-link{width:100vw;max-width:none;margin:34px calc(50% - 50vw) 26px;overflow:hidden}
+.hero-mark{display:block;width:100%;aspect-ratio:9/4;padding:0;background:#000;overflow:hidden}
+.dot-message{display:block;width:100%;height:100%;overflow:hidden}
+#led-dot-track{animation:ledMessageScroll 22s linear infinite}
+#led-dot-track circle{fill:#bdeff0;filter:drop-shadow(0 0 5px #69dfe5a0)}
+@keyframes ledMessageScroll{from{transform:translateX(0)}to{transform:translateX(var(--led-travel,-1800px))}}
+@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{aspect-ratio:9/4}#led-dot-track{animation-duration:20s}}
+@media(prefers-reduced-motion:reduce){#led-dot-track{animation:none}}
 </style>
 </head>
 <body>
@@ -119,23 +129,8 @@ nav a{font-size:14px;padding:8px 11px}
 <p class="lead">PRISM turns digital events, messages and live creative content into a clear, prioritised visual experience across one or more connected LED panels.</p>
 <a class="hero-mark-link" href="/" aria-label="Open the controller">
   <div class="hero-mark" aria-hidden="true">
-    <svg class="dot-message" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <pattern id="led-dot-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
-          <circle cx="12" cy="12" r="10.5" fill="#d9eeee"/>
-        </pattern>
-        <mask id="led-text-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="3200" height="400">
-          <rect width="3200" height="400" fill="black"/>
-          <g fill="white" font-family="Arial, Helvetica, sans-serif" font-size="360" font-weight="700">
-            <text x="8" y="354" textLength="1584" lengthAdjust="spacingAndGlyphs">hey, are you there?</text>
-            <text x="1608" y="354" textLength="1584" lengthAdjust="spacingAndGlyphs">hey, are you there?</text>
-          </g>
-        </mask>
-      </defs>
-      <g class="dot-message-track">
-        <rect x="0" y="0" width="3200" height="400" fill="url(#led-dot-pattern)" mask="url(#led-text-mask)"/>
-        <animateTransform attributeName="transform" type="translate" from="0 0" to="-1600 0" dur="19s" repeatCount="indefinite"/>
-      </g>
+    <svg class="dot-message" viewBox="0 0 900 400" preserveAspectRatio="xMidYMid meet" aria-label="hey, are you there?">
+      <g id="led-dot-track"></g>
     </svg>
   </div>
 </a>
@@ -308,5 +303,43 @@ function scheduleHide(){clearTimeout(aboutTimer);aboutTimer=setTimeout(hideAbout
 brand.addEventListener('click',()=>{if(about.classList.contains('is-hidden'))showAbout();else hideAbout()});
 close.addEventListener('click',hideAbout);
 scheduleHide();
+
+// Build the message from individual LED pixels, not a solid text mask.
+(()=>{
+ const svg=document.querySelector('.dot-message');
+ const track=document.getElementById('led-dot-track');
+ if(!svg||!track)return;
+ const glyphs={
+ 'h':['101','101','111','101','101'],'e':['111','100','110','100','111'],
+ 'y':['101','101','010','010','010'],'a':['010','101','111','101','101'],
+ 'r':['110','101','110','101','101'],'t':['111','010','010','010','010'],
+ '?':['110','001','010','000','010'],',':['000','000','000','010','100'],
+ ' ':['000','000','000','000','000']
+ };
+ const ns='http://www.w3.org/2000/svg', pitchX=43,pitchY=76,r=22,gap=1;
+ const phrase='hey, are you there?';
+ const makeCopy=(offset)=>{
+   const group=document.createElementNS(ns,'g');
+   let x=offset;
+   for(const ch of phrase){
+     const rows=glyphs[ch]||glyphs[' '];
+     rows.forEach((row,ri)=>[...row].forEach((bit,ci)=>{
+       if(bit==='1'){
+         const dot=document.createElementNS(ns,'circle');
+         dot.setAttribute('cx',x+ci*pitchX+r);
+         dot.setAttribute('cy',ri*pitchY+40);
+         dot.setAttribute('r',r);
+         group.appendChild(dot);
+       }
+     }));
+     x+=pitchX*4;
+   }
+   return {group,width:x-offset};
+ };
+ const first=makeCopy(0),second=makeCopy(first.width);
+ track.replaceChildren(first.group,second.group);
+ track.style.setProperty('--led-travel',(-first.width)+'px');
+ track.style.transform='translateX(0)';
+})();
 </script>
 </body></html>
