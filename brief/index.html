@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111d">
-<meta name="description" content="PRISM — a multi-source display engine for connected LED panels. Product vision, architecture and roadmap.">
+<meta name="description" content="PRISM turns authorised notifications, live content and creative media into a configurable display experience for one or two LED panels.">\n<!-- connected LED panels. Product vision, architecture and roadmap.">
 <title>PRISM — Product Vision & Project Brief</title>
 <style>
 :root{color-scheme:dark;--bg:#07111d;--panel:#0d1b2b;--panel2:#10243a;--line:#203b54;--text:#eef7ff;--muted:#a3b8ca;--cyan:#5ce1e8;--blue:#5c9cff;--pink:#ff75b5;--green:#73e0b0;--max:1120px}
@@ -13,11 +13,16 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.topb
 main{max-width:var(--max);margin:auto;padding:75px 24px 70px}.slide{min-height:84vh;padding:70px 0 58px;border-bottom:1px solid #29435b;scroll-margin-top:55px;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:750}.hero h1{font-size:clamp(54px,11vw,112px);line-height:.95;letter-spacing:-.07em;margin:20px 0}.hero h1 span{color:var(--cyan)}.lead{font-size:clamp(20px,3vw,29px);line-height:1.35;max-width:850px;color:#d4e5f4}.sub{color:var(--muted);max-width:800px}.hero-mark{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;max-width:420px;margin:34px 0}.hero-mark i{height:13px;border-radius:3px;background:#1a3b52}.hero-mark i:nth-child(3n){background:var(--cyan);box-shadow:0 0 15px #5ce1e866}.hero-mark i:nth-child(5n){background:var(--pink)}h2{font-size:clamp(34px,6vw,58px);letter-spacing:-.045em;line-height:1.05;margin:14px 0 20px}h3{font-size:19px;margin:0 0 8px}p{margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(145deg,#10243aee,#0a1725ee);border:1px solid var(--line);border-radius:16px;padding:20px}.card p,.muted{color:var(--muted)}.num{font-size:12px;letter-spacing:.16em;color:var(--cyan);font-weight:800}.tag{display:inline-flex;padding:4px 9px;border:1px solid #31546c;border-radius:99px;color:var(--cyan);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:4px 5px 4px 0}.tag.plan{color:#ffd18b;border-color:#745a32}.tag.verified{color:var(--green);border-color:#326b59}.diagram{background:#091725;border:1px solid var(--line);border-radius:18px;padding:20px;margin:24px 0}.nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.node{background:#10263b;border:1px solid #31506a;border-radius:10px;padding:12px;text-align:center;font-size:13px}.engine{max-width:760px;margin:14px auto;background:#0d3442;border:1px solid #317c88;border-radius:14px;padding:22px;text-align:center}.arrow{text-align:center;color:var(--cyan);font-size:24px;line-height:1.6}.outputs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:760px;margin:0 auto}.outputs .node{padding:18px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin:20px 0}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:.1em;background:#102338}td{color:#d5e4f0}tr:last-child td{border-bottom:0}.steps{counter-reset:step;display:grid;gap:12px;margin:24px 0}.step{counter-increment:step;display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.step:before{content:counter(step,decimal-leading-zero);color:var(--cyan);font-weight:800;font-size:18px;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.step p{color:var(--muted);margin:3px 0}.callout{border-left:3px solid var(--cyan);padding:12px 18px;background:#0c2433;border-radius:0 12px 12px 0;margin:20px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:12px;padding:25px 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;background:var(--cyan);color:#06121b;font-weight:800;border-radius:99px;padding:11px 17px}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.progress{position:fixed;z-index:6;left:0;top:0;height:2px;background:var(--cyan);width:0}
 @media(max-width:720px){.topbar{padding:10px 14px}.topmeta{display:none}nav a{font-size:10px;padding:5px}.nav-extra{display:none}main{padding:58px 18px 40px}.slide{min-height:auto;padding:82px 0 52px}.grid,.grid.three{grid-template-columns:1fr}.nodes{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:64px}.foot{align-items:flex-start;flex-direction:column}}
 @media print{.topbar,.progress,.actions{display:none}body{background:#fff;color:#111}.slide{min-height:0;page-break-after:always;border-color:#ccc;padding:30px 0}.card,.diagram{background:#f5f8fa;border-color:#ccd5dd;color:#111}p,.sub,.muted,td{color:#333}h1 span{color:#087d89}}
+
+.logo{appearance:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;letter-spacing:inherit}.logo:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:4px}
+.about-panel{position:fixed;z-index:8;left:50%;bottom:18px;transform:translate(-50%,0);width:min(720px,calc(100% - 28px));padding:17px 48px 17px 19px;background:linear-gradient(135deg,#102b3eF5,#091724F7);border:1px solid #3b697b;border-radius:15px;box-shadow:0 12px 50px #0009;backdrop-filter:blur(16px);color:var(--text);opacity:1;visibility:visible;transition:opacity .35s ease,transform .35s ease,visibility .35s}.about-panel.is-hidden{opacity:0;visibility:hidden;transform:translate(-50%,18px);pointer-events:none}.about-panel strong{display:block;color:var(--cyan);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}.about-panel p{font-size:13px;line-height:1.55;color:#d0e0eb;margin:0}.about-close{position:absolute;right:11px;top:10px;border:1px solid var(--line);background:#102338;color:var(--muted);border-radius:50%;width:28px;height:28px;font-size:17px;cursor:pointer}.about-close:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:720px){.about-panel{bottom:12px;padding:14px 43px 14px 15px}.about-panel p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.about-panel{transition:none}}
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<header class="topbar"><div><div class="logo">P<span style="color:var(--cyan)">R</span>ISM</div><div class="topmeta">COSMODROM · DISPLAY SYSTEMS</div></div><nav><a href="#vision">Vision</a><a href="#architecture">Architecture</a><a href="#dual">Two panels</a><a href="#roadmap">Roadmap</a><a href="#docs" class="nav-extra">Docs</a></nav></header>
+<header class="topbar"><div><button class="logo" id="brandInfo" type="button" aria-label="About PRISM" aria-controls="aboutPanel" aria-expanded="false">P<span style="color:var(--cyan)">R</span>ISM</button><div class="topmeta">COSMODROM · DISPLAY SYSTEMS</div></div><nav><a href="#vision">Vision</a><a href="#architecture">Architecture</a><a href="#dual">Two panels</a><a href="#roadmap">Roadmap</a><a href="#docs" class="nav-extra">Docs</a></nav></header>
 <main>
 <section class="slide hero" id="cover">
 <div class="eyebrow">Product vision · Architecture · Roadmap</div>
@@ -173,9 +178,25 @@ main{max-width:var(--max);margin:auto;padding:75px 24px 70px}.slide{min-height:8
 </section>
 <footer class="foot"><div><strong>PRISM</strong> · A Cosmodrom project<br>Working product identity · Repository remains cSignal / signal pending approval</div><div>Project brief · 16 December 2026<br><a href="#cover">Back to top ↑</a></div></footer>
 </main>
+<aside class="about-panel" id="aboutPanel" role="status" aria-live="polite">
+<strong>PRISM · A connected display service</strong>
+<p>PRISM brings authorised notifications and live content from Commander, websites, your phone and automations into one configurable visual stream. It prioritises readable native text first, then combines text with images or avatars, and renders animations or selected video frames for one or two connected LED panels. You control sources, privacy, layout, speed and interruptions; Android-wide alerts and SMS previews require a companion app and your permission.</p>
+<button class="about-close" id="closeAbout" type="button" aria-label="Close description">×</button>
+</aside>
+
 <script>
 const progress=document.getElementById('progress');
 function update(){const d=document.documentElement;const max=d.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'}
 addEventListener('scroll',update,{passive:true});update();
+const about=document.getElementById('aboutPanel');
+const brand=document.getElementById('brandInfo');
+const close=document.getElementById('closeAbout');
+let aboutTimer;
+function hideAbout(){about.classList.add('is-hidden');brand.setAttribute('aria-expanded','false')}
+function showAbout(){clearTimeout(aboutTimer);about.classList.remove('is-hidden');brand.setAttribute('aria-expanded','true')}
+function scheduleHide(){clearTimeout(aboutTimer);aboutTimer=setTimeout(hideAbout,15000)}
+brand.addEventListener('click',()=>{if(about.classList.contains('is-hidden'))showAbout();else hideAbout()});
+close.addEventListener('click',hideAbout);
+scheduleHide();
 </script>
 </body></html>
