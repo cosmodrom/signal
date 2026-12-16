@@ -102,12 +102,11 @@ nav a{font-size:14px;padding:8px 11px}
 .hero-mark-link{display:block;width:100vw;max-width:none;margin:34px calc(50% - 50vw) 26px;cursor:pointer;text-decoration:none;position:relative;line-height:0;overflow:hidden}
 .hero-mark{display:flex;align-items:center;width:100%;aspect-ratio:9/4;max-width:none;margin:0;padding:0;background:#000;border:0;border-radius:0;overflow:hidden}
 .dot-message{display:block;width:100%;height:100%;overflow:hidden}
-.dot-message-track{animation:dotMarquee 19s linear infinite;transform:translateX(0)}
-@keyframes dotMarquee{from{transform:translateX(0)}to{transform:translateX(-1600px)}}
+.dot-message-track{transform:translateX(0)}
 .hero-mark-link:hover .dot-message-track{animation-play-state:paused}
 .hero-mark-link:active{opacity:.82}
-@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{aspect-ratio:9/4}.dot-message-track{animation-duration:17s}}
-@media(prefers-reduced-motion:reduce){.dot-message-track{animation:none;transform:translateX(0)}}
+@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{aspect-ratio:9/4}}
+@media(prefers-reduced-motion:reduce){.dot-message-track animateTransform{display:none}}
 </style>
 </head>
 <body>
@@ -122,19 +121,20 @@ nav a{font-size:14px;padding:8px 11px}
   <div class="hero-mark" aria-hidden="true">
     <svg class="dot-message" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <pattern id="led-dot-pattern" width="30" height="30" patternUnits="userSpaceOnUse">
-          <circle cx="15" cy="15" r="9" fill="#d9eeee"/>
+        <pattern id="led-dot-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="10.5" fill="#d9eeee"/>
         </pattern>
         <mask id="led-text-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="3200" height="400">
           <rect width="3200" height="400" fill="black"/>
-          <g fill="white" font-family="Arial, Helvetica, sans-serif" font-size="190" font-weight="700">
-            <text x="70" y="265" textLength="1450" lengthAdjust="spacingAndGlyphs">hey, are you there?</text>
-            <text x="1670" y="265" textLength="1450" lengthAdjust="spacingAndGlyphs">hey, are you there?</text>
+          <g fill="white" font-family="Arial, Helvetica, sans-serif" font-size="360" font-weight="700">
+            <text x="8" y="354" textLength="1584" lengthAdjust="spacingAndGlyphs">hey, are you there?</text>
+            <text x="1608" y="354" textLength="1584" lengthAdjust="spacingAndGlyphs">hey, are you there?</text>
           </g>
         </mask>
       </defs>
       <g class="dot-message-track">
         <rect x="0" y="0" width="3200" height="400" fill="url(#led-dot-pattern)" mask="url(#led-text-mask)"/>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-1600 0" dur="19s" repeatCount="indefinite"/>
       </g>
     </svg>
   </div>
