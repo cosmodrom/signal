@@ -98,16 +98,16 @@ nav a{font-size:14px;padding:8px 11px}
 @media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 18px}.hero-panel-image{aspect-ratio:4/1}.project-credit span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.hero-panel-image ellipse{animation:none}}
 
-/* Minimal message display: black, borderless, same wide proportions */
-.hero-mark-link{display:block;width:100vw;max-width:none;margin:34px calc(50% - 50vw) 26px;cursor:pointer;text-decoration:none;position:relative;line-height:normal;overflow:hidden}
-.hero-mark{position:relative;display:flex;align-items:center;width:100%;aspect-ratio:9/4;max-width:none;margin:0;padding:0;background:#000;border:0;border-radius:0;overflow:hidden}
-.message-track{display:flex;align-items:center;gap:8vw;width:max-content;white-space:nowrap;will-change:transform;animation:messageScroll 18s linear infinite}
-.message-track span{display:block;flex:none;color:#d9e8e8;font-size:clamp(23px,5.2vw,68px);font-weight:400;letter-spacing:.035em;padding-left:8vw}
-@keyframes messageScroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
-.hero-mark-link:hover .message-track{animation-play-state:paused}
+/* Large LED dots form the scrolling message; no frame or background beyond black */
+.hero-mark-link{display:block;width:100vw;max-width:none;margin:34px calc(50% - 50vw) 26px;cursor:pointer;text-decoration:none;position:relative;line-height:0;overflow:hidden}
+.hero-mark{display:flex;align-items:center;width:100%;aspect-ratio:9/4;max-width:none;margin:0;padding:0;background:#000;border:0;border-radius:0;overflow:hidden}
+.dot-message{display:block;width:100%;height:100%;overflow:hidden}
+.dot-message-track{animation:dotMarquee 19s linear infinite;transform:translateX(0)}
+@keyframes dotMarquee{from{transform:translateX(0)}to{transform:translateX(-1600px)}}
+.hero-mark-link:hover .dot-message-track{animation-play-state:paused}
 .hero-mark-link:active{opacity:.82}
-@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{aspect-ratio:9/4}.message-track{animation-duration:16s}.message-track span{font-size:clamp(22px,6vw,36px);padding-left:12vw}}
-@media(prefers-reduced-motion:reduce){.message-track{animation:none;transform:none}.message-track span:not(:first-child){display:none}}
+@media(max-width:720px){.hero-mark-link{margin:26px calc(50% - 50vw) 20px}.hero-mark{aspect-ratio:9/4}.dot-message-track{animation-duration:17s}}
+@media(prefers-reduced-motion:reduce){.dot-message-track{animation:none;transform:translateX(0)}}
 </style>
 </head>
 <body>
@@ -120,7 +120,23 @@ nav a{font-size:14px;padding:8px 11px}
 <p class="lead">PRISM turns digital events, messages and live creative content into a clear, prioritised visual experience across one or more connected LED panels.</p>
 <a class="hero-mark-link" href="/" aria-label="Open the controller">
   <div class="hero-mark" aria-hidden="true">
-    <div class="message-track"><span>hey, are you there?</span><span>hey, are you there?</span><span>hey, are you there?</span></div>
+    <svg class="dot-message" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <pattern id="led-dot-pattern" width="30" height="30" patternUnits="userSpaceOnUse">
+          <circle cx="15" cy="15" r="9" fill="#d9eeee"/>
+        </pattern>
+        <mask id="led-text-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="3200" height="400">
+          <rect width="3200" height="400" fill="black"/>
+          <g fill="white" font-family="Arial, Helvetica, sans-serif" font-size="190" font-weight="700">
+            <text x="70" y="265" textLength="1450" lengthAdjust="spacingAndGlyphs">hey, are you there?</text>
+            <text x="1670" y="265" textLength="1450" lengthAdjust="spacingAndGlyphs">hey, are you there?</text>
+          </g>
+        </mask>
+      </defs>
+      <g class="dot-message-track">
+        <rect x="0" y="0" width="3200" height="400" fill="url(#led-dot-pattern)" mask="url(#led-text-mask)"/>
+      </g>
+    </svg>
   </div>
 </a>
 <p class="sub project-credit"><a href="https://csmdr.nl" target="_blank" rel="noopener">A Cosmodrom Project</a><span>Working product name: PRISM · Existing repository: cosmodrom/signal</span></p>
