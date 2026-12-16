@@ -84,7 +84,7 @@ Do not conflate an acknowledged transfer with proof of permanent memory storage.
 
 ## 3. Two-panel topology
 
-The user reports that the two panels can interconnect over Bluetooth. That behaviour must be mapped before implementation.
+The user reports that the two panels can interconnect over Bluetooth. The web controller now includes an experimental second independent Web Bluetooth connection (Panel 02) and sequential mirrored-frame delivery. Horizontal and vertical settings describe the physical placement of the pair; both panels currently receive the same 64 × 16 frame. This does not yet establish a 128 × 16 or 64 × 32 extended canvas, hardware cascade, simultaneous BLE stability, or synchronised playback. Those require physical verification with both panels connected.
 
 Candidate topologies:
 
