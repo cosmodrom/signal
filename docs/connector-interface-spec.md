@@ -47,6 +47,9 @@ Keep the existing working Bluetooth and media-transfer paths intact while changi
 
 ## 4. Media-first controls
 
+- The central LED preview is always visible on the main screen; it is the live pixel preview, not a separate feature or mode.
+- The preview updates immediately as content, crop, position, colour or animation settings change, and remains visible while editing and after sending.
+- The preview must not be hidden inside a collapsible panel or replaced by a send/status screen.
 - The main surface should show only controls relevant to the selected content.
 - Image selected: image controls only. Video selected: video controls only. Text selected: text controls only.
 - No explanatory captions, form labels or field descriptions in the default view.
@@ -71,7 +74,6 @@ These are product candidates, not claims of current hardware support:
 
 - **Crop presets:** centre, face/subject focus, custom region, fit and fill.
 - **Frame extraction:** choose a video still or a short sequence of representative frames.
-- **Pixel preview:** show the final low-resolution output before sending.
 - **Colour mapping:** reduce colours to the panel palette; optional dithering for gradients.
 - **Scene memory:** save a few named image/text/layout presets locally.
 - **Quick swap:** switch between recently selected panels without returning to a settings page.
