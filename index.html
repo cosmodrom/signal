@@ -168,7 +168,7 @@ $('previewCanvas').addEventListener('click',()=>{const info=$('previewInfo');inf
 function crc32(bytes){let crc=0xffffffff;for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}return (crc^0xffffffff)>>>0}
 function le32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
 function waitForWindowAck(slot=1){return new Promise((resolve,reject)=>{const done=data=>{clearTimeout(timer);if(slot===1&&transferPending===done)transferPending=null;if(slot===2&&transferPending2===done)transferPending2=null;resolve(data)};const timer=setTimeout(()=>{if(slot===1&&transferPending===done)transferPending=null;if(slot===2&&transferPending2===done)transferPending2=null;reject(new Error('No panel acknowledgement received within 8 seconds.'))},8000);if(slot===1)transferPending=done;else transferPending2=done})}
-async async function sendCurrentText(){
+async function sendCurrentText(){
  if(!device?.gatt?.connected||!writeChar||!textPages.length||transferBusy)return;
  clearTimeout(textTimer);drawTextPage();$('textStatus').textContent='Sending page '+(textPage+1)+'/'+textPages.length+'…';
  const ok=await sendFrame();
