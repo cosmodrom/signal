@@ -1,5 +1,6 @@
 name: Deploy cSignal and /n preview to GitHub Pages
 # Rebuild the isolated /n preview from connector-playtest on each main deployment.
+# Preview refresh: 2026-12-17 connector mobile UI pass.
 on:
   push:
     branches: [main]
