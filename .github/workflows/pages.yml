@@ -1,7 +1,7 @@
 name: Deploy cSignal and /n preview to GitHub Pages
 # Rebuild the isolated /n preview from connector-playtest on each main deployment.
 # Preview refresh: 2026-12-17 connection lifecycle recovery pass.
-# Publish retry for progressive one-dot / two-dot pairing flow.
+# Publish PRISM glass-first interface and paired-menu refinement.
 on:
   push:
     branches: [main]
