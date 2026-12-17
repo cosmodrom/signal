@@ -10,7 +10,7 @@
 
 The Connector is a control surface, not a conventional website. Every visible element must either communicate state or perform an immediate action. Prefer one-step actions, contextual controls and direct manipulation. Do not add captions, field descriptions, decorative borders, extra buttons or explanatory copy when the object itself can communicate the action.
 
-Keep the existing working Bluetooth and media-transfer paths intact while changing the interface.
+Keep the existing working Bluetooth and media-transfer paths intact while changing the interface. The default screen should show one complete, useful view of the selected object—not a collection of unrelated controls.
 
 ## 1. Contextual Info / Help
 
@@ -20,6 +20,7 @@ Keep the existing working Bluetooth and media-transfer paths intact while changi
 - Help is contextual to the currently selected object or action.
 - Prefer one complete visual explanation at a time: a short animation, annotated infographic, interaction example or full view of the selected object.
 - Keep explanations concise and dismissible; no generic tutorial wall.
+- Show only the information needed for the current state; never expose a separate help dashboard.
 
 ## 2. Minimal reusable terminal
 
@@ -32,6 +33,7 @@ Keep the existing working Bluetooth and media-transfer paths intact while changi
 - The three-line handle remains the only visible affordance when collapsed.
 - Keep the terminal as an independent, dependency-free web component, configurable per project and with its expanded height/pin state persisted locally.
 - Dragging should work from the handle surface without requiring a dedicated drag button.
+- The collapsed handle must remain thumb-accessible without obscuring the active controller.
 
 ## 3. Connection selection
 
@@ -52,6 +54,8 @@ Keep the existing working Bluetooth and media-transfer paths intact while changi
 - Allow drag-to-position, pinch/scroll zoom where supported, and fit/fill modes. Preview the exact region that will be sent.
 - For video, select a frame or a time range only where the source file and browser capabilities permit it. The LED panel receives rendered frames, not a promise of full-motion video playback.
 - Keep source files local in the browser unless the user explicitly chooses an upload or connected destination.
+- When media is selected, remove all controls that do not apply to that media type.
+- Default to one clean preview; reveal crop, frame and colour controls only while editing.
 
 ## 5. Power-up animation
 
@@ -75,6 +79,11 @@ These are product candidates, not claims of current hardware support:
 - **One-tap test:** a small diagnostic pattern for alignment, colour and dead-pixel checks.
 - **Undo last send:** restore the previous preview/source where practical.
 - **Source-aware Info:** explain only the currently selected control, media type or connection state.
+- **Smart crop suggestion:** offer a subject-centred crop when local browser image analysis can identify a likely focal region; always allow manual adjustment.
+- **Motion sampler:** extract a few representative frames from a local video and preview them as a short sequence before sending.
+- **Palette preview:** show how the chosen image will look after panel colour and resolution reduction.
+- **Display-safe area:** preview the crop against the actual panel aspect ratio, including a two-panel canvas only when validated.
+- **Quick scene recall:** a small set of one-tap saved looks, surfaced only when a saved scene exists.
 
 ## 8. Non-negotiable constraints
 
@@ -85,6 +94,7 @@ These are product candidates, not claims of current hardware support:
 - No redundant copy or field descriptions.
 - Do not advertise video, multi-panel synchronisation, persistent memory or native effects as verified until physically tested.
 - All new motion should be subtle, short and reduced-motion aware.
+- One action per interaction; do not make users pass through an options screen to reach the object they selected.
 
 ## 9. Delivery sequence
 
@@ -97,4 +107,3 @@ These are product candidates, not claims of current hardware support:
 7. Replace the power-up animation.
 8. Prepare and verify the clean Connector copy.
 9. Test on the actual Android phone and both physical panels; confirm that all previously working send/receive paths still work.
-
