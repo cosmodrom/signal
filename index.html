@@ -32,33 +32,118 @@ csmdr-terminal{position:fixed;z-index:60;left:0;right:0;bottom:0;display:block;t
 .icon-row select{flex:1;min-width:0;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:9px}
 .text-tools .small{font-size:10px}
 
+
+/* cSIGNAL mobile control surface */
+:root{--bg:#070c14;--line:#24364b;--cyan:#68dce8;--muted:#91a1b5;--white:#edf5fb}
+body{background:#070c14}
+main{width:100%;max-width:760px;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
+.top-stack{position:sticky;top:0;z-index:35;background:rgba(7,12,20,.97);backdrop-filter:blur(16px);border-bottom:1px solid #18283a}
+.top{min-height:48px;padding:8px 14px 5px}
+.brand{font-size:19px;letter-spacing:.14em}
+.top-right{display:flex;align-items:center;gap:14px}
+.connection-dots{display:flex;align-items:center;gap:16px}
+.dot-control,.setup-trigger{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;background:transparent;border:1px solid #33475e;color:#b9cad8;position:relative}
+.dot-control .dot{width:11px;height:11px;background:#62758b}
+.dot-control .dot.on{background:#55dfa2;box-shadow:0 0 9px #55dfa2}
+.dot-control:disabled{opacity:1}
+.setup-trigger{font-size:18px;border-radius:11px;width:40px;height:38px}
+.connection-status{position:absolute;top:46px;left:8px;right:8px;z-index:50;margin:0;background:#0b1522;border:1px solid #293d54;border-radius:14px;box-shadow:0 16px 38px #000b}
+.connection-status>.card-head{display:none}
+.connection-status .card-body{width:100%;padding:14px;background:transparent;border:0}
+.connection-status[open] .card-body{position:static;box-shadow:none}
+.connection-status .actions{display:none}
+#connectionPanel .pair-settings{display:grid;gap:12px}
+#connectionPanel .pair-settings label{margin:0}
+#connectionPanel select{width:100%;min-height:42px}
+#connectionPanel .small{margin:0}
+#connectionPanel .connection-debug{display:none}
+#connectionPanel[open] .connection-debug{display:block}
+.preview-card{width:100%;margin:0;position:relative;background:#000}
+.preview-head{display:flex;align-items:center;justify-content:space-between;padding:5px 12px;min-height:28px;background:#070c14;color:#8296aa;font-size:10px;letter-spacing:.12em}
+.preview-minimize{width:34px;height:28px;padding:0;border-radius:7px;background:#142437;color:#cfe4ef;font-size:18px}
+.preview-stage{position:relative;background:#000}
+.preview-card.is-minimized .preview-stage{display:none}
+.preview-card .card-body{padding:0!important}
+.matrix{width:100%;height:auto;aspect-ratio:4/1;display:block;background:#000;image-rendering:pixelated}
+#previewEmpty{display:none!important}
+#previewNote,#previewBadge{display:none!important}
+h1,.sub{display:none}
+.card{margin:0}
+#imagePanel,#textPanel{border-top:1px solid #18283a}
+.card-head{padding:11px 14px;min-height:44px}
+.card-body{padding:8px 12px 14px}
+.text-tools{padding:9px 12px 5px;border:0}
+.quick-blocks{gap:7px;padding-bottom:7px}
+.quick-blocks button{min-height:36px}
+.icon-row{gap:8px}
+.icon-row .small{display:none}
+.icon-row select{min-height:40px}
+#textPanel>.card-head{display:none}
+#textPanel>.text-tools{padding-top:12px}
+#textPanel .card-body{padding-top:6px}
+label{font-size:11px;margin:9px 0 5px}
+textarea,input[type=file],select{font:14px/1.45 system-ui}
+#textInput{display:block;width:100%;min-height:78px;resize:vertical;border-radius:12px 0 0 12px!important;padding:12px 94px 12px 12px!important;border-right:0!important}
+.editor-wrap{position:relative;width:100%;display:flex;align-items:stretch}
+.editor-wrap #textInput{flex:1;min-width:0}
+.editor-send{width:82px;min-width:82px;border-radius:0 12px 12px 0;height:auto;padding:8px 7px;font-size:12px}
+#textInput:focus{outline:1px solid var(--cyan);outline-offset:-1px}
+#textFile{width:100%;min-height:40px}
+#screenOptions{margin:10px 0!important;padding:9px!important}
+#screenOptions>label:first-child{margin-top:0}
+#textStatus,#transferStatus{font-size:11px;margin:7px 0}
+#textPanel .actions{gap:7px;margin-top:8px}
+#textPanel .actions button{min-height:38px}
+#sendText{display:none}
+#prevTextPage,#nextTextPage{flex:1}
+#textPageInfo{font-size:10px}
+#liveText{accent-color:var(--cyan)}
+footer{padding:18px 12px 28px}
+@media(min-width:650px){main{padding-top:0}.top-stack{top:0}.card-head{padding:12px 16px}.card-body{padding:8px 16px 16px}}
 </style><script src="/components/csmdr-terminal/csmdr-terminal.js" defer></script></head>
 <body><main>
-<header class="top"><div class="brand">c<b>SIGNAL</b></div><div class="top-right"><div class="tag">ACT1033 · 64 × 16 · DUAL PANEL</div><details class="connection-status" id="connectionPanel"><summary class="card-head"><span class="status"><span id="dot" class="dot"></span><span id="state">Not connected</span></span><span class="chev">⌄</span></summary><div class="card-body">
-<p class="small" id="device">Checking browser and Bluetooth readiness…</p>
-<div id="feedback" class="feedback" role="status" aria-live="polite">Checking browser support…</div>
-<div id="browserHelp" class="hint">cSignal checks browser support automatically.</div>
-<div id="knownDevices" class="small" aria-live="polite"></div>
-<div class="actions"><button id="connect">Find compatible panels</button><button class="secondary" id="disconnect" disabled>Disconnect</button><button class="secondary" id="readInfo" disabled>Read panel information</button></div>
-<p id="panelInfo" class="small" aria-live="polite">Panel information will appear here after a read request.</p>
-<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-  <div class="row"><strong style="font-size:13px">Panel 02</strong><span class="status"><span id="dot2" class="dot"></span><span id="state2">Not connected</span></span></div>
-  <p class="small" id="device2">Optional second ACT1033 panel. Connect it separately.</p>
-  <div class="actions"><button class="secondary" id="connect2">Add second panel</button><button class="secondary" id="disconnect2" disabled>Disconnect panel 2</button></div>
-  <label for="panelLayout">Two-panel arrangement</label>
-  <select id="panelLayout" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:9px;padding:10px">
-    <option value="horizontal">Horizontal · side by side</option>
-    <option value="vertical">Vertical · stacked</option>
-  </select>
-  <p class="small" id="panelLayoutNote">Both panels receive the same frame. Arrangement is a physical setup preference.</p>
-</div>
-</div></details></div></header>
-
+<div class="top-stack">
+<header class="top">
+ <div class="brand">c<b>SIGNAL</b></div>
+ <div class="top-right">
+  <div class="connection-dots" aria-label="Display connections">
+   <button class="dot-control" id="displayDot1" type="button" aria-label="Connect display 1" title="Display 1"><span class="dot" id="dot"></span></button>
+   <button class="dot-control" id="displayDot2" type="button" aria-label="Connect display 2" title="Display 2"><span class="dot" id="dot2"></span></button>
+   <button class="setup-trigger" id="setupTrigger" type="button" aria-label="Two-display setup" title="Two-display setup">⌘</button>
+  </div>
+ </div>
+ <details class="connection-status" id="connectionPanel">
+  <summary class="card-head"><span class="status"><span id="state">Not connected</span></span></summary>
+  <div class="card-body">
+   <div class="pair-settings">
+    <strong style="font-size:12px">Two-display setup</strong>
+    <label for="panelLayout">Arrangement
+     <select id="panelLayout"><option value="horizontal">Side by side</option><option value="vertical">Stacked</option></select>
+    </label>
+    <label for="screenMode">Content
+     <select id="screenMode"><option value="unified">One continuous display</option><option value="separate">Independent displays</option></select>
+    </label>
+    <p class="small" id="separateHint">One continuous canvas across both displays.</p>
+    <div id="separateFields" hidden><label for="textInput2">Display 2 message</label><textarea id="textInput2" rows="2" placeholder="Optional second message"></textarea></div>
+   </div>
+   <div class="connection-debug">
+    <p class="small" id="device">Checking Bluetooth…</p>
+    <div id="feedback" class="feedback" role="status" aria-live="polite">Checking browser support…</div>
+    <div id="browserHelp" class="hint">Bluetooth readiness is checked automatically.</div>
+    <div id="knownDevices" class="small"></div>
+    <div class="actions"><button id="connect" type="button">Find display 1</button><button id="disconnect" class="secondary" type="button" disabled>Disconnect</button><button id="readInfo" class="secondary" type="button" disabled>Read info</button></div>
+    <div class="actions"><button id="connect2" class="secondary" type="button">Find display 2</button><button id="disconnect2" class="secondary" type="button" disabled>Disconnect 2</button></div>
+    <p id="panelInfo" class="small">Display information appears here.</p>
+   </div>
+  </div>
+ </details>
+</header>
 <section class="card preview-card" id="previewPanel">
-<div class="card-body">
-<div style="position:relative"><canvas id="previewCanvas" class="matrix" width="64" height="16" aria-label="64 by 16 LED preview"></canvas><div id="previewEmpty" class="preview-empty">Choose an image or type a message below.</div><div id="previewInfo" class="preview-info"></div></div>
-<p class="small" id="previewNote">64 × 16 live frame preview.</p>
-</div></section>
+ <div class="preview-head"><span>LIVE PREVIEW <span id="previewBadge">64 × 16</span></span><button id="previewMinimize" class="preview-minimize" type="button" aria-label="Minimise preview">−</button></div>
+ <div class="preview-stage"><div style="position:relative"><canvas id="previewCanvas" class="matrix" width="64" height="16" aria-label="LED display preview"></canvas><div id="previewEmpty" class="preview-empty"></div><div id="previewInfo" class="preview-info"></div></div></div>
+ <p class="small" id="previewNote">Live frame preview.</p>
+</section>
+</div>
 
 <details class="card" id="imagePanel">
 <summary class="card-head"><span class="head-left"><span>▧</span> Image</span><span class="chev">⌄</span></summary>
@@ -68,13 +153,13 @@ csmdr-terminal{position:fixed;z-index:60;left:0;right:0;bottom:0;display:block;t
 
 <details class="card" id="textPanel" open>
 <summary class="card-head"><span class="head-left"><span>Ｔ</span> Text & notifications</span><span class="chev">⌄</span></summary>
-<div class="text-tools"><div class="quick-blocks"><button type="button" data-block="notice">＋ Notice</button><button type="button" data-block="alert">⚠ Alert</button><button type="button" data-block="status">● Status</button><button type="button" data-block="ticker">↔ Ticker</button></div><div class="icon-row"><span class="small">Icon</span><select id="panelIcon" aria-label="Panel icon"><option value="none">None</option><option value="info">Information</option><option value="mail">Message</option><option value="check">Check</option><option value="warning">Warning</option><option value="error">Error</option><option value="calendar">Calendar</option><option value="clock">Clock</option><option value="link">Link</option><option value="battery">Battery</option></select></div></div>
+<div class="text-tools"><div class="quick-blocks"><button type="button" data-block="notice">＋ Notice</button><button type="button" data-block="alert">⚠ Alert</button><button type="button" data-block="status">● Status</button><button type="button" data-block="ticker">↔ Ticker</button></div><div class="icon-row"><select id="panelIcon" aria-label="Panel icon"><option value="none">None</option><option value="info">Information</option><option value="mail">Message</option><option value="check">Check</option><option value="warning">Warning</option><option value="error">Error</option><option value="calendar">Calendar</option><option value="clock">Clock</option><option value="link">Link</option><option value="battery">Battery</option></select></div></div>
 <div class="card-body">
-<label for="textInput">Type a message or edit document text</label>
-<textarea id="textInput" rows="3" maxlength="4000" placeholder="Type here… the panel can update as you type." style="width:100%;resize:vertical;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 system-ui"></textarea>
+<label for="textInput">Message</label>
+<div class="editor-wrap"><textarea id="textInput" rows="3" maxlength="4000" placeholder="Write a message…" aria-label="Message"></textarea><button class="editor-send" id="sendText" type="button" disabled>Send ↗</button></div>
 <div class="row" style="gap:8px;flex-wrap:wrap"><label style="flex:1">Motion<select id="textMotion" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="static">Static / pages</option><option value="scroll">Scrolling preview</option></select></label><label style="flex:1">Speed<select id="textSpeed" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="1">Slow</option><option value="2" selected>Normal</option><option value="3">Fast</option></select></label></div><div class="row" style="gap:8px;flex-wrap:wrap"><label style="flex:1">Size<select id="textSize" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="6">Small</option><option value="8" selected>Medium</option><option value="10">Large</option></select></label><label style="flex:1">Align<select id="textAlign" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></label><label style="flex:1">Color<select id="textColor" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px"><option value="#ffffff">White</option><option value="#5de4f2">Turquoise</option><option value="#ff5ca8">Pink</option></select></label></div><label for="textFile">Or open a text document (.txt)</label><input id="textFile" type="file" accept=".txt,text/plain">
-<div id="screenOptions" style="margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:10px"><label for="screenMode">Two-panel output</label><select id="screenMode" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:9px"><option value="unified">One continuous screen</option><option value="separate">Separate screens</option></select><p class="small" id="separateHint">One continuous canvas split across both panels.</p><div id="separateFields" hidden><label for="textInput2">Panel 02 text (optional)</label><textarea id="textInput2" rows="2" placeholder="Independent message for Panel 02" style="width:100%;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px"></textarea></div></div><div class="row" style="margin-top:12px;flex-wrap:wrap"><label style="margin:0;display:flex;align-items:center;gap:8px"><input id="liveText" type="checkbox" checked> Update panel while typing</label><span class="small" id="textPageInfo">Page 1</span></div>
-<div class="actions"><button class="secondary" id="prevTextPage" disabled>Previous page</button><button class="secondary" id="nextTextPage" disabled>Next page</button><button id="sendText" disabled>Send text to panel</button></div>
+<div class="row" style="margin-top:12px;flex-wrap:wrap"><label style="margin:0;display:flex;align-items:center;gap:8px"><input id="liveText" type="checkbox" checked> Update panel while typing</label><span class="small" id="textPageInfo">Page 1</span></div>
+<div class="actions"><button class="secondary" id="prevTextPage" disabled>‹</button><button class="secondary" id="nextTextPage" disabled>›</button></div>
 <p id="textStatus" class="small" role="status" aria-live="polite">Connect the panel to send text.</p>
 </div></details>
 <footer>cSignal · Cosmodrom · Experimental hardware interface<br><a class="brief-link" href="/brief/">Project Brief</a><span style="color:var(--line);padding:0 6px">·</span><a class="brief-link" href="/notes/" aria-label="Read AI’s Notes">AI’s Notes</a></footer>
@@ -117,6 +202,13 @@ async function preflight(){
   $('browserHelp').innerHTML='Ready. <strong>First-time setup:</strong> turn on the panel, close iPixel Color, enable Android Bluetooth, then tap <strong>Find compatible panels</strong>. Allow the browser permission if asked and choose the device named LED_BLE…';
  }catch(e){log('Bluetooth preflight: '+e.message);$('browserHelp').textContent='Allow Bluetooth / Nearby devices for your browser in Android settings, then reload and try again.'}
 }
+
+// Header connection dots and compact preview controls.
+$('displayDot1').addEventListener('click',()=>{if(!device?.gatt?.connected)$('connect').click();});
+$('displayDot2').addEventListener('click',()=>{if(!device2?.gatt?.connected)$('connect2').click();});
+$('setupTrigger').addEventListener('click',()=>{$('connectionPanel').open=!$('connectionPanel').open;});
+$('previewMinimize').addEventListener('click',()=>{const minimized=$('previewPanel').classList.toggle('is-minimized');$('previewMinimize').textContent=minimized?'+':'−';$('previewMinimize').setAttribute('aria-label',minimized?'Restore preview':'Minimise preview');});
+
 renderPlaceholder();preflight();resizeFrames();
 $('connect').addEventListener('click',async()=>{
  log('Device selection requested by user.');
@@ -133,7 +225,7 @@ $('connect').addEventListener('click',async()=>{
   notifyChar=await service.getCharacteristic(NOTIFY);
   notifyChar.addEventListener('characteristicvaluechanged',e=>{const a=new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength);log('FA03 notification: '+Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(' '));if(infoPending){const p=infoPending;infoPending=null;p(a)}else if(transferPending&&a[0]===5&&a.length>=5&&[0,1,3].includes(a[4])){const p=transferPending;transferPending=null;p(a)}});
   await notifyChar.startNotifications();log('FA03 notifications enabled.');
-  state(true,device.name||'LED panel');feedback('Connected. Two-way Bluetooth communication is ready.','ok');$('connectionPanel').open=false;$('previewPanel').open=true;$('imagePanel').open=true;$('textPanel').open=true;
+  state(true,device.name||'LED panel');feedback('Connected. Two-way Bluetooth communication is ready.','ok');$('connectionPanel').open=false;$('previewPanel').classList.remove('is-minimized');$('imagePanel').open=true;$('textPanel').open=true;
  }catch(e){device=null;const m=e?.message||String(e);log('Connection error: '+m);feedback(e.name==='NotFoundError'?'No panel selected. Check that the panel is powered on.':e.name==='NotAllowedError'?'Permission denied or picker cancelled. Allow Bluetooth access and retry.':e.name==='SecurityError'?'Browser security blocked Bluetooth. Use the HTTPS page in Chrome.':'Could not connect: '+m,'error');$('connectionPanel').open=true}
  finally{busy=false;$('connect').textContent='Find compatible panels';$('connect').disabled=!!device?.gatt?.connected}
 });
@@ -222,7 +314,7 @@ function drawSelectedImage(){
  frameCtx.imageSmoothingEnabled=true;frameCtx.drawImage(selectedBitmap,dx,dy,dw,dh);
  lastFrameKind='image';paintPreview();$('previewNote').textContent='Prepared image frame · '+w+' × '+h+'.';$('previewBadge').textContent='Image ready';
 }
-$('image').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{selectedImage=f;if(selectedBitmap)selectedBitmap.close();selectedBitmap=await createImageBitmap(f);drawSelectedImage();$('fileinfo').textContent=f.name+' · '+selectedBitmap.width+' × '+selectedBitmap.height+' · '+(f.size/1024).toFixed(1)+' KB · preview prepared.';$('previewPanel').open=true;$('imagePanel').open=true;$('transferStatus').textContent='Ready to send to connected panel(s).';state(!!device?.gatt?.connected,device?.name||'');log('Prepared image for '+frameCanvas.width+' × '+frameCanvas.height+' logical canvas: '+f.name)}catch(err){$('fileinfo').textContent='Could not prepare image: '+err.message}});
+$('image').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{selectedImage=f;if(selectedBitmap)selectedBitmap.close();selectedBitmap=await createImageBitmap(f);drawSelectedImage();$('fileinfo').textContent=f.name+' · '+selectedBitmap.width+' × '+selectedBitmap.height+' · '+(f.size/1024).toFixed(1)+' KB · preview prepared.';$('previewPanel').classList.remove('is-minimized');$('imagePanel').open=true;$('transferStatus').textContent='Ready to send to connected panel(s).';state(!!device?.gatt?.connected,device?.name||'');log('Prepared image for '+frameCanvas.width+' × '+frameCanvas.height+' logical canvas: '+f.name)}catch(err){$('fileinfo').textContent='Could not prepare image: '+err.message}});
 function wrapText(text,maxChars=8){const words=text.replace(/\r/g,'').split(/\s+/);const lines=[];let line='';for(const word of words){if(!word)continue;if(word.length>maxChars){if(line){lines.push(line);line=''}for(let i=0;i<word.length;i+=maxChars)lines.push(word.slice(i,i+maxChars));continue}const candidate=line?line+' '+word:word;if(candidate.length>maxChars){lines.push(line);line=word}else line=candidate}if(line)lines.push(line);return lines.length?lines:['']}
 function makeTextPages(text){const size=Number($('textSize').value),chars=Math.max(1,Math.floor(frameCanvas.width/(size*.62))),rows=Math.max(1,Math.floor(frameCanvas.height/size)),lines=wrapText(text,chars),pages=[];for(let i=0;i<lines.length;i+=rows)pages.push(lines.slice(i,i+rows));return pages.length?pages:[['']]}
 function drawInto(canvas,ctx,text,offset=0){
@@ -235,7 +327,7 @@ function drawInto(canvas,ctx,text,offset=0){
   pageLines.forEach((line,i)=>{const w=ctx.measureText(line).width,x=align==='center'?(canvas.width-w)/2:align==='right'?canvas.width-w:0;ctx.fillText(line,x,i*size)});
  }
 }
-function drawTextPage(){if(device2?.gatt?.connected&&screenMode==='unified'){const v=$('panelLayout').value==='vertical';frameCanvas.width=v?64:128;frameCanvas.height=v?32:16}else{frameCanvas.width=64;frameCanvas.height=16}drawInto(frameCanvas,frameCtx,$('textInput').value||'',scrollOffset);drawInto(frameCanvas2,frameCtx2,$('textInput2').value||$('textInput').value||'',scrollOffset);lastFrameKind='text';paintPreview();$('previewBadge').textContent=frameCanvas.width+' × '+frameCanvas.height+' · Text';$('textPageInfo').textContent='Page '+(textPage+1)+' of '+textPages.length;$('prevTextPage').disabled=textPage===0;$('nextTextPage').disabled=textPage>=textPages.length-1;$('sendText').disabled=!device?.gatt?.connected||transferBusy||!textPages.length;$('previewPanel').open=true}
+function drawTextPage(){if(device2?.gatt?.connected&&screenMode==='unified'){const v=$('panelLayout').value==='vertical';frameCanvas.width=v?64:128;frameCanvas.height=v?32:16}else{frameCanvas.width=64;frameCanvas.height=16}drawInto(frameCanvas,frameCtx,$('textInput').value||'',scrollOffset);drawInto(frameCanvas2,frameCtx2,$('textInput2').value||$('textInput').value||'',scrollOffset);lastFrameKind='text';paintPreview();$('previewBadge').textContent=frameCanvas.width+' × '+frameCanvas.height+' · Text';$('textPageInfo').textContent='Page '+(textPage+1)+' of '+textPages.length;$('prevTextPage').disabled=textPage===0;$('nextTextPage').disabled=textPage>=textPages.length-1;$('sendText').disabled=(!device?.gatt?.connected&&!device2?.gatt?.connected)||transferBusy||!textPages.length;$('previewPanel').open=true}
 function loadText(text){textPages=makeTextPages(text);textPage=0;scrollOffset=0;drawTextPage();$('textStatus').textContent='Text prepared as '+textPages.length+' page(s).';if($('liveText').checked)scheduleLiveText();startTextMotion()}
 function startTextMotion(){clearInterval(scrollTimer);if($('textMotion').value!=='scroll')return;scrollTimer=setInterval(()=>{scrollOffset+=Number($('textSpeed').value)*3;drawTextPage();if($('liveText').checked&&device?.gatt?.connected&&!transferBusy)sendFrame()},$('textSpeed').value==='1'?1000:$('textSpeed').value==='2'?650:420)}
 function scheduleLiveText(){clearTimeout(textTimer);textTimer=setTimeout(()=>{if($('liveText').checked&&device?.gatt?.connected&&textPages.length)sendCurrentText()},900)}
