@@ -199,6 +199,7 @@ async function sendFrame(){
  if(!device2?.gatt?.connected)return sendFrameSingle(writeChar,notifyChar,frameCanvas,'Panel 01',1);
  if(screenMode==='separate'){
   const ok1=await sendFrameSingle(writeChar,notifyChar,frameCanvas,'Panel 01',1);if(!ok1)return false;
+  if(lastFrameKind==='image'){frameCanvas2.width=frameCanvas.width;frameCanvas2.height=frameCanvas.height;frameCtx2.drawImage(frameCanvas,0,0)}
   return sendFrameSingle(writeChar2,notifyChar2,frameCanvas2,'Panel 02',2);
  }
  const vertical=$('panelLayout').value==='vertical',first=cropCanvas(frameCanvas,0,0),second=vertical?cropCanvas(frameCanvas,0,16):cropCanvas(frameCanvas,64,0);
