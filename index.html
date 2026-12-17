@@ -25,6 +25,13 @@ csmdr-terminal{position:fixed;z-index:60;left:0;right:0;bottom:0;display:block;t
 .brief-link,.brief-footer a{display:inline-block;color:inherit;text-decoration:none;opacity:.72;font-size:13px;margin:6px 0 0;transition:opacity .2s,color .2s}
 .brief-link:hover,.brief-footer a:hover{opacity:1;color:var(--cyan)}
 .brief-footer{text-align:center;padding:8px 12px 14px;font-size:11px;color:#91a2b5}
+.text-tools{padding:10px 12px 12px;border-bottom:1px solid #1d2b40}
+.quick-blocks{display:flex;gap:7px;overflow-x:auto;padding:2px 0 9px;scrollbar-width:none}
+.quick-blocks button{white-space:nowrap;flex:none;padding:8px 11px;border-radius:8px;background:#14283a;color:#d9f7ff;border:1px solid #28465c;font-size:11px}
+.icon-row{display:flex;align-items:center;gap:10px}
+.icon-row select{flex:1;min-width:0;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:9px}
+.text-tools .small{font-size:10px}
+
 </style><script src="/components/csmdr-terminal/csmdr-terminal.js" defer></script></head>
 <body><main>
 <header class="top"><div class="brand">c<b>SIGNAL</b></div><div class="top-right"><div class="tag">ACT1033 · 64 × 16 · DUAL PANEL</div><details class="connection-status" id="connectionPanel"><summary class="card-head"><span class="status"><span id="dot" class="dot"></span><span id="state">Not connected</span></span><span class="chev">⌄</span></summary><div class="card-body">
@@ -47,12 +54,11 @@ csmdr-terminal{position:fixed;z-index:60;left:0;right:0;bottom:0;display:block;t
 </div>
 </div></details></div></header>
 
-<details class="card preview-card" id="previewPanel" open>
-<summary class="card-head"><span class="head-left"><span>▦</span> Preview <span class="small" id="previewBadge">64 × 16</span></span></summary>
+<section class="card preview-card" id="previewPanel">
 <div class="card-body">
 <div style="position:relative"><canvas id="previewCanvas" class="matrix" width="64" height="16" aria-label="64 by 16 LED preview"></canvas><div id="previewEmpty" class="preview-empty">Choose an image or type a message below.</div><div id="previewInfo" class="preview-info"></div></div>
 <p class="small" id="previewNote">64 × 16 live frame preview.</p>
-</div></details>
+</div></section>
 
 <details class="card" id="imagePanel">
 <summary class="card-head"><span class="head-left"><span>▧</span> Image</span><span class="chev">⌄</span></summary>
@@ -60,8 +66,9 @@ csmdr-terminal{position:fixed;z-index:60;left:0;right:0;bottom:0;display:block;t
 <p id="fileinfo" class="small">No image selected. Supported by the browser: common image formats.</p>
 <div class="actions"><button id="sendImage" disabled>Send image to panel</button></div><p id="transferStatus" class="small" role="status" aria-live="polite">Connect the panel and select an image to enable transfer.</p></div></details>
 
-<details class="card" id="textPanel">
-<summary class="card-head"><span class="head-left"><span>Ｔ</span> Live text & documents</span><span class="chev">⌄</span></summary>
+<details class="card" id="textPanel" open>
+<summary class="card-head"><span class="head-left"><span>Ｔ</span> Text & notifications</span><span class="chev">⌄</span></summary>
+<div class="text-tools"><div class="quick-blocks"><button type="button" data-block="notice">＋ Notice</button><button type="button" data-block="alert">⚠ Alert</button><button type="button" data-block="status">● Status</button><button type="button" data-block="ticker">↔ Ticker</button></div><div class="icon-row"><span class="small">Icon</span><select id="panelIcon" aria-label="Panel icon"><option value="none">None</option><option value="info">Information</option><option value="mail">Message</option><option value="check">Check</option><option value="warning">Warning</option><option value="error">Error</option><option value="calendar">Calendar</option><option value="clock">Clock</option><option value="link">Link</option><option value="battery">Battery</option></select></div></div>
 <div class="card-body">
 <label for="textInput">Type a message or edit document text</label>
 <textarea id="textInput" rows="3" maxlength="4000" placeholder="Type here… the panel can update as you type." style="width:100%;resize:vertical;background:#07111d;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 system-ui"></textarea>
@@ -244,6 +251,47 @@ function pin(which){
  const bar=document.createElement('div');bar.style.cssText='display:flex;justify-content:space-between;align-items:center;min-height:42px';bar.innerHTML='<strong>PREVIEW · 64 × 16</strong><button class="secondary" type="button">Close</button>';bar.querySelector('button').onclick=()=>{overlay.remove();$('previewPanel').querySelector('.screen').prepend($('previewCanvas'))};
  const screen=document.createElement('div');screen.className='screen';screen.style.cssText='flex:1;display:grid;place-items:center';screen.append($('previewCanvas'));overlay.append(bar,screen);document.body.append(overlay);
 }
+
+/* Notification-first text + deterministic 5×7 pixel icons.
+   This decorates the existing renderer; Bluetooth framing and transfer remain untouched. */
+let selectedPanelIcon='none';
+const panelGlyphs={
+ info:['01110','10001','00110','00100','00100','00000','00100'],
+ mail:['00000','10001','11011','10101','10001','10001','11111'],
+ check:['00000','00001','00011','10110','11100','01000','00000'],
+ warning:['00100','01110','11111','11011','11111','00100','00100'],
+ error:['10001','01010','00100','01010','10001','00000','00100'],
+ calendar:['11111','10001','11111','10101','10101','10001','11111'],
+ clock:['01110','10001','10011','10101','11001','10001','01110'],
+ link:['00000','01001','10110','11100','01101','10010','00000'],
+ battery:['01110','11111','10001','10001','10001','11111','11111']
+};
+const drawIntoBase=drawInto;
+drawInto=function(canvas,ctx,text,offset=0){
+ const icon=selectedPanelIcon;
+ if(icon==='none'||!panelGlyphs[icon]){drawIntoBase(canvas,ctx,text,offset);return}
+ const temp=document.createElement('canvas');temp.width=canvas.width;temp.height=canvas.height;
+ const tc=temp.getContext('2d');drawIntoBase(temp,tc,text,offset);
+ ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.drawImage(temp,9,0);
+ const glyph=panelGlyphs[icon];ctx.fillStyle=$('textColor').value;
+ const y=Math.max(0,Math.floor((canvas.height-7)/2));
+ glyph.forEach((row,yy)=>{for(let xx=0;xx<5;xx++)if(row[xx]==='1')ctx.fillRect(1+xx,y+yy,1,1)});
+};
+$('panelIcon').addEventListener('change',e=>{selectedPanelIcon=e.target.value;if($('textInput').value)loadText($('textInput').value);else drawTextPage()});
+document.querySelectorAll('[data-block]').forEach(button=>button.addEventListener('click',()=>{
+ const presets={
+  notice:{icon:'info',text:'Information\nYour message here',motion:'static'},
+  alert:{icon:'warning',text:'Attention\nPlease check',motion:'static'},
+  status:{icon:'check',text:'System online',motion:'static'},
+  ticker:{icon:'mail',text:'New message received — ',motion:'scroll'}
+ };
+ const p=presets[button.dataset.block];if(!p)return;
+ $('panelIcon').value=p.icon;selectedPanelIcon=p.icon;
+ $('textMotion').value=p.motion;$('textInput').value=p.text;
+ loadText(p.text);$('textInput').focus();
+}));
+
 // Terminal drag, pin and copy are handled by the reusable csmdr-terminal component.
 
 </script></body></html>

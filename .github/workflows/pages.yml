@@ -1,8 +1,7 @@
-name: Deploy cSignal to GitHub Pages
+name: Deploy cSignal preview under /n
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [connector-playtest]
 permissions:
   contents: read
   pages: write
@@ -17,17 +16,32 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout stable site
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: connector-playtest
+          path: preview
+      - name: Assemble stable site with isolated preview
+        run: |
+          mkdir -p site/n
+          cp preview/index.html site/n/index.html
+          cp -R preview/components preview/brief preview/notes site/n/
+          sed -i 's|="/components/|="./components/|g; s|="/brief/|="./brief/|g; s|="/notes/|="./notes/|g' site/n/index.html
+          touch site/.nojekyll
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Upload artifact
+      - name: Upload combined site
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages
-          path: .
+          path: site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
