@@ -130,6 +130,9 @@ body{background:radial-gradient(ellipse at 50% 12%,rgba(28,92,112,.24),transpare
 .hero-orb span{position:relative;z-index:1;font-size:10px;letter-spacing:.28em;font-weight:300;color:#c5e8efaa;text-transform:uppercase}
 @keyframes orb-breathe{50%{box-shadow:inset 10px 12px 30px #d5faff18,inset -16px -18px 34px #0008,0 0 58px #55cddd26;transform:scale(1.025)}}@keyframes orb-rotate{to{transform:rotate(360deg)}}
 .preview-card.has-display .hero-orb{opacity:0;transform:scale(2.8);pointer-events:none}
+.preview-card.has-display .hero-orb:before{border-color:#62f0a477}
+.preview-card.has-display .preview-stage{background:radial-gradient(ellipse at center,rgba(45,180,120,.12),transparent 65%)}
+.preview-card.has-display #previewCanvas{filter:drop-shadow(0 0 16px #52e5a044)}
 .preview-card.has-display #previewCanvas{opacity:1}
 .preview-card.is-minimized .preview-stage{display:none}
 .preview-card.is-minimized{min-height:32px}
@@ -269,7 +272,7 @@ function state(connected,name){
  $('previewPanel').classList.toggle('has-display',c1);
  $('heroConnect').style.pointerEvents=c1?'none':'auto';
  $('heroConnect').setAttribute('aria-label',c1?'Display connected':'Connect first display');
- $('deviceOptions').classList.toggle('visible',c1);
+ $('deviceOptions').classList.toggle('visible',c1 && $('deviceOptions').dataset.dismissed!=='true');
  $('addSecondPanel').style.display=c1&&!c2?'block':'none';
  $('deviceOptionTitle').textContent=(device?.name||'Display 01')+(c2?' + '+(device2?.name||'Display 02'):'');
  $('contentSwitch').style.display=c1?'flex':'none';
@@ -368,11 +371,16 @@ async function connectSlot(slot){
  }finally{if(slot===1)busy=false;else busy2=false;state();}
 }
 $('heroConnect').addEventListener('click',()=>connectSlot(1));
-$('previewCanvas').addEventListener('click',()=>{if(device?.gatt?.connected){$('deviceOptions').classList.toggle('visible');}});
+$('previewCanvas').addEventListener('click',()=>{if(device?.gatt?.connected){$('deviceOptions').dataset.dismissed=$('deviceOptions').classList.contains('visible')?'true':'false';$('deviceOptions').classList.toggle('visible');}});
 $('addSecondPanel').addEventListener('click',()=>connectSlot(2));
 $('renamePanel').addEventListener('click',()=>{const current=device?.name||'Display 01';const name=prompt('Display name',current);if(name){$('deviceOptionTitle').textContent=name+(device2?.gatt?.connected?' + '+(device2.name||'Display 02'):'');}});
 $('disconnectActive').addEventListener('click',()=>{if(device2?.gatt?.connected){device2.gatt.disconnect();}else if(device?.gatt?.connected){device.gatt.disconnect();}});
-document.querySelectorAll('[data-open-content]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.openContent;document.querySelectorAll('[data-open-content]').forEach(x=>x.classList.toggle('active',x===b));$('imagePanel').classList.toggle('active',target==='image');$('textPanel').classList.toggle('active',target==='text');}));
+document.querySelectorAll('[data-open-content]').forEach(b=>b.addEventListener('click',()=>{
+ const target=b.dataset.openContent;
+ document.querySelectorAll('[data-open-content]').forEach(x=>x.classList.toggle('active',x===b));
+ $('imagePanel').classList.toggle('active',target==='image');$('textPanel').classList.toggle('active',target==='text');
+ $('imagePanel').open=target==='image';$('textPanel').open=target==='text';
+}));
 $('displayDot1').addEventListener('click',()=>{
  if(device?.gatt?.connected){$('deviceOptions').classList.toggle('visible');return;}
  connectSlot(1);
