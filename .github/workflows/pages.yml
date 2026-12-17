@@ -1,4 +1,5 @@
 name: Deploy cSignal and /n preview to GitHub Pages
+# Rebuild the isolated /n preview from connector-playtest on each main deployment.
 on:
   push:
     branches: [main]
