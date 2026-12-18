@@ -1,7 +1,7 @@
 name: Deploy cSignal and /n preview to GitHub Pages
 # Rebuild the isolated /n preview from connector-playtest on each main deployment.
 # Preview refresh: 2026-12-17 connection lifecycle recovery pass.
-# Publish PRISM connection crash fix.
+# Retry Pages publish after artifact metadata failure.
 on:
   push:
     branches: [main]
