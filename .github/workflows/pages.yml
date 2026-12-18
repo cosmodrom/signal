@@ -1,7 +1,7 @@
 name: Deploy cSignal and /n preview to GitHub Pages
 # Rebuild the isolated /n preview from connector-playtest on each main deployment.
 # Preview refresh: 2026-12-17 connection lifecycle recovery pass.
-# Retry Pages publish after artifact metadata failure.
+# Publish PRISM SoundCloud housekeeper toggle.
 on:
   push:
     branches: [main]
