@@ -172,13 +172,17 @@ footer br{display:none}
 #displayDot2{display:none}
 #displayDot2.visible{display:grid}
 .hero-orb{touch-action:manipulation}
+.housekeeper{padding:0;border:0;color:inherit;background:transparent;cursor:pointer;touch-action:manipulation}
+.housekeeper:focus-visible{outline:1px solid #8ce5ee;border-radius:50%;outline-offset:4px}
+.housekeeper.is-playing .keeper-ring{border-color:#70e7b9aa;box-shadow:0 0 12px #61e9b755}
+#soundcloudHost{position:fixed;width:1px;height:1px;left:-20px;bottom:0;overflow:hidden;opacity:.001;pointer-events:none}
 csmdr-terminal{z-index:60}
 @media(min-width:650px){.preview-stage{min-height:340px}.top{max-width:760px;margin:auto}}
 </style><script src="/components/csmdr-terminal/csmdr-terminal.js" defer></script></head>
 <body><main>
 <div class="top-stack">
 <header class="top">
- <div class="housekeeper" aria-label="PRISM guide"><span class="keeper-core"></span><span class="keeper-ring"></span></div><div class="brand">pRiSm</div>
+ <button class="housekeeper" id="housekeeper" type="button" aria-label="Play or pause PRISM theme" title="Play / pause"><span class="keeper-core"></span><span class="keeper-ring"></span></button><div class="brand">pRiSm</div>
  <div class="top-right">
   <div class="connection-dots" aria-label="Display connections">
    <button class="dot-control" id="displayDot1" type="button" aria-label="Connect display 1" title="Display 1"><span class="dot" id="dot"></span></button>
@@ -560,6 +564,58 @@ document.querySelectorAll('[data-block]').forEach(button=>button.addEventListene
  $('textMotion').value=p.motion;$('textInput').value=p.text;
  loadText(p.text);$('textInput').focus();
 }));
+
+
+/* Housekeeper sound: SoundCloud widget, user-gesture playback and tap-to-toggle. */
+(()=>{
+ const TRACK='https://on.soundcloud.com/fGJNDKomnGS89545Ep';
+ const button=document.getElementById('housekeeper');
+ if(!button)return;
+ let widget=null,loading=false,playing=false,pendingToggle=false;
+ function reflect(value){
+  playing=!!value;
+  button.classList.toggle('is-playing',playing);
+  button.setAttribute('aria-label',playing?'Pause PRISM theme':'Play PRISM theme');
+  button.title=playing?'Pause':'Play';
+ }
+ function loadSdk(){
+  return new Promise((resolve,reject)=>{
+   if(window.SC?.Widget){resolve();return;}
+   const existing=document.querySelector('script[data-soundcloud-widget]');
+   if(existing){existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}
+   const script=document.createElement('script');
+   script.src='https://w.soundcloud.com/player/api.js';
+   script.async=true;script.dataset.soundcloudWidget='true';
+   script.onload=resolve;script.onerror=reject;document.head.appendChild(script);
+  });
+ }
+ async function start(){
+  if(loading){pendingToggle=!pendingToggle;return;}
+  loading=true;
+  try{
+   await loadSdk();
+   if(!widget){
+    const host=document.createElement('div');host.id='soundcloudHost';document.body.appendChild(host);
+    const frame=document.createElement('iframe');
+    frame.title='PRISM SoundCloud audio';frame.allow='autoplay';
+    frame.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(TRACK)+'&auto_play=false&visual=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false';
+    host.appendChild(frame);
+    widget=window.SC.Widget(frame);
+    await new Promise(resolve=>widget.bind(window.SC.Widget.Events.READY,resolve));
+    widget.bind(window.SC.Widget.Events.PLAY,()=>reflect(true));
+    widget.bind(window.SC.Widget.Events.PAUSE,()=>reflect(false));
+    widget.bind(window.SC.Widget.Events.FINISH,()=>reflect(false));
+   }
+   if(pendingToggle){pendingToggle=false;widget.pause();reflect(false);}
+   else{widget.play();reflect(true);}
+  }catch(error){console.warn('SoundCloud playback unavailable:',error);reflect(false);}
+  finally{loading=false;}
+ }
+ button.addEventListener('click',()=>{
+  if(!widget){start();return;}
+  if(playing){widget.pause();reflect(false);}else{widget.play();reflect(true);}
+ });
+})();
 
 // Terminal drag, pin and copy are handled by the reusable csmdr-terminal component.
 
